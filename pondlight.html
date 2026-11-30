@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#2a2050">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Pondlight | Stormie Games</title>
+<title>Pondlight: binaural beats for relaxation | Stormie Games</title>
 <meta name="author" content="Storm Kolmodin">
-<meta name="description" content="Pondlight: a cozy, dreamy little game. Feed the sleepy frogs, warm the frozen pond and watch it bloom. No rush. Free in your browser.">
+<meta name="description" content="Pondlight: real binaural beats for relaxation, inside a cozy little game. Put on headphones, choose Calm, Dream or Deep rest, feed the sleepy frogs and breathe with the pond. Free in your browser.">
 <meta property="og:title" content="Pondlight | Stormie Games">
-<meta property="og:description" content="Feed the sleepy frogs. Warm the pond. No rush.">
+<meta property="og:description" content="Real binaural beats for relaxation. Put on headphones, feed the sleepy frogs and breathe with the pond.">
 <meta property="og:image" content="https://stormie.app/pondlight-preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
 .warm .sun{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0%,#ffcf6a 55%,rgba(255,170,90,0) 72%);flex:none;animation:breathe 4s ease-in-out infinite}
 .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9fe7ff,#c9a6ff,#ff9fd0,#ffd27a);transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.warm .lbl{text-shadow:0 1px 6px rgba(40,20,80,.5);font-size:13px;letter-spacing:.04em;opacity:.9;min-width:34px;text-align:right}
+.warm .lbl{text-shadow:0 1px 6px rgba(40,20,80,.5);font-size:13px;letter-spacing:.03em;opacity:.95;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .mute{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 
@@ -67,6 +67,19 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
 .homelink{display:inline-block;margin-top:18px;color:var(--soft);font-size:14px;opacity:.85}
 .toast{position:fixed;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 56px));transform:translateX(-50%);z-index:6;font-size:15px;letter-spacing:.02em;padding:8px 18px;opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
+.desc{font-size:15px;line-height:1.5;margin:10px 0 0;opacity:.9}
+.phones{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px;font-size:13px;letter-spacing:.03em}
+.phones svg{width:18px;height:18px}
+.pickl{margin:18px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.journeys{display:flex;flex-direction:column;gap:10px}
+.jb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);text-align:left;transition:transform .3s,background .3s}
+.jb:hover,.jb:focus-visible{background:rgba(255,255,255,.26);transform:scale(1.02)}
+.jb b{font-size:19px;font-weight:500}
+.jb small{font-size:12.5px;opacity:.85;text-align:right}
+.jb.c1{background:linear-gradient(100deg,rgba(255,240,196,.35),rgba(255,200,230,.25))}
+.jb.c2{background:linear-gradient(100deg,rgba(217,200,255,.32),rgba(159,233,255,.22))}
+.jb.c3{background:linear-gradient(100deg,rgba(120,110,220,.35),rgba(60,50,140,.3))}
+.breath{position:fixed;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 104px);text-align:center;font-size:17px;letter-spacing:.14em;text-transform:lowercase;z-index:4;pointer-events:none;opacity:0;color:#fff;text-shadow:0 1px 3px rgba(60,30,110,.75),0 2px 16px rgba(60,30,110,.6)}
 @media (prefers-reduced-motion:reduce){.title,.go,.warm .sun{animation:none}}
 </style>
 </head>
@@ -75,36 +88,44 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
 
 <div class="hud off" id="hud">
   <a class="homeb pill" href="/" aria-label="More Stormie Games">&#8592;</a>
-  <div class="warm pill" title="Pond warmth"><span class="sun"></span><div class="bar"><i id="warmBar"></i></div><span class="lbl" id="warmLbl">0%</span></div>
+  <div class="warm pill" title="Pond harmony"><span class="sun"></span><div class="bar"><i id="warmBar"></i></div><span class="lbl" id="warmLbl">Alpha 10 Hz</span></div>
   <button class="mute pill" id="muteBtn" aria-label="Mute sound">&#9835;</button>
 </div>
 <div class="toast pill" id="toast"></div>
+<div class="breath" id="breath" aria-hidden="true">breathe in</div>
 
 <div class="tray pill off" id="tray" role="toolbar" aria-label="Frog snacks"></div>
 
 <div class="veil" id="intro">
   <div class="card">
     <h1 class="title">Pondlight</h1>
-    <p class="sub">Feed the sleepy frogs.<br>Warm the pond. No rush.</p>
-    <button class="go" id="startBtn">Drift in</button>
-    <p class="tiny">Tap a snack, then tap a frog. Sound on, headphones are nice.</p>
+    <p class="sub">Real binaural beats for relaxation.</p>
+    <p class="desc">Feed the sleepy frogs and each one adds its tone to a slow, calming soundscape. Breathe with the pond and let your mind slow down.</p>
+    <div class="phones pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Put on headphones</div>
+    <p class="pickl">Choose your session</p>
+    <div class="journeys">
+      <button class="jb c1" data-j="calm"><b>Calm</b><small>Alpha waves<br>10 to 8 Hz</small></button>
+      <button class="jb c2" data-j="dream"><b>Dream</b><small>Theta waves<br>7 to 5 Hz</small></button>
+      <button class="jb c3" data-j="rest"><b>Deep rest</b><small>Delta waves<br>4 to 2.5 Hz</small></button>
+    </div>
+    <p class="tiny">5 minutes. Each ear hears a slightly different tone, and your brain hears the soft pulse in between. Tap a snack, then tap a frog.</p>
     <a class="homelink" href="/">More Stormie Games</a>
   </div>
 </div>
 
 <div class="veil hide" id="outro" aria-live="polite">
   <div class="card">
-    <h2 class="title" style="font-size:clamp(36px,10vw,50px)" id="endTitle">The pond is glowing</h2>
+    <h2 class="title" style="font-size:clamp(36px,10vw,50px)" id="endTitle">Session complete</h2>
     <p class="sub" id="endLine">Every frog went to sleep happy.</p>
     <div class="stats">
       <div><b id="sFed">0</b><small>frogs fed</small></div>
-      <div><b id="sWarm">0%</b><small>pond warmth</small></div>
-      <div><b id="sFlow">0</b><small>best flow</small></div>
+      <div><b id="sWarm">0%</b><small>harmony</small></div>
+      <div><b id="sFlow">0</b><small>Hz at the end</small></div>
     </div>
     <div class="met" id="metRow"></div>
     <div>
-      <button class="go" id="againBtn">Another day</button>
-      <button class="go ghost" id="vibeBtn">Keep vibing</button>
+      <button class="go" id="againBtn">New session</button>
+      <button class="go ghost" id="vibeBtn">Keep listening</button>
     </div>
     <a class="homelink" href="/">More Stormie Games</a>
   </div>
@@ -226,7 +247,7 @@ const SPECIES = [
 
 function drawFrog(g, f, x, y, s, t){
   const sp = f.sp;
-  const breath = Math.sin(t * 2.2 + f.seed) * 0.035;
+  const breath = st.mode === 'play' ? st.breath * 0.05 : Math.sin(t * 2.2 + f.seed) * 0.035;
   const bliss = f.state === 'bliss' || f.state === 'eating';
   const sleepy = f.state === 'sleepy' || f.state === 'rising' && f.k < .5;
   const sway = bliss ? Math.sin(t * 3 + f.seed) * 0.09 : Math.sin(t * .9 + f.seed) * 0.03;
@@ -336,10 +357,18 @@ function drawKeeper(g, x, y, s, t, k){
 let W = 0, H = 0, DPR = 1, S = 1;
 let pond = { x:0, y:0, rx:0, ry:0 };
 let fg = [], slots = [], reeds = [], flowers = [], shrooms = [], stars = [], hills = [];
-const DAY = 240; // seconds in one day
+const DAY = 300; // one five-minute session
+const JOURNEYS = {
+  calm:  { name: 'Calm',      from: 10, to: 8 },
+  dream: { name: 'Dream',     from: 7,  to: 5 },
+  rest:  { name: 'Deep rest', from: 4,  to: 2.5 },
+};
+const BREATH_HZ = 0.1; // one breath every ten seconds: five in, five out
+function bandName(hz){ return hz >= 8 ? 'Alpha' : hz >= 4 ? 'Theta' : 'Delta'; }
+function hzNow(){ const j = JOURNEYS[st.journey]; return st.endless ? j.to : lerp(j.from, j.to, clamp(st.day, 0, 1)); }
 const st = {
   mode: 'title', t: 0, day: 0, warm: 0, warmShown: 0, fed: 0, flow: 0, bestFlow: 0,
-  sel: 'fly', frogs: [], parts: [], flies: [], flakes: [], spawnIn: 2.5, met: new Set(), endless: false,
+  sel: 'fly', journey: 'calm', breath: 0, t0: 0, frogs: [], parts: [], flies: [], flakes: [], spawnIn: 2.5, met: new Set(), endless: false,
   keeper: { x:0, y:0, s:0, wave:0, toss:0, quoteIn: 14 },
 };
 
@@ -428,7 +457,7 @@ function spawnFrog(){
   const fs = freeSlots(); if (!fs.length) return;
   const slot = pick(fs);
   const sp = chooseSpecies();
-  const f = { slot, sp, want: pick(ITEMS).id, state: 'rising', k: 0, patience: rand(16, 22), wait: 0, seed: rand(0, 100), look: rand(-1, 1), shake: 0 };
+  const f = { slot, sp, want: pick(ITEMS).id, state: 'rising', k: 0, patience: rand(22, 30), wait: 0, seed: rand(0, 100), look: rand(-1, 1), shake: 0 };
   if (f.want === st.lastWant && Math.random() < .5) f.want = pick(ITEMS).id;
   st.lastWant = f.want;
   slot.frog = f; st.frogs.push(f);
@@ -443,7 +472,9 @@ function frogSize(){ return 33 * S; }
 function hungryCount(){ return st.frogs.filter(f => f.state === 'hungry' || f.state === 'rising').length; }
 function targetHungry(){
   const e = st.day * DAY;
-  return st.endless ? 3 : 1 + (e > 25 ? 1 : 0) + (e > 90 ? 1 : 0);
+  if (st.endless) return 2;
+  if (st.day > .86) return 0; // the last minute: everyone drifts off to sleep
+  return 1 + (e > 30 ? 1 : 0);
 }
 
 function feed(f){
@@ -488,7 +519,7 @@ function checkMilestone(){
 /* ---------- toasts and keeper quotes ---------- */
 let toastT = 0;
 function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('on'); toastT = 3.2; }
-const QUOTES = ['no rush, friend','breathe in... and out','every frog is a little moon','far out','listen, the reeds are humming','the pond remembers kindness','we are all just floating','be like water','soup is love','what a lovely day to be a frog'];
+const QUOTES = ['let the tones carry you','slower... and slower','listen to the pulse between your ears','no rush, friend','breathe in... and out','every frog is a little moon','far out','listen, the reeds are humming','the pond remembers kindness','we are all just floating','be like water','soup is love','what a lovely day to be a frog'];
 let quote = null;
 function sayQuote(){ quote = { text: pick(QUOTES.filter(q => !quote || q !== quote.text)), age: 0, life: 4.2 }; st.keeper.wave = 1; }
 
@@ -523,7 +554,7 @@ addEventListener('keydown', e => {
 
 /* ---------- audio: lush ambient pad, plucks, water ---------- */
 const audio = (() => {
-  let activeBlooms = [], ac = null, master, wet, dry, delay, fb, muted = false, nextChord = 0, chordI = 0, timer = 0, sparkle = 0;
+  let bed = null, activeBlooms = [], ac = null, master, wet, dry, delay, fb, muted = false, nextChord = 0, chordI = 0, timer = 0, sparkle = 0;
   const midi = m => 440 * Math.pow(2, (m - 69) / 12);
   // dreamy progression in D: Dmaj9, Bm11, Gmaj7(#11), Aadd9sus
   const CHORDS = [[50, 57, 61, 64, 66], [47, 54, 57, 62, 64], [43, 54, 59, 62, 66], [45, 52, 57, 59, 64]];
@@ -580,7 +611,7 @@ const audio = (() => {
         const o = ac.createOscillator(); o.type = i === 0 ? 'sine' : 'triangle';
         o.frequency.value = midi(i === 0 ? m - 12 : m); o.detune.value = det + (Math.random() - .5) * 4;
         const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900 + st.warm * 1400; f.Q.value = .4;
-        const g = ac.createGain(); const peak = (i === 0 ? .07 : .028);
+        const g = ac.createGain(); const peak = (i === 0 ? .04 : .018);
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(peak, t0 + 2.6); g.gain.setValueAtTime(peak, t0 + dur - .5); g.gain.linearRampToValueAtTime(0, t0 + dur + 3.2);
         o.connect(f); f.connect(g); g.connect(dry); o.start(t0); o.stop(t0 + dur + 3.4);
       });
@@ -599,6 +630,24 @@ const audio = (() => {
     const g2 = ac.createGain(); g2.gain.value = .25;
     o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dry); if (toDelay) g.connect(delay);
     o.start(t0); o2.start(t0); o.stop(t0 + 2.4); o2.stop(t0 + 2.4);
+  }
+  function beatNow(){
+    if (!bed) return 8; if (bed.endless) return bed.to;
+    return lerp(bed.from, bed.to, clamp((ac.currentTime - bed.t0) / (bed.t1 - bed.t0), 0, 1));
+  }
+  function makePair(freq, vol, attack){
+    const now = ac.currentTime;
+    const m = ac.createChannelMerger(2);
+    const l = ac.createOscillator(); l.type = 'sine'; l.frequency.value = freq;
+    const r = ac.createOscillator(); r.type = 'sine';
+    r.frequency.setValueAtTime(freq + beatNow(), now);
+    if (!bed.endless && bed.t1 > now) r.frequency.linearRampToValueAtTime(freq + bed.to, bed.t1);
+    l.connect(m, 0, 0); r.connect(m, 0, 1);
+    const g = ac.createGain();
+    if (attack){ g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(vol, now + attack); } else g.gain.value = vol;
+    m.connect(g); g.connect(bed.out);
+    l.start(now); r.start(now);
+    return { l, r, g, freq };
   }
   function schedule(){
     if (!ac || ac.state !== 'running') return;
@@ -636,46 +685,66 @@ const audio = (() => {
       o.frequency.setValueAtTime(600, t); o.frequency.exponentialRampToValueAtTime(1400, t + .35);
       const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.03, t + .05); g.gain.exponentialRampToValueAtTime(.001, t + .45);
       o.connect(g); g.connect(dry); o.start(t); o.stop(t + .5); },
-    // Feeding the right snack: a binaural bloom. Each ear gets a slightly different pure tone,
-    // so with headphones you hear a slow, floaty pulse inside your head (theta to alpha range).
-    // On a phone speaker the two tones mix into a soft, wobbling shimmer instead.
+    // The heart of the game: a continuous binaural bed.
+    // Left ear gets a carrier tone, right ear the same tone plus the beat frequency.
+    // The beat glides slowly from the session's start frequency to its end frequency.
+    startBed(j, dur){
+      init(); if (!ac) return;
+      this.stopBed(2);
+      const now = ac.currentTime;
+      const fader = ac.createGain(); fader.gain.setValueAtTime(0, now); fader.gain.linearRampToValueAtTime(1, now + 6);
+      const out = ac.createGain(); out.gain.value = 1;
+      // the bed swells gently with the breathing guide (in for five seconds, out for five)
+      const lfo = ac.createOscillator(); lfo.frequency.value = BREATH_HZ; const lg = ac.createGain(); lg.gain.value = .3;
+      lfo.connect(lg); lg.connect(out.gain); lfo.start(now);
+      out.connect(fader); fader.connect(master);
+      const snd = ac.createGain(); snd.gain.value = .1; fader.connect(snd); snd.connect(dry);
+      bed = { t0: now, t1: now + dur, from: j.from, to: j.to, endless: false, out, fader, lfo, pairs: [], voices: {} };
+      // the base drone: a warm root and fifth (D3 and A3), with an octave so phone speakers carry something too
+      [[50, .055], [57, .035], [62, .018]].forEach(([m, v]) => bed.pairs.push(makePair(midi(m), v, 6)));
+    },
+    endlessBed(j){
+      if (!ac) return;
+      if (!bed){ this.startBed(j, 1); }
+      bed.endless = true; const now = ac.currentTime;
+      bed.fader.gain.cancelScheduledValues(now); bed.fader.gain.setValueAtTime(bed.fader.gain.value, now); bed.fader.gain.linearRampToValueAtTime(1, now + 4);
+      [...bed.pairs, ...Object.values(bed.voices)].forEach(p => { p.r.frequency.cancelScheduledValues(now); p.r.frequency.setTargetAtTime(p.freq + j.to, now, 1); });
+    },
+    stopBed(fade){
+      if (!ac || !bed) return;
+      const b = bed, now = ac.currentTime; bed = null;
+      b.fader.gain.cancelScheduledValues(now); b.fader.gain.setValueAtTime(b.fader.gain.value, now); b.fader.gain.linearRampToValueAtTime(0, now + fade);
+      const end = now + fade + .2;
+      [...b.pairs, ...Object.values(b.voices)].forEach(p => { p.l.stop(end); p.r.stop(end); });
+      b.lfo.stop(end);
+    },
+    // Feeding a frog: its species adds its own note to the binaural bed (same beat, so it all pulses together).
+    // Feeding the same kind again makes its voice swell.
     happy(f, flow, small){
       if (!ac || muted) return;
       const t = ac.currentTime;
-      if (small){ pluck(PENTA[6 + ((Math.random() * 4) | 0)], t, .035, 'sine'); return; }
-      activeBlooms = activeBlooms.filter(x => x > t);
-      const busy = activeBlooms.length;
-      const root = { moss: 62, lilac: 66, peach: 64, sky: 69, sun: 71 }[f.sp.id] || 62;
-      const beat = [6, 7, 7.83, 8, 10][Math.min(4, Math.floor(flow / 2))];
-      const hold = 2.6, rel = 4.2, vol = .055 / (1 + busy * .6);
-      const merge = ac.createChannelMerger(2);
-      const env = ac.createGain();
-      env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(1, t + .7);
-      env.gain.setValueAtTime(1, t + hold); env.gain.exponentialRampToValueAtTime(.0005, t + hold + rel);
-      merge.connect(env); env.connect(master);
-      const send = ac.createGain(); send.gain.value = .25; env.connect(send); send.connect(dry);
-      // carriers: the frog's note, its fifth, and a low root for headphones
-      [[root, 1], [root + 7, .6], [root - 12, .9]].forEach(([m, a], i) => {
-        const fq = midi(m);
-        const b = beat * (i === 2 ? 1 : 1 + i * .05);
-        [[fq, 0], [fq + b, 1]].forEach(([freq, ch]) => {
-          const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
-          const g = ac.createGain(); g.gain.value = vol * a;
-          o.connect(g); g.connect(merge, 0, ch);
-          o.start(t); o.stop(t + hold + rel + .1);
-        });
-      });
+      if (small || !bed){ pluck(PENTA[6 + ((Math.random() * 4) | 0)], t, .035, 'sine'); return; }
+      const id = f.sp.id;
+      const note = { moss: 62, lilac: 66, peach: 64, sky: 69, sun: 74 }[id] || 62;
+      let v = bed.voices[id];
+      const base = .022;
+      if (!v){ v = bed.voices[id] = makePair(midi(note), 0, 0); }
+      v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t);
+      v.g.gain.linearRampToValueAtTime(base * 2.6, t + 1.2);
+      v.g.gain.setTargetAtTime(base, t + 2.6, 1.6);
       // soft breath of filtered noise that swells and opens, like an exhale
-      const nb = ac.createBuffer(2, ac.sampleRate * 2, ac.sampleRate);
-      for (let c = 0; c < 2; c++){ const d = nb.getChannelData(c); let b0 = 0, b1 = 0, b2 = 0; for (let i = 0; i < d.length; i++){ const wv = Math.random() * 2 - 1; b0 = .997 * b0 + wv * .03; b1 = .985 * b1 + wv * .03; b2 = .95 * b2 + wv * .05; d[i] = (b0 + b1 + b2) * .6; } }
-      const ns = ac.createBufferSource(); ns.buffer = nb; ns.loop = true;
-      const nf = ac.createBiquadFilter(); nf.type = 'bandpass'; nf.Q.value = .8;
-      nf.frequency.setValueAtTime(300, t); nf.frequency.exponentialRampToValueAtTime(1800, t + 1.6); nf.frequency.exponentialRampToValueAtTime(500, t + hold + rel);
-      const ng = ac.createGain(); ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(.05, t + 1); ng.gain.exponentialRampToValueAtTime(.0005, t + hold + rel);
-      ns.connect(nf); nf.connect(ng); ng.connect(dry); ns.start(t); ns.stop(t + hold + rel + .1);
-      // one gentle high bell on top so it sparkles on speakers too
-      pluck(root + 24, t + .35, .03, 'sine');
-      activeBlooms.push(t + hold + rel);
+      activeBlooms = activeBlooms.filter(x => x > t);
+      if (activeBlooms.length < 2){
+        const nb = ac.createBuffer(2, ac.sampleRate * 2, ac.sampleRate);
+        for (let c = 0; c < 2; c++){ const d = nb.getChannelData(c); let b0 = 0, b1 = 0, b2 = 0; for (let i = 0; i < d.length; i++){ const wv = Math.random() * 2 - 1; b0 = .997 * b0 + wv * .03; b1 = .985 * b1 + wv * .03; b2 = .95 * b2 + wv * .05; d[i] = (b0 + b1 + b2) * .6; } }
+        const ns = ac.createBufferSource(); ns.buffer = nb; ns.loop = true;
+        const nf = ac.createBiquadFilter(); nf.type = 'bandpass'; nf.Q.value = .8;
+        nf.frequency.setValueAtTime(300, t); nf.frequency.exponentialRampToValueAtTime(1600, t + 1.6); nf.frequency.exponentialRampToValueAtTime(450, t + 6);
+        const ng = ac.createGain(); ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(.04, t + 1); ng.gain.exponentialRampToValueAtTime(.0005, t + 6);
+        ns.connect(nf); nf.connect(ng); ng.connect(dry); ns.start(t); ns.stop(t + 6.1);
+        activeBlooms.push(t + 6);
+      }
+      pluck(note + 24, t + .35, .025, 'sine');
     },
     nope(){ if (!ac) return; const t = ac.currentTime; pluck(62, t, .05, 'sine', false); pluck(61, t + .14, .04, 'sine', false); },
     chime(h){ if (!ac) return; pluck(PENTA[Math.floor(4 + h * 6)] + 12, ac.currentTime, .05, 'sine'); },
@@ -689,7 +758,11 @@ function update(dt){
   st.t += dt;
   const k = st.keeper;
   k.wave = Math.max(0, k.wave - dt * .9); k.toss = Math.max(0, k.toss - dt * 2.2);
+  st.breath = Math.sin((st.t - st.t0) * BREATH_HZ * TAU);
   if (st.mode === 'play'){
+    const bEl = $('breath');
+    bEl.textContent = Math.cos((st.t - st.t0) * BREATH_HZ * TAU) > 0 ? 'breathe in' : 'breathe out';
+    bEl.style.opacity = (Math.pow(Math.abs(Math.cos((st.t - st.t0) * BREATH_HZ * TAU)), .6) * (st.day < .15 || st.day > .86 ? .85 : .45)).toFixed(2);
     st.day += dt / DAY;
     if (st.endless && st.day >= 1) st.day = 0;
     if (!st.endless && st.day >= 1){ st.day = 1; endDay(); }
@@ -835,7 +908,8 @@ function render(){
   }
   ctx.restore();
   // pond rim glow
-  ctx.strokeStyle = `rgba(255,255,255,${.35 + w * .2})`; ctx.lineWidth = 2.5 * S;
+  const bk = st.mode === 'play' ? (st.breath + 1) / 2 : .5;
+  ctx.strokeStyle = `rgba(255,255,255,${.3 + w * .15 + bk * .25})`; ctx.lineWidth = (2 + bk * 2.5) * S;
   ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx, pond.ry, 0, 0, TAU); ctx.stroke();
   // lily pads and lotus
   for (const s of slots){
@@ -932,7 +1006,7 @@ function render(){
   }
   ctx.globalAlpha = 1;
   // dreamy breathing vignette
-  const br = .5 + Math.sin(t * .35) * .5;
+  const br = st.mode === 'play' ? (st.breath + 1) / 2 : .5 + Math.sin(t * .35) * .5;
   const vg = ctx.createRadialGradient(W / 2, H * .5, Math.min(W, H) * (.35 + br * .05), W / 2, H * .5, Math.max(W, H) * .8);
   vg.addColorStop(0, 'rgba(40,20,80,0)'); vg.addColorStop(1, `rgba(40,20,80,${.35 + night * .2})`);
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
@@ -1010,7 +1084,10 @@ function drawQuote(x, y, q){
 }
 
 /* ---------- flow ---------- */
-function startDay(){
+function startDay(j){
+  if (j) st.journey = j;
+  audio.startBed(JOURNEYS[st.journey], DAY);
+  st.t0 = st.t;
   st.mode = 'play'; st.day = 0; st.warm = 0; st.warmShown = 0; st.fed = 0; st.flow = 0; st.bestFlow = 0; msDone = 0;
   st.frogs = []; st.parts = []; st.spawnIn = 1.4; st.endless = false; st.met = new Set();
   slots.forEach(s => s.frog = null);
@@ -1022,12 +1099,12 @@ function startDay(){
 function endDay(){
   if (st.mode !== 'play') return;
   st.mode = 'end';
-  $('hud').classList.add('off'); $('tray').classList.add('off');
-  $('sFed').textContent = st.fed; $('sWarm').textContent = Math.round(st.warm * 100) + '%'; $('sFlow').textContent = st.bestFlow;
-  const lines = st.warm >= 1 ? ['The pond is glowing', 'Every frog went to sleep warm and happy.']
-    : st.warm > .6 ? ['What a lovely day', 'The pond is warm and full of flowers.']
-    : st.warm > .3 ? ['A gentle day', 'The ice melted. Tomorrow it blooms.']
-    : ['A sleepy day', 'The frogs dreamed of soup. Tomorrow is a new day.'];
+  $('hud').classList.add('off'); $('tray').classList.add('off'); $('breath').style.opacity = 0;
+  const j = JOURNEYS[st.journey];
+  $('sFed').textContent = st.fed; $('sWarm').textContent = Math.round(st.warm * 100) + '%'; $('sFlow').textContent = String(j.to);
+  const lines = st.warm >= 1 ? ['Full harmony', `Five minutes of ${j.name.toLowerCase()}. Every frog is asleep in the glow.`]
+    : st.warm > .6 ? ['Session complete', `Five minutes of ${j.name.toLowerCase()}. The pond is warm and full of flowers.`]
+    : ['Session complete', `Five minutes of ${j.name.toLowerCase()}. Take a slow breath before you get up.`];
   $('endTitle').textContent = lines[0]; $('endLine').textContent = lines[1];
   const row = $('metRow'); row.innerHTML = '';
   SPECIES.forEach(sp => {
@@ -1038,14 +1115,14 @@ function endDay(){
     row.appendChild(c);
   });
   setTimeout(() => $('outro').classList.remove('hide'), 900);
-  audio.swell();
+  audio.stopBed(10);
 }
-$('startBtn').addEventListener('click', () => { audio.resume(); startDay(); });
-$('againBtn').addEventListener('click', () => { audio.resume(); startDay(); });
+document.querySelectorAll('.jb').forEach(b => b.addEventListener('click', () => { audio.resume(); startDay(b.dataset.j); }));
+$('againBtn').addEventListener('click', () => { audio.resume(); st.mode = 'title'; $('outro').classList.add('hide'); $('intro').classList.remove('hide'); });
 $('vibeBtn').addEventListener('click', () => {
-  st.mode = 'play'; st.endless = true; st.day = 0;
+  st.mode = 'play'; st.endless = true; st.day = 0; audio.resume(); audio.endlessBed(JOURNEYS[st.journey]);
   $('outro').classList.add('hide'); $('hud').classList.remove('off'); $('tray').classList.remove('off');
-  toast('no clock now, just vibes');
+  toast(`no clock now, just ${JOURNEYS[st.journey].to} Hz`);
 });
 
 /* ---------- loop ---------- */
@@ -1056,7 +1133,7 @@ function loop(now){
   if (!hidden){
     update(dt);
     $('warmBar').style.width = (st.warmShown * 100).toFixed(1) + '%';
-    $('warmLbl').textContent = Math.round(st.warm * 100) + '%';
+    if (st.mode === 'play'){ const hz = hzNow(); $('warmLbl').textContent = `${bandName(hz)} ${hz.toFixed(1)} Hz`; }
     if ((st.t * 30 | 0) % 2 === 0) drawTray(st.t);
     render();
   }
