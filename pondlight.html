@@ -48,7 +48,8 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
 .veil{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;
   background:radial-gradient(ellipse at 50% 45%,rgba(60,40,110,.25),rgba(30,20,60,.55));transition:opacity 1.4s}
 .veil.hide{opacity:0;pointer-events:none}
-.card{max-width:420px;width:100%;text-align:center;padding:34px 26px 28px;border-radius:32px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+.veil{overflow-y:auto;touch-action:pan-y;align-items:flex-start}
+.card{margin:auto;max-width:420px;width:100%;text-align:center;padding:34px 26px 28px;border-radius:32px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 80px rgba(20,10,50,.35)}
 .title{font-size:clamp(46px,13vw,68px);font-weight:600;line-height:1;margin:0 0 10px;letter-spacing:.01em;
   background:linear-gradient(100deg,#ffe3a3,#ffb3d9,#c7b3ff,#9fe9ff,#ffe3a3);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 12s linear infinite;
@@ -79,6 +80,16 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
 .jb.c1{background:linear-gradient(100deg,rgba(255,240,196,.35),rgba(255,200,230,.25))}
 .jb.c2{background:linear-gradient(100deg,rgba(217,200,255,.32),rgba(159,233,255,.22))}
 .jb.c3{background:linear-gradient(100deg,rgba(120,110,220,.35),rgba(60,50,140,.3))}
+.steps{text-align:left;margin:14px 0 0;padding:0 0 0 4px;list-style:none;counter-reset:s;font-size:14.5px;line-height:1.45}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:0 0 9px;opacity:.92}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35)}
+.steps b{font-weight:500}
+.dim{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(14,8,34,.86);opacity:0;pointer-events:none;transition:opacity 5s ease}
+.dim.on{opacity:1}
+.dim:not(.on){transition:opacity .8s ease}
+.dim1{font-size:30px;font-weight:500;margin:0 0 8px;letter-spacing:.02em}
+.dim2{font-size:15px;opacity:.75;margin:0}
+.dim3{font-size:13px;opacity:.45;margin:22px 0 0;letter-spacing:.1em;font-variant-numeric:tabular-nums}
 .breath{position:fixed;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 104px);text-align:center;font-size:17px;letter-spacing:.14em;text-transform:lowercase;z-index:4;pointer-events:none;opacity:0;color:#fff;text-shadow:0 1px 3px rgba(60,30,110,.75),0 2px 16px rgba(60,30,110,.6)}
 @media (prefers-reduced-motion:reduce){.title,.go,.warm .sun{animation:none}}
 </style>
@@ -93,6 +104,7 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
 </div>
 <div class="toast pill" id="toast"></div>
 <div class="breath" id="breath" aria-hidden="true">breathe in</div>
+<div class="dim" id="dim" aria-live="polite"><div><p class="dim1">Close your eyes</p><p class="dim2">Just listen. The pond will wake you.</p><p class="dim3" id="dimT">1:00</p></div></div>
 
 <div class="tray pill off" id="tray" role="toolbar" aria-label="Frog snacks"></div>
 
@@ -100,7 +112,11 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div class="card">
     <h1 class="title">Pondlight</h1>
     <p class="sub">Real binaural beats for relaxation.</p>
-    <p class="desc">Feed the sleepy frogs and each one adds its tone to a slow, calming soundscape. Breathe with the pond and let your mind slow down.</p>
+    <ol class="steps">
+      <li><b>Tune the pond.</b> Feed the sleepy frogs. Each one adds its tone to the beat.</li>
+      <li><b>Breathe.</b> Hold to breathe in, let go to breathe out. Every slow breath lights a star.</li>
+      <li><b>Drift.</b> Close your eyes and just listen for a minute.</li>
+    </ol>
     <div class="phones pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Put on headphones</div>
     <p class="pickl">Choose your session</p>
     <div class="journeys">
@@ -108,7 +124,8 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
       <button class="jb c2" data-j="dream"><b>Dream</b><small>Theta waves<br>7 to 5 Hz</small></button>
       <button class="jb c3" data-j="rest"><b>Deep rest</b><small>Delta waves<br>4 to 2.5 Hz</small></button>
     </div>
-    <p class="tiny">5 minutes. Each ear hears a slightly different tone, and your brain hears the soft pulse in between. Tap a snack, then tap a frog.</p>
+    <p class="tiny">About 5 minutes. Each ear hears a slightly different tone, and your brain hears the soft pulse in between.</p>
+    <p class="tiny" id="metaLine" hidden></p>
     <a class="homelink" href="/">More Stormie Games</a>
   </div>
 </div>
@@ -119,8 +136,8 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
     <p class="sub" id="endLine">Every frog went to sleep happy.</p>
     <div class="stats">
       <div><b id="sFed">0</b><small>frogs fed</small></div>
-      <div><b id="sWarm">0%</b><small>harmony</small></div>
-      <div><b id="sFlow">0</b><small>Hz at the end</small></div>
+      <div><b id="sWarm">0</b><small>slow breaths</small></div>
+      <div><b id="sFlow">1</b><small>day streak</small></div>
     </div>
     <div class="met" id="metRow"></div>
     <div>
@@ -363,12 +380,22 @@ const JOURNEYS = {
   dream: { name: 'Dream',     from: 7,  to: 5 },
   rest:  { name: 'Deep rest', from: 4,  to: 2.5 },
 };
+const PATTERNS = {
+  calm:  [['in', 4], ['out', 6]],
+  dream: [['in', 4], ['hold', 4], ['out', 6]],
+  rest:  [['in', 4], ['hold', 7], ['out', 8]],
+};
+const BREATHS = 6, GATHER_MAX = 200, DRIFT = 60;
+// a little frog constellation: eyes, nose, belly curve
+const CONSTEL = [[-.3, -.12], [.3, -.12], [0, .0], [-.42, .2], [0, .32], [.42, .2]];
+const CONSTEL_LINES = [[0, 2], [2, 1], [0, 3], [3, 4], [4, 5], [5, 1]];
+function constelPt(i){ const sc = Math.min(W * .34, 170 * S + 40); return [W / 2 + CONSTEL[i][0] * sc, Math.max(90, (pond.y - pond.ry * 1.25) * .42) + CONSTEL[i][1] * sc]; }
 const BREATH_HZ = 0.1; // one breath every ten seconds: five in, five out
 function bandName(hz){ return hz >= 8 ? 'Alpha' : hz >= 4 ? 'Theta' : 'Delta'; }
 function hzNow(){ const j = JOURNEYS[st.journey]; return st.endless ? j.to : lerp(j.from, j.to, clamp(st.day, 0, 1)); }
 const st = {
   mode: 'title', t: 0, day: 0, warm: 0, warmShown: 0, fed: 0, flow: 0, bestFlow: 0,
-  sel: 'fly', journey: 'calm', breath: 0, t0: 0, frogs: [], parts: [], flies: [], flakes: [], spawnIn: 2.5, met: new Set(), endless: false,
+  sel: 'fly', journey: 'calm', breath: 0, t0: 0, phase: 'gather', phaseT: 0, holding: false, bi: 0, bt: 0, matched: 0, cycle: 0, guide: 0, breathsDone: 0, goodBreaths: 0, constel: [], hzT: 0, frogs: [], parts: [], flies: [], flakes: [], spawnIn: 2.5, met: new Set(), endless: false,
   keeper: { x:0, y:0, s:0, wave:0, toss:0, quoteIn: 14 },
 };
 
@@ -473,7 +500,7 @@ function hungryCount(){ return st.frogs.filter(f => f.state === 'hungry' || f.st
 function targetHungry(){
   const e = st.day * DAY;
   if (st.endless) return 2;
-  if (st.day > .86) return 0; // the last minute: everyone drifts off to sleep
+  if (st.phase !== 'gather') return 0;
   return 1 + (e > 30 ? 1 : 0);
 }
 
@@ -491,7 +518,7 @@ function land(p){
   if (p.ok){
     f.state = 'eating'; f.k = 0;
     st.fed++; st.flow++; st.bestFlow = Math.max(st.bestFlow, st.flow);
-    const gain = 0.042 * (1 + Math.min(st.flow, 8) * 0.04) * (f.sp.id === 'sun' ? 1.6 : 1);
+    const gain = 0.055 * (1 + Math.min(st.flow, 8) * 0.04) * (f.sp.id === 'sun' ? 1.6 : 1);
     st.warm = Math.min(1, st.warm + gain);
     for (let i = 0; i < 7; i++) st.parts.push({ type:'heart', x: f.slot.x + rand(-20, 20) * S, y: f.slot.y - 20 * S, vx: rand(-20, 20), vy: -rand(30, 60), age: 0, life: rand(1.4, 2.2), s: rand(5, 9) * S, c: pick(['#ffb3d9','#ffd27a','#c9a6ff','#9fe9ff']) });
     st.parts.push({ type:'note', x: f.slot.x + 18 * S, y: f.slot.y - 30 * S, age: 0, life: 2.4, ch: pick(['♪','♫']) });
@@ -524,10 +551,16 @@ let quote = null;
 function sayQuote(){ quote = { text: pick(QUOTES.filter(q => !quote || q !== quote.text)), age: 0, life: 4.2 }; st.keeper.wave = 1; }
 
 /* ---------- input ---------- */
+const holdOn = () => { if (st.mode === 'play' && (st.phase === 'breathe' || st.phase === 'settle')){ st.holding = true; } };
+const holdOff = () => { st.holding = false; };
+addEventListener('pointerup', holdOff); addEventListener('pointercancel', holdOff); addEventListener('blur', holdOff);
+addEventListener('keydown', e => { if (e.code === 'Space'){ e.preventDefault(); holdOn(); } });
+addEventListener('keyup', e => { if (e.code === 'Space') holdOff(); });
 cvs.addEventListener('pointerdown', e => {
   if (st.mode !== 'play') return;
-  const x = e.clientX, y = e.clientY;
   audio.resume();
+  if (st.phase !== 'gather'){ holdOn(); return; }
+  const x = e.clientX, y = e.clientY;
   // frogs first, nearest wins
   let best = null, bd = 1e9;
   for (const f of st.frogs){
@@ -631,17 +664,13 @@ const audio = (() => {
     o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dry); if (toDelay) g.connect(delay);
     o.start(t0); o2.start(t0); o.stop(t0 + 2.4); o2.stop(t0 + 2.4);
   }
-  function beatNow(){
-    if (!bed) return 8; if (bed.endless) return bed.to;
-    return lerp(bed.from, bed.to, clamp((ac.currentTime - bed.t0) / (bed.t1 - bed.t0), 0, 1));
-  }
+  function beatNow(){ return bed ? bed.hz : 8; }
   function makePair(freq, vol, attack){
     const now = ac.currentTime;
     const m = ac.createChannelMerger(2);
     const l = ac.createOscillator(); l.type = 'sine'; l.frequency.value = freq;
     const r = ac.createOscillator(); r.type = 'sine';
     r.frequency.setValueAtTime(freq + beatNow(), now);
-    if (!bed.endless && bed.t1 > now) r.frequency.linearRampToValueAtTime(freq + bed.to, bed.t1);
     l.connect(m, 0, 0); r.connect(m, 0, 1);
     const g = ac.createGain();
     if (attack){ g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(vol, now + attack); } else g.gain.value = vol;
@@ -688,7 +717,7 @@ const audio = (() => {
     // The heart of the game: a continuous binaural bed.
     // Left ear gets a carrier tone, right ear the same tone plus the beat frequency.
     // The beat glides slowly from the session's start frequency to its end frequency.
-    startBed(j, dur){
+    startBed(j){
       init(); if (!ac) return;
       this.stopBed(2);
       const now = ac.currentTime;
@@ -699,16 +728,34 @@ const audio = (() => {
       lfo.connect(lg); lg.connect(out.gain); lfo.start(now);
       out.connect(fader); fader.connect(master);
       const snd = ac.createGain(); snd.gain.value = .1; fader.connect(snd); snd.connect(dry);
-      bed = { t0: now, t1: now + dur, from: j.from, to: j.to, endless: false, out, fader, lfo, pairs: [], voices: {} };
+      bed = { t0: now, hz: j.from, from: j.from, to: j.to, endless: false, out, fader, lfo, lg, pairs: [], voices: {} };
       // the base drone: a warm root and fifth (D3 and A3), with an octave so phone speakers carry something too
       [[50, .055], [57, .035], [62, .018]].forEach(([m, v]) => bed.pairs.push(makePair(midi(m), v, 6)));
+    },
+    setBeat(hz){
+      if (!ac || !bed) return; bed.hz = hz; const now = ac.currentTime;
+      [...bed.pairs, ...Object.values(bed.voices)].forEach(p => p.r.frequency.setTargetAtTime(p.freq + hz, now, .8));
+    },
+    // guided breathing: the whole soundscape swells as you breathe in and softens as you breathe out
+    breathStep(kind, dur){
+      if (!ac || !bed) return; const now = ac.currentTime, g = bed.out.gain;
+      bed.lg.gain.setTargetAtTime(0, now, .4);
+      if (kind === 'hold') return;
+      g.cancelScheduledValues(now); g.setValueAtTime(g.value, now);
+      g.linearRampToValueAtTime(kind === 'in' ? 1.4 : .6, now + dur);
+    },
+    drift(){
+      if (!ac || !bed) return; const now = ac.currentTime, g = bed.out.gain;
+      g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(1.05, now + 4);
+      bed.lg.gain.setTargetAtTime(.2, now + 4, 2);
     },
     endlessBed(j){
       if (!ac) return;
       if (!bed){ this.startBed(j, 1); }
       bed.endless = true; const now = ac.currentTime;
       bed.fader.gain.cancelScheduledValues(now); bed.fader.gain.setValueAtTime(bed.fader.gain.value, now); bed.fader.gain.linearRampToValueAtTime(1, now + 4);
-      [...bed.pairs, ...Object.values(bed.voices)].forEach(p => { p.r.frequency.cancelScheduledValues(now); p.r.frequency.setTargetAtTime(p.freq + j.to, now, 1); });
+      this.setBeat(j.to);
+      bed.lg.gain.setTargetAtTime(.3, now, 1); bed.out.gain.cancelScheduledValues(now); bed.out.gain.setTargetAtTime(1, now, 1);
     },
     stopBed(fade){
       if (!ac || !bed) return;
@@ -758,24 +805,40 @@ function update(dt){
   st.t += dt;
   const k = st.keeper;
   k.wave = Math.max(0, k.wave - dt * .9); k.toss = Math.max(0, k.toss - dt * 2.2);
-  st.breath = Math.sin((st.t - st.t0) * BREATH_HZ * TAU);
+  if (st.mode !== 'play' || st.phase !== 'breathe') st.breath = Math.sin((st.t - st.t0) * BREATH_HZ * TAU);
   if (st.mode === 'play'){
+    st.phaseT += dt;
     const bEl = $('breath');
-    bEl.textContent = Math.cos((st.t - st.t0) * BREATH_HZ * TAU) > 0 ? 'breathe in' : 'breathe out';
-    bEl.style.opacity = (Math.pow(Math.abs(Math.cos((st.t - st.t0) * BREATH_HZ * TAU)), .6) * (st.day < .15 || st.day > .86 ? .85 : .45)).toFixed(2);
-    st.day += dt / DAY;
-    if (st.endless && st.day >= 1) st.day = 0;
-    if (!st.endless && st.day >= 1){ st.day = 1; endDay(); }
+    if (st.phase === 'gather'){
+      bEl.textContent = Math.cos((st.t - st.t0) * BREATH_HZ * TAU) > 0 ? 'breathe in' : 'breathe out';
+      bEl.style.opacity = (Math.pow(Math.abs(Math.cos((st.t - st.t0) * BREATH_HZ * TAU)), .6) * (st.phaseT < 40 ? .8 : .4)).toFixed(2);
+    } else bEl.style.opacity = 0;
+    if (st.endless){ st.day = (st.day + dt / DAY) % 1; }
+    else if (st.phase === 'gather'){
+      st.day = Math.min(.6, st.phaseT / GATHER_MAX * .6);
+      const inFlight = st.parts.some(p => p.type === 'throw');
+      if ((st.warm >= 1 && !inFlight && st.phaseT > 20) || st.phaseT >= GATHER_MAX) startBreathe();
+    } else if (st.phase === 'breathe'){
+      updateBreathe(dt);
+      const cyc = PATTERNS[st.journey].reduce((a, b) => a + b[1], 0);
+      st.day = lerp(st.dayFrom, .86, clamp((st.breathsDone + st.cycle / cyc) / BREATHS, 0, 1));
+    } else if (st.phase === 'drift'){
+      st.day = lerp(.86, 1, clamp(st.phaseT / DRIFT, 0, 1));
+      const left = Math.max(0, Math.ceil(DRIFT - st.phaseT));
+      $('dimT').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+      if (st.phaseT >= DRIFT) endDay();
+    }
+    st.hzT -= dt; if (st.hzT <= 0){ audio.setBeat(hzNow()); st.hzT = .3; }
     // spawning
     st.spawnIn -= dt;
     if (st.spawnIn <= 0 && hungryCount() < targetHungry()){ spawnFrog(); st.spawnIn = rand(2.2, 4.5); }
-    k.quoteIn -= dt; if (k.quoteIn <= 0){ sayQuote(); k.quoteIn = rand(32, 48); }
+    if (st.phase === 'gather'){ k.quoteIn -= dt; if (k.quoteIn <= 0){ sayQuote(); k.quoteIn = rand(32, 48); } }
   }
   // frogs
   for (const f of st.frogs){
     f.k += dt; f.shake = Math.max(0, f.shake - dt * 2.5);
     f.look = lerp(f.look, Math.sin(st.t * .5 + f.seed), dt);
-    if (f.state === 'rising' && f.k > .9){ f.state = 'hungry'; f.k = 0; }
+    if (f.state === 'rising' && f.k > .9){ if (f.stay){ f.state = 'bliss'; f.k = -1e9; } else { f.state = 'hungry'; f.k = 0; } }
     else if (f.state === 'hungry'){ f.wait += dt; if (f.wait > f.patience && st.mode === 'play'){ f.state = 'sleepy'; f.k = 0; st.flow = 0; } }
     else if (f.state === 'eating' && f.k > .7){ f.state = 'bliss'; f.k = 0; }
     else if (f.state === 'bliss' && f.k > 4.5){ f.state = 'sinking'; f.k = 0; ripple(f.slot.x, f.slot.y + 6 * S, 1); }
@@ -826,6 +889,17 @@ function render(){
   if (night > 0){
     for (const s of stars){ ctx.globalAlpha = night * (.5 + Math.sin(t * 1.5 + s.ph) * .5); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill(); }
     ctx.globalAlpha = 1;
+  }
+  // the frog constellation you light up with your breaths
+  if (st.constel.length){
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.2;
+    for (const [a, b] of CONSTEL_LINES){
+      if (st.constel[a] && st.constel[b]){ const p = constelPt(a), q = constelPt(b); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+    }
+    ctx.globalCompositeOperation = 'lighter';
+    st.constel.forEach((c, i) => { if (!c) return; const [x, y] = constelPt(i); const tw = .8 + Math.sin(t * 2 + i) * .2;
+      drawGlow(ctx, c.good ? '#ffe9a8' : '#c9c0ff', x, y, (c.good ? 26 : 16) * S * tw, .8); drawGlow(ctx, '#ffffff', x, y, 4 * S, 1); });
+    ctx.globalCompositeOperation = 'source-over';
   }
   // sun / moon: a soft orb drifting across
   const orbX = lerp(W * .15, W * .85, day), orbY = pond.y - pond.ry * 1.25 - Math.sin(day * Math.PI) * (pond.y - pond.ry * 1.25) * .75;
@@ -966,6 +1040,7 @@ function render(){
     ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(-m.s * .22, -m.s * .78, m.s * .08, 0, TAU); ctx.arc(m.s * .18, -m.s * .72, m.s * .06, 0, TAU); ctx.fill();
     ctx.restore();
   }
+  if (st.mode === 'play' && (st.phase === 'breathe' || st.phase === 'settle')) drawBreathGuide(t);
   // keeper
   const k = st.keeper;
   drawKeeper(ctx, k.x, k.y, k.s, t, k);
@@ -983,6 +1058,11 @@ function render(){
       ctx.globalCompositeOperation = 'lighter'; drawGlow(ctx, '#fff0c8', x, y, 26 * S, .6); ctx.globalCompositeOperation = 'source-over';
       if (Math.random() < .6) st.parts.push({ type:'heart', x, y, vx: rand(-10, 10), vy: rand(-10, 10), age: 0, life: .5, s: 2.5 * S, c: '#fff6c8' });
       drawItem(ctx, p.id, x, y, 16 * S, t);
+    }
+    else if (p.type === 'rise'){
+      const e = ease(kk), x = lerp(p.x0, p.x1, e) + Math.sin(kk * 9) * 14 * S * (1 - kk), y = lerp(p.y0, p.y1, e);
+      ctx.globalCompositeOperation = 'lighter'; drawGlow(ctx, p.good ? '#ffe9a8' : '#c9c0ff', x, y, 22 * S, .9); drawGlow(ctx, '#ffffff', x, y, 4 * S, 1); ctx.globalCompositeOperation = 'source-over';
+      if (kk > .97 && !p.done){ p.done = true; st.constel[p.i] = { good: p.good }; audio.chime(.95); }
     }
     else if (p.type === 'bounce'){ ctx.globalAlpha = 1 - kk; drawItem(ctx, p.id, p.x, p.y, 13 * S, t); ctx.globalAlpha = 1; }
   }
@@ -1015,6 +1095,57 @@ function render(){
   if (hueT % 6 === 0 && !REDUCED){
     cvs.style.filter = `hue-rotate(${(Math.sin(t * .07) * 14).toFixed(1)}deg) saturate(${(1 + w * .25).toFixed(2)})`;
   }
+}
+function pill(x, y, w, h){
+  ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(50,30,100,.38)';
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2) : ctx.rect(x - w / 2, y - h / 2, w, h); ctx.fill(); ctx.restore();
+}
+function drawBreathGuide(t){
+  const pat = PATTERNS[st.journey];
+  const settle = st.phase === 'settle';
+  if (settle) st.guide = Math.max(0, st.guide - .01);
+  const g = st.guide;
+  const r0 = pond.ry * .42, r1 = Math.min(pond.ry * 1.08, pond.rx * .8);
+  const r = lerp(r0, r1, g);
+  const cx = pond.x, cy = pond.y;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  drawGlow(ctx, st.holding ? '#ffd9ef' : '#d9d0ff', cx, cy, r * 1.5, .35 + g * .25);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3 * S;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+  // your breath: a soft fill that follows your finger
+  st.you = lerp(st.you || 0, st.holding ? 1 : 0, .04);
+  const yr = lerp(r0 * .6, r1, st.you);
+  ctx.fillStyle = `rgba(255,214,236,${.12 + st.you * .18})`; ctx.beginPath(); ctx.arc(cx, cy, yr, 0, TAU); ctx.fill();
+  ctx.strokeStyle = `rgba(255,200,230,${.35 + st.you * .4})`; ctx.lineWidth = 1.5 * S; ctx.setLineDash([4 * S, 6 * S]);
+  ctx.beginPath(); ctx.arc(cx, cy, yr, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  const [kind, dur] = pat[st.bi];
+  const label = settle ? 'rest' : kind === 'in' ? 'breathe in' : kind === 'hold' ? 'hold' : 'breathe out';
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(60,30,110,.7)'; ctx.shadowBlur = 10;
+  const lf = Math.round(22 * Math.min(1.4, S));
+  ctx.font = `500 ${lf}px Fredoka, sans-serif`;
+  pill(cx, cy + 4 * S, ctx.measureText(label).width + 36 * S, lf * 2.6 + (settle ? 0 : 10 * S));
+  ctx.fillStyle = '#fff'; ctx.fillText(label, cx, cy - 6 * S);
+  if (!settle){ ctx.font = `400 ${Math.round(15 * Math.min(1.4, S))}px Fredoka, sans-serif`; ctx.globalAlpha = .85; ctx.fillText(String(Math.max(1, Math.ceil(dur - st.bt))), cx, cy + 20 * S); ctx.globalAlpha = 1; }
+  for (let i = 0; i < BREATHS; i++){
+    const dx = cx + (i - (BREATHS - 1) / 2) * 16 * S, dy = cy + Math.max(r, r1 * .6) + 22 * S;
+    const c = st.constel[i];
+    ctx.fillStyle = c ? (c.good ? '#ffe9a8' : '#c9c0ff') : i < st.breathsDone ? '#ffffff' : 'rgba(255,255,255,.3)';
+    ctx.beginPath(); ctx.arc(dx, dy, (i === st.breathsDone && !settle ? 4.5 : 3.5) * S, 0, TAU); ctx.fill();
+  }
+  if (st.breathsDone < 2 && !settle){
+    ctx.shadowBlur = 8;
+    ctx.font = `400 ${Math.max(13, Math.round(13 * Math.min(1.3, S)))}px Fredoka, sans-serif`; ctx.globalAlpha = .9;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const l1 = touch ? 'hold your finger down as you breathe in' : 'hold the mouse or space as you breathe in';
+    pill(cx, cy - r1 - 27 * S, ctx.measureText(l1).width + 30 * S, 48 * S); ctx.fillStyle = '#fff';
+    ctx.fillText(touch ? 'hold your finger down as you breathe in' : 'hold the mouse or space as you breathe in', cx, cy - r1 - 36 * S);
+    ctx.fillText('let go as you breathe out', cx, cy - r1 - 18 * S);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
 }
 function drawReed(r, t, w, night){
   const sway = Math.sin(t * .9 + r.ph) * .12 + r.lean;
@@ -1084,12 +1215,78 @@ function drawQuote(x, y, q){
 }
 
 /* ---------- flow ---------- */
+function startBreathe(){
+  st.phase = 'breathe'; st.phaseT = 0; st.dayFrom = st.day;
+  st.bi = 0; st.bt = 0; st.matched = 0; st.cycle = 0; st.breathsDone = 0; st.goodBreaths = 0;
+  $('tray').classList.add('off');
+  toast(st.warm >= 1 ? 'The pond is in harmony' : 'The pond is ready');
+  // every frog settles in to breathe with you
+  for (const f of st.frogs){ if (f.state === 'hungry' || f.state === 'catching' || f.state === 'bliss' || f.state === 'eating'){ f.state = 'bliss'; f.k = -1e9; } }
+  freeSlots().forEach((slot, i) => setTimeout(() => {
+    if (st.phase !== 'breathe' || slot.frog) return;
+    const ids = [...st.met]; const sp = SPECIES.find(x => x.id === pick(ids.length ? ids : ['moss'])) || SPECIES[0];
+    const f = { slot, sp, want: 'fly', state: 'rising', k: 0, patience: 99, wait: 0, seed: rand(0, 99), look: 0, shake: 0, stay: true };
+    slot.frog = f; st.frogs.push(f); ripple(slot.x, slot.y + 6 * S, 1);
+  }, 600 + i * 450));
+  audio.swell();
+  audio.breathStep(PATTERNS[st.journey][0][0], PATTERNS[st.journey][0][1]);
+}
+function updateBreathe(dt){
+  const pat = PATTERNS[st.journey];
+  const [kind, dur] = pat[st.bi];
+  st.bt += dt; st.cycle += dt;
+  if (st.holding === (kind !== 'out')) st.matched += dt;
+  const k = clamp(st.bt / dur, 0, 1);
+  st.guide = kind === 'in' ? ease(k) : kind === 'hold' ? 1 : 1 - ease(k);
+  st.breath = st.guide * 2 - 1;
+  if (st.bt >= dur){
+    st.bt -= dur; st.bi++;
+    if (st.bi >= pat.length){ completeBreath(); st.bi = 0; }
+    if (st.phase === 'breathe'){ audio.breathStep(pat[st.bi][0], pat[st.bi][1]); audio.chime(pat[st.bi][0] === 'in' ? .3 : pat[st.bi][0] === 'hold' ? .6 : .1); }
+  }
+}
+function completeBreath(){
+  const q = st.matched / Math.max(1, st.cycle);
+  const good = q >= .6;
+  const i = st.breathsDone;
+  st.breathsDone++; if (good) st.goodBreaths++;
+  st.matched = 0; st.cycle = 0;
+  const [x1, y1] = constelPt(i);
+  st.parts.push({ type: 'rise', x0: pond.x, y0: pond.y, x1, y1, age: 0, life: 2.6, good, i });
+  toast(good ? pick(['beautiful','so slow, so good','a perfect breath','the frogs breathe with you']) : 'no wrong way to breathe');
+  if (st.breathsDone >= BREATHS){ st.phase = 'settle'; st.guide = 0; setTimeout(startDrift, 3200); }
+}
+function startDrift(){
+  if (st.mode !== 'play') return;
+  st.phase = 'drift'; st.phaseT = 0;
+  $('hud').classList.add('off');
+  $('dim').classList.add('on');
+  audio.drift();
+}
+function loadMeta(){ try { return JSON.parse(localStorage.getItem('pondlight.v1')) || {}; } catch (e) { return {}; } }
+function saveMeta(m){ try { localStorage.setItem('pondlight.v1', JSON.stringify(m)); } catch (e) {} }
+function dayKey(off = 0){ return new Date(Date.now() - off * 864e5).toLocaleDateString('sv-SE'); }
+function recordSession(){
+  const m = loadMeta();
+  m.streak = m.last === dayKey() ? (m.streak || 1) : m.last === dayKey(1) ? (m.streak || 0) + 1 : 1;
+  m.last = dayKey(); m.sessions = (m.sessions || 0) + 1; m.stars = (m.stars || 0) + st.goodBreaths;
+  saveMeta(m); return m;
+}
+function showMeta(){
+  const m = loadMeta(), el = $('metaLine');
+  if (!m.sessions){ el.hidden = true; return; }
+  const alive = m.last === dayKey() || m.last === dayKey(1);
+  el.textContent = `${alive ? `Day streak ${m.streak} · ` : ''}${m.sessions} session${m.sessions > 1 ? 's' : ''} · ${m.stars} star${m.stars === 1 ? '' : 's'} in your sky`;
+  el.hidden = false;
+}
 function startDay(j){
   if (j) st.journey = j;
-  audio.startBed(JOURNEYS[st.journey], DAY);
+  audio.startBed(JOURNEYS[st.journey]);
   st.t0 = st.t;
   st.mode = 'play'; st.day = 0; st.warm = 0; st.warmShown = 0; st.fed = 0; st.flow = 0; st.bestFlow = 0; msDone = 0;
   st.frogs = []; st.parts = []; st.spawnIn = 1.4; st.endless = false; st.met = new Set();
+  st.phase = 'gather'; st.phaseT = 0; st.constel = []; st.breathsDone = 0; st.goodBreaths = 0; st.holding = false;
+  $('dim').classList.remove('on');
   slots.forEach(s => s.frog = null);
   $('intro').classList.add('hide'); $('outro').classList.add('hide');
   $('hud').classList.remove('off'); $('tray').classList.remove('off');
@@ -1099,12 +1296,12 @@ function startDay(j){
 function endDay(){
   if (st.mode !== 'play') return;
   st.mode = 'end';
-  $('hud').classList.add('off'); $('tray').classList.add('off'); $('breath').style.opacity = 0;
+  $('hud').classList.add('off'); $('tray').classList.add('off'); $('breath').style.opacity = 0; $('dim').classList.remove('on');
   const j = JOURNEYS[st.journey];
-  $('sFed').textContent = st.fed; $('sWarm').textContent = Math.round(st.warm * 100) + '%'; $('sFlow').textContent = String(j.to);
-  const lines = st.warm >= 1 ? ['Full harmony', `Five minutes of ${j.name.toLowerCase()}. Every frog is asleep in the glow.`]
-    : st.warm > .6 ? ['Session complete', `Five minutes of ${j.name.toLowerCase()}. The pond is warm and full of flowers.`]
-    : ['Session complete', `Five minutes of ${j.name.toLowerCase()}. Take a slow breath before you get up.`];
+  const m = recordSession();
+  $('sFed').textContent = st.fed; $('sWarm').textContent = `${st.goodBreaths}/${BREATHS}`; $('sFlow').textContent = m.streak;
+  const lines = st.goodBreaths >= BREATHS ? ['Welcome back', `A full ${j.name.toLowerCase()} session. Your frog constellation is complete.`]
+    : ['Welcome back', `A ${j.name.toLowerCase()} session, ${j.from} to ${j.to} Hz. Take one more slow breath before you get up.`];
   $('endTitle').textContent = lines[0]; $('endLine').textContent = lines[1];
   const row = $('metRow'); row.innerHTML = '';
   SPECIES.forEach(sp => {
@@ -1114,13 +1311,14 @@ function endDay(){
     drawFrog(g, { sp, state: 'bliss', seed: 0, look: 0, k: 0 }, 44, 50, 28, 0);
     row.appendChild(c);
   });
-  setTimeout(() => $('outro').classList.remove('hide'), 900);
+  setTimeout(() => $('outro').classList.remove('hide'), 1300);
   audio.stopBed(10);
 }
 document.querySelectorAll('.jb').forEach(b => b.addEventListener('click', () => { audio.resume(); startDay(b.dataset.j); }));
-$('againBtn').addEventListener('click', () => { audio.resume(); st.mode = 'title'; $('outro').classList.add('hide'); $('intro').classList.remove('hide'); });
+$('againBtn').addEventListener('click', () => { audio.resume(); st.mode = 'title'; showMeta(); $('outro').classList.add('hide'); $('intro').classList.remove('hide'); });
+showMeta();
 $('vibeBtn').addEventListener('click', () => {
-  st.mode = 'play'; st.endless = true; st.day = 0; audio.resume(); audio.endlessBed(JOURNEYS[st.journey]);
+  st.mode = 'play'; st.endless = true; st.phase = 'gather'; st.day = 0; audio.resume(); audio.endlessBed(JOURNEYS[st.journey]);
   $('outro').classList.add('hide'); $('hud').classList.remove('off'); $('tray').classList.remove('off');
   toast(`no clock now, just ${JOURNEYS[st.journey].to} Hz`);
 });
