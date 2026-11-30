@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2a2050">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Pondlight | Stormie Games</title>
+<meta name="author" content="Storm Kolmodin">
+<meta name="description" content="Pondlight: a cozy, dreamy little game. Feed the sleepy frogs, warm the frozen pond and watch it bloom. No rush. Free in your browser.">
+<meta property="og:title" content="Pondlight | Stormie Games">
+<meta property="og:description" content="Feed the sleepy frogs. Warm the pond. No rush.">
+<meta property="og:image" content="https://stormie.app/pondlight-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fffaf2;--soft:#f3e6ff;--glow:#ffe9a8;--font:"Fredoka","Trebuchet MS",system-ui,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#2a2050;color:var(--ink);overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+.hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none;z-index:5;transition:opacity 1.2s}
+.hud.off{opacity:0}
+.hud > *{pointer-events:auto}
+.pill{background:rgba(70,50,130,.22);border:1px solid rgba(255,255,255,.28);border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.homeb{display:flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--ink);text-decoration:none;font-size:18px}
+.warm{flex:1;max-width:340px;margin:0 auto;height:40px;display:flex;align-items:center;gap:10px;padding:0 14px}
+.warm .sun{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0%,#ffcf6a 55%,rgba(255,170,90,0) 72%);flex:none;animation:breathe 4s ease-in-out infinite}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9fe7ff,#c9a6ff,#ff9fd0,#ffd27a);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.warm .lbl{text-shadow:0 1px 6px rgba(40,20,80,.5);font-size:13px;letter-spacing:.04em;opacity:.9;min-width:34px;text-align:right}
+.mute{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:12px;padding:10px 14px;z-index:5;transition:opacity 1.2s,transform 1.2s}
+.tray.off{opacity:0;transform:translate(-50%,30px);pointer-events:none}
+.item{position:relative;width:62px;height:62px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),background .35s,box-shadow .35s}
+.item canvas{width:46px;height:46px;pointer-events:none}
+.item.sel{transform:translateY(-8px) scale(1.08);background:rgba(255,255,255,.32);box-shadow:0 0 0 3px rgba(255,240,200,.55),0 0 28px 6px rgba(255,220,160,.55)}
+.item span{position:absolute;bottom:-17px;left:-20px;right:-20px;white-space:nowrap;text-shadow:0 1px 6px rgba(40,20,80,.6);text-align:center;font-size:11px;letter-spacing:.05em;opacity:0;transition:opacity .3s}
+.item.sel span{opacity:.95}
+
+.veil{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 45%,rgba(60,40,110,.25),rgba(30,20,60,.55));transition:opacity 1.4s}
+.veil.hide{opacity:0;pointer-events:none}
+.card{max-width:420px;width:100%;text-align:center;padding:34px 26px 28px;border-radius:32px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 80px rgba(20,10,50,.35)}
+.title{font-size:clamp(46px,13vw,68px);font-weight:600;line-height:1;margin:0 0 10px;letter-spacing:.01em;
+  background:linear-gradient(100deg,#ffe3a3,#ffb3d9,#c7b3ff,#9fe9ff,#ffe3a3);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 12s linear infinite;
+  filter:drop-shadow(0 4px 18px rgba(255,190,230,.45))}
+@keyframes flow{to{background-position:300% 0}}
+.sub{font-size:18px;line-height:1.45;margin:0 0 6px;color:var(--soft)}
+.tiny{font-size:13px;opacity:.75;margin:16px 0 0}
+.go{margin-top:22px;padding:15px 40px;border-radius:999px;border:0;font-size:19px;font-weight:500;letter-spacing:.03em;color:#3a2560;
+  background:linear-gradient(100deg,#fff0c4,#ffc8e6,#d9c8ff);box-shadow:0 8px 30px rgba(255,190,230,.45);animation:breathe 5s ease-in-out infinite}
+.go.ghost{background:rgba(255,255,255,.16);color:var(--ink);box-shadow:none;animation:none;border:1px solid rgba(255,255,255,.3);margin-left:6px;margin-right:6px}
+.stats{display:flex;justify-content:center;gap:22px;margin:18px 0 4px}
+.stats b{display:block;font-size:30px;font-weight:600}
+.stats small{font-size:12px;opacity:.8;letter-spacing:.04em}
+.met{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.met canvas{width:44px;height:44px}
+.homelink{display:inline-block;margin-top:18px;color:var(--soft);font-size:14px;opacity:.85}
+.toast{position:fixed;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 56px));transform:translateX(-50%);z-index:6;font-size:15px;letter-spacing:.02em;padding:8px 18px;opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.title,.go,.warm .sun{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="A dreamy frozen pond with sleepy frogs"></canvas>
+
+<div class="hud off" id="hud">
+  <a class="homeb pill" href="/" aria-label="More Stormie Games">&#8592;</a>
+  <div class="warm pill" title="Pond warmth"><span class="sun"></span><div class="bar"><i id="warmBar"></i></div><span class="lbl" id="warmLbl">0%</span></div>
+  <button class="mute pill" id="muteBtn" aria-label="Mute sound">&#9835;</button>
+</div>
+<div class="toast pill" id="toast"></div>
+
+<div class="tray pill off" id="tray" role="toolbar" aria-label="Frog snacks"></div>
+
+<div class="veil" id="intro">
+  <div class="card">
+    <h1 class="title">Pondlight</h1>
+    <p class="sub">Feed the sleepy frogs.<br>Warm the pond. No rush.</p>
+    <button class="go" id="startBtn">Drift in</button>
+    <p class="tiny">Tap a snack, then tap a frog. Sound on, headphones are nice.</p>
+    <a class="homelink" href="/">More Stormie Games</a>
+  </div>
+</div>
+
+<div class="veil hide" id="outro" aria-live="polite">
+  <div class="card">
+    <h2 class="title" style="font-size:clamp(36px,10vw,50px)" id="endTitle">The pond is glowing</h2>
+    <p class="sub" id="endLine">Every frog went to sleep happy.</p>
+    <div class="stats">
+      <div><b id="sFed">0</b><small>frogs fed</small></div>
+      <div><b id="sWarm">0%</b><small>pond warmth</small></div>
+      <div><b id="sFlow">0</b><small>best flow</small></div>
+    </div>
+    <div class="met" id="metRow"></div>
+    <div>
+      <button class="go" id="againBtn">Another day</button>
+      <button class="go ghost" id="vibeBtn">Keep vibing</button>
+    </div>
+    <a class="homelink" href="/">More Stormie Games</a>
+  </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const cvs = document.getElementById('world');
+const ctx = cvs.getContext('2d');
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = arr => arr[(Math.random() * arr.length) | 0];
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- colour helpers ---------- */
+function hex(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+function mix(a, b, t){ return [lerp(a[0],b[0],t), lerp(a[1],b[1],t), lerp(a[2],b[2],t)]; }
+function rgb(c, a = 1){ return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`; }
+// keyframes over the day: [phase, skyTop, skyMid, skyLow]
+const SKY = [
+  [0.00, '#8f7fd6', '#d8b4e8', '#ffd1c2'],
+  [0.22, '#8cc8f0', '#d9d0ff', '#ffe6f2'],
+  [0.50, '#a6b8ff', '#f4c4e8', '#ffe0b8'],
+  [0.72, '#6a5ab8', '#e58ac0', '#ffb98f'],
+  [0.86, '#3a2f80', '#8a5ab0', '#e88fb0'],
+  [1.00, '#1f1a4a', '#3d2f70', '#7a4f8f'],
+].map(k => [k[0], hex(k[1]), hex(k[2]), hex(k[3])]);
+function skyAt(p){
+  p = clamp(p, 0, 1);
+  for (let i = 0; i < SKY.length - 1; i++){
+    const a = SKY[i], b = SKY[i+1];
+    if (p <= b[0]){ const t = ease((p - a[0]) / (b[0] - a[0])); return [mix(a[1],b[1],t), mix(a[2],b[2],t), mix(a[3],b[3],t)]; }
+  }
+  const l = SKY[SKY.length-1]; return [l[1], l[2], l[3]];
+}
+
+/* ---------- glow sprites (pre-rendered, cheap on phones) ---------- */
+const glowCache = {};
+function glow(col){
+  if (glowCache[col]) return glowCache[col];
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'); const rg = g.createRadialGradient(32,32,0,32,32,32);
+  const k = hex(col);
+  rg.addColorStop(0, rgb(k, 1)); rg.addColorStop(0.25, rgb(k, .55)); rg.addColorStop(0.6, rgb(k, .12)); rg.addColorStop(1, rgb(k, 0));
+  g.fillStyle = rg; g.fillRect(0,0,64,64);
+  return glowCache[col] = c;
+}
+function drawGlow(g, col, x, y, r, a = 1){
+  g.globalAlpha = a; g.drawImage(glow(col), x - r, y - r, r * 2, r * 2); g.globalAlpha = 1;
+}
+
+/* ---------- snacks ---------- */
+const ITEMS = [
+  { id:'fly',    name:'Firefly' },
+  { id:'berry',  name:'Moonberry' },
+  { id:'soup',   name:'Warm soup' },
+  { id:'flower', name:'Lotus petal' },
+];
+function drawItem(g, id, x, y, s, t = 0){
+  g.save(); g.translate(x, y);
+  if (id === 'fly'){
+    const p = 0.75 + Math.sin(t * 5) * 0.25;
+    g.globalCompositeOperation = 'lighter';
+    drawGlow(g, '#ffe27a', 0, 0, s * 1.5 * p, 0.9);
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = 'rgba(255,255,255,.75)';
+    g.beginPath(); g.ellipse(-s*.28, -s*.28, s*.28, s*.15, -0.6 + Math.sin(t*30)*.3, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(s*.28, -s*.28, s*.28, s*.15, 0.6 - Math.sin(t*30)*.3, 0, TAU); g.fill();
+    g.fillStyle = '#5a4630'; g.beginPath(); g.ellipse(0, -s*.05, s*.14, s*.2, 0, 0, TAU); g.fill();
+    g.fillStyle = '#fff6b0'; g.beginPath(); g.ellipse(0, s*.2, s*.17, s*.2, 0, 0, TAU); g.fill();
+  } else if (id === 'berry'){
+    const cols = ['#ff7fb5','#ff5f9e','#ff94c4'];
+    [[-.22,.1],[.22,.1],[0,-.18],[0,.3]].forEach((o,i) => {
+      const r = s * .32;
+      const gr = g.createRadialGradient(o[0]*s - r*.3, o[1]*s - r*.35, r*.1, o[0]*s, o[1]*s, r);
+      gr.addColorStop(0, '#ffe0ef'); gr.addColorStop(.45, cols[i%3]); gr.addColorStop(1, '#b8346f');
+      g.fillStyle = gr; g.beginPath(); g.arc(o[0]*s, o[1]*s, r, 0, TAU); g.fill();
+    });
+    g.fillStyle = '#7fd69a';
+    g.beginPath(); g.ellipse(s*.18, -s*.52, s*.26, s*.11, -0.5, 0, TAU); g.fill();
+  } else if (id === 'soup'){
+    g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = s * .09; g.lineCap = 'round';
+    for (let i = -1; i <= 1; i++){
+      const o = Math.sin(t * 2 + i) * s * .08;
+      g.beginPath(); g.moveTo(i*s*.25, -s*.15);
+      g.bezierCurveTo(i*s*.25 + s*.15 + o, -s*.35, i*s*.25 - s*.15 + o, -s*.5, i*s*.25 + o, -s*.72); g.stroke();
+    }
+    const gr = g.createLinearGradient(0, -s*.1, 0, s*.5);
+    gr.addColorStop(0, '#9fd8ff'); gr.addColorStop(1, '#5f7fd8');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(-s*.62, -s*.05);
+    g.quadraticCurveTo(-s*.58, s*.52, 0, s*.52); g.quadraticCurveTo(s*.58, s*.52, s*.62, -s*.05); g.closePath(); g.fill();
+    g.fillStyle = '#ffc27a'; g.beginPath(); g.ellipse(0, -s*.05, s*.6, s*.15, 0, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(-s*.2, -s*.08, s*.14, s*.05, 0, 0, TAU); g.fill();
+  } else if (id === 'flower'){
+    for (let i = 0; i < 6; i++){
+      g.save(); g.rotate(i / 6 * TAU + t * .4);
+      const gr = g.createLinearGradient(0, 0, 0, -s*.62);
+      gr.addColorStop(0, '#fff2fb'); gr.addColorStop(1, '#d6a6ff');
+      g.fillStyle = gr; g.beginPath(); g.ellipse(0, -s*.32, s*.17, s*.33, 0, 0, TAU); g.fill(); g.restore();
+    }
+    g.fillStyle = '#ffd96a'; g.beginPath(); g.arc(0, 0, s*.17, 0, TAU); g.fill();
+  }
+  g.restore();
+}
+
+/* ---------- frogs ---------- */
+const SPECIES = [
+  { id:'moss',  name:'Moss frog',    body:'#8fd68a', belly:'#e6f7c8', dark:'#4f9a5f', weight:5, from:0 },
+  { id:'lilac', name:'Lilac frog',   body:'#c3a6f2', belly:'#f3eaff', dark:'#7f62c0', weight:3, from:0.12 },
+  { id:'peach', name:'Peach frog',   body:'#ffb59a', belly:'#fff0e2', dark:'#d0735f', weight:3, from:0.3 },
+  { id:'sky',   name:'Sky frog',     body:'#8fd8e8', belly:'#eafcff', dark:'#4f98b0', weight:2, from:0.5 },
+  { id:'sun',   name:'Golden frog',  body:'#ffd76a', belly:'#fff8d6', dark:'#d09a30', weight:1, from:0.68 },
+].map(s => ({...s, cb: hex(s.body), cl: hex(s.belly), cd: hex(s.dark)}));
+
+function drawFrog(g, f, x, y, s, t){
+  const sp = f.sp;
+  const breath = Math.sin(t * 2.2 + f.seed) * 0.035;
+  const bliss = f.state === 'bliss' || f.state === 'eating';
+  const sleepy = f.state === 'sleepy' || f.state === 'rising' && f.k < .5;
+  const sway = bliss ? Math.sin(t * 3 + f.seed) * 0.09 : Math.sin(t * .9 + f.seed) * 0.03;
+  g.save(); g.translate(x, y); g.rotate(sway);
+  g.scale(1 + breath * .6, 1 - breath);
+  // shadow on the pad
+  g.fillStyle = 'rgba(30,60,60,.22)'; g.beginPath(); g.ellipse(0, s*.42, s*.95, s*.22, 0, 0, TAU); g.fill();
+  // back feet
+  g.fillStyle = rgb(sp.cd);
+  g.beginPath(); g.ellipse(-s*.78, s*.3, s*.32, s*.17, -0.2, 0, TAU); g.fill();
+  g.beginPath(); g.ellipse(s*.78, s*.3, s*.32, s*.17, 0.2, 0, TAU); g.fill();
+  // body
+  const bg = g.createRadialGradient(-s*.3, -s*.35, s*.1, 0, 0, s*1.1);
+  bg.addColorStop(0, rgb(mix(sp.cb, [255,255,255], .35))); bg.addColorStop(.6, rgb(sp.cb)); bg.addColorStop(1, rgb(sp.cd));
+  g.fillStyle = bg; g.beginPath(); g.ellipse(0, 0, s*.88, s*.62, 0, 0, TAU); g.fill();
+  // belly
+  g.fillStyle = rgb(sp.cl, .95); g.beginPath(); g.ellipse(0, s*.2, s*.55, s*.34, 0, 0, TAU); g.fill();
+  // spots
+  g.fillStyle = rgb(sp.cd, .35);
+  g.beginPath(); g.arc(-s*.5, -s*.12, s*.08, 0, TAU); g.arc(s*.55, -s*.05, s*.06, 0, TAU); g.arc(s*.36, -s*.32, s*.05, 0, TAU); g.fill();
+  // front feet
+  g.fillStyle = rgb(mix(sp.cb, sp.cd, .3));
+  g.beginPath(); g.ellipse(-s*.3, s*.5, s*.16, s*.1, 0, 0, TAU); g.ellipse(s*.3, s*.5, s*.16, s*.1, 0, 0, TAU); g.fill();
+  // eye bumps
+  for (const ex of [-0.42, 0.42]){
+    g.fillStyle = bg; g.beginPath(); g.arc(ex*s, -s*.5, s*.27, 0, TAU); g.fill();
+    if (sleepy || bliss){
+      g.strokeStyle = '#3a2a40'; g.lineWidth = s * .065; g.lineCap = 'round';
+      g.beginPath();
+      if (bliss) g.arc(ex*s, -s*.46, s*.13, Math.PI * 1.15, Math.PI * 1.85);
+      else g.arc(ex*s, -s*.54, s*.13, Math.PI * .15, Math.PI * .85);
+      g.stroke();
+    } else {
+      const blink = (Math.sin(t * 1.3 + f.seed * 3) > 0.985) ? 0.15 : 1;
+      g.fillStyle = '#fffdf6'; g.beginPath(); g.ellipse(ex*s, -s*.52, s*.19, s*.19 * blink, 0, 0, TAU); g.fill();
+      if (blink > .5){
+        const lx = f.look * s * .04;
+        g.fillStyle = '#2c2340'; g.beginPath(); g.arc(ex*s + lx, -s*.5, s*.13, 0, TAU); g.fill();
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(ex*s + lx - s*.05, -s*.56, s*.05, 0, TAU); g.arc(ex*s + lx + s*.04, -s*.46, s*.025, 0, TAU); g.fill();
+      }
+    }
+  }
+  // cheeks
+  g.globalAlpha = bliss ? .85 : .5;
+  g.fillStyle = '#ff9fb8'; g.beginPath(); g.ellipse(-s*.55, -s*.12, s*.14, s*.08, 0, 0, TAU); g.ellipse(s*.55, -s*.12, s*.14, s*.08, 0, 0, TAU); g.fill();
+  g.globalAlpha = 1;
+  // mouth
+  g.strokeStyle = '#3a2a40'; g.lineWidth = s * .05; g.lineCap = 'round';
+  g.beginPath();
+  if (f.state === 'eating'){ g.fillStyle = '#c4506a'; g.ellipse(0, -s*.1, s*.2, s*.12 * (0.5 + Math.abs(Math.sin(t * 18)) * .5), 0, 0, TAU); g.fill(); }
+  else if (f.state === 'sleepy' && f.k > .2 && f.k < .7){ g.fillStyle = '#c4506a'; g.ellipse(0, -s*.1, s*.12, s*.14, 0, 0, TAU); g.fill(); }
+  else { g.arc(0, -s*.2, s*.22, Math.PI * .2, Math.PI * .8); g.stroke(); }
+  // golden frog gets a little crown of light
+  if (sp.id === 'sun'){
+    g.globalCompositeOperation = 'lighter';
+    drawGlow(g, '#ffe7a0', 0, -s*.2, s * 1.4, .35 + Math.sin(t*2)*.1);
+    g.globalCompositeOperation = 'source-over';
+  }
+  g.restore();
+}
+
+/* ---------- the pond keeper (an original little character) ---------- */
+function drawKeeper(g, x, y, s, t, k){
+  const bob = Math.sin(t * 1.6) * s * .03;
+  const wave = k.wave > 0 ? Math.sin(k.wave * 14) * .6 : 0;
+  const toss = k.toss > 0 ? Math.sin((1 - k.toss) * Math.PI) : 0;
+  g.save(); g.translate(x, y + bob);
+  g.fillStyle = 'rgba(30,40,60,.2)'; g.beginPath(); g.ellipse(0, s*.02, s*.55, s*.12, 0, 0, TAU); g.fill();
+  // boots
+  g.fillStyle = '#6a4a3a'; g.beginPath(); g.ellipse(-s*.18, -s*.03, s*.15, s*.08, 0, 0, TAU); g.ellipse(s*.18, -s*.03, s*.15, s*.08, 0, 0, TAU); g.fill();
+  // rainbow poncho
+  const stripes = ['#ff9fb8','#ffc98a','#fff0a0','#a8e8b0','#9fd8ff','#c9a6ff'];
+  g.save(); g.beginPath(); g.moveTo(0, -s*1.02); g.quadraticCurveTo(s*.58, -s*.55, s*.5, -s*.08); g.quadraticCurveTo(0, s*.02, -s*.5, -s*.08); g.quadraticCurveTo(-s*.58, -s*.55, 0, -s*1.02); g.closePath(); g.clip();
+  stripes.forEach((c, i) => { g.fillStyle = c; g.fillRect(-s, -s*1.05 + i * s*.17, s*2, s*.18); });
+  g.fillStyle = 'rgba(255,255,255,.5)'; for (let i = -3; i <= 3; i++){ g.beginPath(); g.arc(i*s*.14, -s*.1, s*.025, 0, TAU); g.fill(); }
+  g.restore();
+  // arm with ladle
+  g.save(); g.translate(s*.34, -s*.6); g.rotate(-0.4 - toss * 1.2 + wave);
+  g.strokeStyle = '#b08a60'; g.lineWidth = s*.06; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(s*.48, -s*.12); g.stroke();
+  g.fillStyle = '#c9cfd8'; g.beginPath(); g.ellipse(s*.56, -s*.14, s*.11, s*.07, -0.2, 0, TAU); g.fill();
+  g.fillStyle = '#ffd6b0'; g.beginPath(); g.arc(0, 0, s*.09, 0, TAU); g.fill();
+  g.restore();
+  // face
+  g.fillStyle = '#ffd6b8'; g.beginPath(); g.arc(0, -s*1.08, s*.3, 0, TAU); g.fill();
+  // big fluffy beard
+  g.fillStyle = '#fff8f0';
+  g.beginPath(); g.moveTo(-s*.28, -s*1.06); g.quadraticCurveTo(-s*.34, -s*.6, 0, -s*.52); g.quadraticCurveTo(s*.34, -s*.6, s*.28, -s*1.06); g.quadraticCurveTo(0, -s*.92, -s*.28, -s*1.06); g.fill();
+  // round tinted glasses
+  g.fillStyle = 'rgba(255,170,220,.75)'; g.strokeStyle = '#7a5a3a'; g.lineWidth = s*.03;
+  g.beginPath(); g.arc(-s*.12, -s*1.12, s*.085, 0, TAU); g.fill(); g.stroke();
+  g.beginPath(); g.arc(s*.12, -s*1.12, s*.085, 0, TAU); g.fill(); g.stroke();
+  g.fillStyle = '#ff9a8a'; g.beginPath(); g.arc(0, -s*1.03, s*.07, 0, TAU); g.fill();
+  // long knitted beanie with pom-pom, flopping over
+  const flop = Math.sin(t * 1.2) * .08;
+  g.fillStyle = '#7fc4a6';
+  g.beginPath(); g.moveTo(-s*.33, -s*1.2); g.quadraticCurveTo(-s*.25, -s*1.62, s*.12, -s*1.66);
+  g.quadraticCurveTo(s*.55, -s*1.6 + flop*s, s*.62, -s*1.3 + flop*s); g.quadraticCurveTo(s*.42, -s*1.42, s*.33, -s*1.2); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.18)';
+  for (let i = 0; i < 4; i++){ g.fillRect(-s*.3 + i * s*.16, -s*1.55 + i*s*.03, s*.05, s*.3); }
+  g.fillStyle = '#e88fb0'; g.beginPath(); g.roundRect ? g.roundRect(-s*.36, -s*1.28, s*.72, s*.12, s*.06) : g.rect(-s*.36, -s*1.28, s*.72, s*.12); g.fill();
+  g.fillStyle = '#fff0f6'; g.beginPath(); g.arc(s*.64, -s*1.27 + flop*s, s*.1, 0, TAU); g.fill();
+  g.restore();
+}
+
+/* ---------- state ---------- */
+let W = 0, H = 0, DPR = 1, S = 1;
+let pond = { x:0, y:0, rx:0, ry:0 };
+let fg = [], slots = [], reeds = [], flowers = [], shrooms = [], stars = [], hills = [];
+const DAY = 240; // seconds in one day
+const st = {
+  mode: 'title', t: 0, day: 0, warm: 0, warmShown: 0, fed: 0, flow: 0, bestFlow: 0,
+  sel: 'fly', frogs: [], parts: [], flies: [], flakes: [], spawnIn: 2.5, met: new Set(), endless: false,
+  keeper: { x:0, y:0, s:0, wave:0, toss:0, quoteIn: 14 },
+};
+
+function layout(){
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cvs.width = Math.round(W * DPR); cvs.height = Math.round(H * DPR);
+  const portrait = H > W;
+  pond.x = W / 2;
+  pond.y = portrait ? H * .47 : H * .5;
+  pond.rx = portrait ? Math.min(W * .47, H * .4) : Math.min(W * .3, H * .56);
+  pond.ry = pond.rx * (portrait ? .72 : .52);
+  S = pond.rx / 180;
+  const sl = [[-.52,-.42],[.04,-.5],[.56,-.38],[-.62,.22],[.0,-.02],[.6,.24],[-.2,.5],[.32,.5]];
+  slots = sl.map(([a, b], i) => ({ x: pond.x + a * pond.rx, y: pond.y + b * pond.ry, frog: null, pad: rand(0, TAU), i }));
+  slots.sort((a, b) => a.y - b.y);
+  // reeds around the back and sides of the pond
+  reeds = [];
+  for (let i = 0; i < 26; i++){
+    const side = i < 13 ? -1 : 1;
+    const a = rand(.62, 1.02);
+    const ang = Math.PI + side * (Math.PI / 2 - a * 1.1) * -1;
+    const px = pond.x + Math.cos(ang) * pond.rx * rand(1.0, 1.12) * side * (side < 0 ? -1 : 1);
+    const dy = rand(-.8, .15), ry = pond.y + dy * pond.ry * 1.1;
+    reeds.push({ x: pond.x + side * pond.rx * Math.sqrt(Math.max(.05, 1 - dy * dy)) * rand(1.03, 1.16), y: ry, h: rand(40, 95) * S, ph: rand(0, TAU), lean: rand(-.15, .15), cat: Math.random() < .45 });
+    void px;
+  }
+  reeds.sort((a, b) => a.y - b.y);
+  flowers = [];
+  for (let i = 0; i < 34; i++){
+    const a = rand(0, TAU), r = rand(1.06, 1.32);
+    const fx = pond.x + Math.cos(a) * pond.rx * r, fy = pond.y + Math.sin(a) * pond.ry * r * 1.05;
+    if (fy > H - 20) continue;
+    flowers.push({ x: fx, y: fy, at: rand(.25, .95), c: pick(['#ffb3d9','#c9a6ff','#fff0a0','#9fe9ff','#ffc98a']), s: rand(4, 7) * S, ph: rand(0, TAU) });
+  }
+  flowers.sort((a, b) => a.y - b.y);
+  shrooms = [];
+  for (let i = 0; i < 6; i++){
+    const a = rand(.15, .85) * Math.PI, r = rand(1.12, 1.3);
+    shrooms.push({ x: pond.x + Math.cos(a) * pond.rx * r * (i % 2 ? 1 : -1) * (Math.random() < .5 ? 1 : .9), y: pond.y + Math.sin(a) * pond.ry * r, s: rand(7, 12) * S, c: pick(['#ff9fd0','#9fe9ff','#c9a6ff','#ffd27a']), ph: rand(0, TAU) });
+  }
+  stars = [];
+  for (let i = 0; i < 70; i++) stars.push({ x: rand(0, W), y: rand(0, pond.y - pond.ry * 1.4), r: rand(.6, 1.8), ph: rand(0, TAU) });
+  hills = [0, 1, 2].map(i => ({ y: pond.y - pond.ry * (1.25 - i * .14), amp: (30 - i * 6) * S, f: rand(.004, .007) / S, ph: rand(0, TAU), i }));
+  st.keeper.s = Math.min(58 * S, 105);
+  st.keeper.x = portrait ? pond.x - pond.rx * .55 : Math.max(st.keeper.s * .9, pond.x - pond.rx * 1.22);
+  st.keeper.y = portrait ? Math.min(pond.y + pond.ry + 96 * S, H - 128) : Math.min(pond.y + pond.ry * .9, H - 40);
+  // soft foreground garden so the bottom of tall phones feels full
+  fg = [];
+  const fgY = portrait ? H - 112 : H + 30;
+  for (let i = 0; i < 9; i++){
+    const left = i % 2 === 0;
+    fg.push({ x: left ? rand(-10, W * .32) : rand(W * .68, W + 10), y: fgY - rand(0, portrait ? 70 : 20) + (portrait ? 0 : -60), s: rand(12, 22) * S, c: pick(['#ff9fd0','#9fe9ff','#c9a6ff','#ffd27a','#a8f0c0']), ph: rand(0, TAU), fern: Math.random() < .5 });
+  }
+  if (!portrait) fg = fg.slice(0, 4).map(m => ({ ...m, y: H - rand(10, 50) }));
+  fg.sort((a, b) => a.y - b.y);
+  st.flakes = [];
+  for (let i = 0; i < 60; i++) st.flakes.push(newFlake(true));
+}
+function newFlake(any){ return { x: rand(0, W), y: any ? rand(0, H) : -10, r: rand(1.2, 3.2), vy: rand(10, 26), ph: rand(0, TAU), sp: rand(.5, 1.5) }; }
+
+/* ---------- tray ---------- */
+const tray = $('tray');
+ITEMS.forEach(it => {
+  const b = document.createElement('button');
+  b.className = 'item'; b.dataset.id = it.id; b.setAttribute('aria-label', it.name);
+  const c = document.createElement('canvas'); c.width = c.height = 92; b.appendChild(c);
+  const sp = document.createElement('span'); sp.textContent = it.name; b.appendChild(sp);
+  b.addEventListener('pointerdown', e => { e.stopPropagation(); select(it.id); audio.tick(); });
+  tray.appendChild(b); it.btn = b; it.cv = c;
+});
+function select(id){ st.sel = id; ITEMS.forEach(it => it.btn.classList.toggle('sel', it.id === id)); }
+function drawTray(t){
+  ITEMS.forEach(it => { const g = it.cv.getContext('2d'); g.clearRect(0,0,92,92); drawItem(g, it.id, 46, 48, 40, t); });
+}
+
+/* ---------- gameplay ---------- */
+function freeSlots(){ return slots.filter(s => !s.frog); }
+function chooseSpecies(){
+  const pool = SPECIES.filter(s => st.warm >= s.from || st.endless);
+  let tot = pool.reduce((a, s) => a + s.weight, 0), r = Math.random() * tot;
+  for (const s of pool){ if ((r -= s.weight) <= 0) return s; }
+  return pool[0];
+}
+function spawnFrog(){
+  const fs = freeSlots(); if (!fs.length) return;
+  const slot = pick(fs);
+  const sp = chooseSpecies();
+  const f = { slot, sp, want: pick(ITEMS).id, state: 'rising', k: 0, patience: rand(16, 22), wait: 0, seed: rand(0, 100), look: rand(-1, 1), shake: 0 };
+  if (f.want === st.lastWant && Math.random() < .5) f.want = pick(ITEMS).id;
+  st.lastWant = f.want;
+  slot.frog = f; st.frogs.push(f);
+  ripple(slot.x, slot.y + 6 * S, 1);
+  for (let i = 0; i < 5; i++) st.parts.push({ type:'bubble', x: slot.x + rand(-14, 14) * S, y: slot.y, vy: -rand(14, 30), life: rand(.8, 1.4), age: 0, r: rand(2, 4) * S });
+  if (!st.met.has(sp.id)){ st.met.add(sp.id); if (st.met.size > 1) toast(`A ${sp.name.toLowerCase()} woke up`); }
+  audio.bloop();
+}
+function ripple(x, y, big){ st.parts.push({ type:'ring', x, y, age: 0, life: big ? 1.6 : 1.2, r: (big ? 34 : 22) * S }); }
+function frogSize(){ return 33 * S; }
+
+function hungryCount(){ return st.frogs.filter(f => f.state === 'hungry' || f.state === 'rising').length; }
+function targetHungry(){
+  const e = st.day * DAY;
+  return st.endless ? 3 : 1 + (e > 25 ? 1 : 0) + (e > 90 ? 1 : 0);
+}
+
+function feed(f){
+  const k = st.keeper;
+  const fromX = k.x + k.s * .9, fromY = k.y - k.s * .8;
+  k.toss = 1;
+  f.state = 'catching';
+  st.parts.push({ type:'throw', id: st.sel, x0: fromX, y0: fromY, x1: f.slot.x, y1: f.slot.y - frogSize() * .2, age: 0, life: .7, frog: f, ok: st.sel === f.want });
+  audio.toss();
+}
+function land(p){
+  const f = p.frog;
+  if (!st.frogs.includes(f)) return;
+  if (p.ok){
+    f.state = 'eating'; f.k = 0;
+    st.fed++; st.flow++; st.bestFlow = Math.max(st.bestFlow, st.flow);
+    const gain = 0.042 * (1 + Math.min(st.flow, 8) * 0.04) * (f.sp.id === 'sun' ? 1.6 : 1);
+    st.warm = Math.min(1, st.warm + gain);
+    for (let i = 0; i < 7; i++) st.parts.push({ type:'heart', x: f.slot.x + rand(-20, 20) * S, y: f.slot.y - 20 * S, vx: rand(-20, 20), vy: -rand(30, 60), age: 0, life: rand(1.4, 2.2), s: rand(5, 9) * S, c: pick(['#ffb3d9','#ffd27a','#c9a6ff','#9fe9ff']) });
+    st.parts.push({ type:'note', x: f.slot.x + 18 * S, y: f.slot.y - 30 * S, age: 0, life: 2.4, ch: pick(['♪','♫']) });
+    audio.happy(f, st.flow);
+    if (st.flow > 0 && st.flow % 5 === 0) toast(pick(['so much flow','the pond feels you','pure good vibes','groovy, keep floating']));
+    checkMilestone();
+  } else {
+    f.state = 'hungry'; f.shake = 1;
+    st.flow = 0;
+    st.parts.push({ type:'bounce', id: p.id, x: f.slot.x, y: f.slot.y - frogSize() * .3, vx: rand(-40, 40), vy: -90, age: 0, life: 1.1 });
+    audio.nope();
+  }
+}
+const MILESTONES = [
+  [.25, 'The ice is melting'],
+  [.5, 'Flowers are waking up'],
+  [.75, 'The lotus is blooming'],
+  [1, 'The pond is fully glowing'],
+];
+let msDone = 0;
+function checkMilestone(){
+  while (msDone < MILESTONES.length && st.warm >= MILESTONES[msDone][0]){ toast(MILESTONES[msDone][1]); audio.swell(); msDone++; }
+}
+
+/* ---------- toasts and keeper quotes ---------- */
+let toastT = 0;
+function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('on'); toastT = 3.2; }
+const QUOTES = ['no rush, friend','breathe in... and out','every frog is a little moon','far out','listen, the reeds are humming','the pond remembers kindness','we are all just floating','be like water','soup is love','what a lovely day to be a frog'];
+let quote = null;
+function sayQuote(){ quote = { text: pick(QUOTES.filter(q => !quote || q !== quote.text)), age: 0, life: 4.2 }; st.keeper.wave = 1; }
+
+/* ---------- input ---------- */
+cvs.addEventListener('pointerdown', e => {
+  if (st.mode !== 'play') return;
+  const x = e.clientX, y = e.clientY;
+  audio.resume();
+  // frogs first, nearest wins
+  let best = null, bd = 1e9;
+  for (const f of st.frogs){
+    const d = Math.hypot(x - f.slot.x, (y - (f.slot.y - frogSize() * .2)) * 1.1);
+    if (d < frogSize() * 1.6 && d < bd){ bd = d; best = f; }
+  }
+  if (best){
+    if (best.state === 'hungry') feed(best);
+    else if (best.state === 'bliss'){ best.k = Math.min(best.k, .3); audio.happy(best, 0, true); st.parts.push({ type:'heart', x: best.slot.x, y: best.slot.y - 30*S, vx: 0, vy: -40, age: 0, life: 1.6, s: 7*S, c:'#ffb3d9' }); }
+    return;
+  }
+  const k = st.keeper;
+  if (Math.hypot(x - k.x, y - (k.y - k.s * .8)) < k.s){ sayQuote(); audio.chime(rand(0, 1)); return; }
+  for (const fl of st.flies){
+    if (Math.hypot(x - fl.x, y - fl.y) < 26 * S){ fl.spark = 1; audio.chime(.8 + Math.random() * .2); return; }
+  }
+  const dx = (x - pond.x) / pond.rx, dy = (y - pond.y) / pond.ry;
+  if (dx * dx + dy * dy < 1){ ripple(x, y, 0); audio.drop(clamp(1 - (y - (pond.y - pond.ry)) / (pond.ry * 2), 0, 1)); }
+});
+addEventListener('keydown', e => {
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= ITEMS.length) select(ITEMS[n - 1].id);
+});
+
+/* ---------- audio: lush ambient pad, plucks, water ---------- */
+const audio = (() => {
+  let ac = null, master, wet, dry, delay, fb, muted = false, nextChord = 0, chordI = 0, timer = 0, sparkle = 0;
+  const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+  // dreamy progression in D: Dmaj9, Bm11, Gmaj7(#11), Aadd9sus
+  const CHORDS = [[50, 57, 61, 64, 66], [47, 54, 57, 62, 64], [43, 54, 59, 62, 66], [45, 52, 57, 59, 64]];
+  const PENTA = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86];
+  function init(){
+    if (ac) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0.0;
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+    master.connect(comp); comp.connect(ac.destination);
+    master.gain.linearRampToValueAtTime(muted ? 0 : .9, ac.currentTime + 3);
+    // reverb from generated noise impulse
+    const len = ac.sampleRate * 4.5, ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    const rev = ac.createConvolver(); rev.buffer = ir;
+    wet = ac.createGain(); wet.gain.value = .75; rev.connect(wet); wet.connect(master);
+    dry = ac.createGain(); dry.gain.value = .55; dry.connect(master); dry.connect(rev);
+    // dub delay
+    delay = ac.createDelay(2); delay.delayTime.value = .48; fb = ac.createGain(); fb.gain.value = .42;
+    const dl = ac.createBiquadFilter(); dl.type = 'lowpass'; dl.frequency.value = 2400;
+    delay.connect(dl); dl.connect(fb); fb.connect(delay); dl.connect(rev); dl.connect(master);
+    // soft water bed
+    const nb = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), nd = nb.getChannelData(0);
+    let last = 0; for (let i = 0; i < nd.length; i++){ last = last * .97 + (Math.random() * 2 - 1) * .03; nd[i] = last * 3; }
+    const ns = ac.createBufferSource(); ns.buffer = nb; ns.loop = true;
+    const nf = ac.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 700; nf.Q.value = .7;
+    const ng = ac.createGain(); ng.gain.value = .05;
+    const lfo = ac.createOscillator(); lfo.frequency.value = .08; const lg = ac.createGain(); lg.gain.value = .03; lfo.connect(lg); lg.connect(ng.gain); lfo.start();
+    ns.connect(nf); nf.connect(ng); ng.connect(dry); ns.start();
+    nextChord = ac.currentTime + .2;
+    timer = setInterval(schedule, 120);
+  }
+  function pad(notes, t0, dur){
+    notes.forEach((m, i) => {
+      [-7, 7].forEach(det => {
+        const o = ac.createOscillator(); o.type = i === 0 ? 'sine' : 'triangle';
+        o.frequency.value = midi(i === 0 ? m - 12 : m); o.detune.value = det + (Math.random() - .5) * 4;
+        const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900 + st.warm * 1400; f.Q.value = .4;
+        const g = ac.createGain(); const peak = (i === 0 ? .07 : .028);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(peak, t0 + 2.6); g.gain.setValueAtTime(peak, t0 + dur - .5); g.gain.linearRampToValueAtTime(0, t0 + dur + 3.2);
+        o.connect(f); f.connect(g); g.connect(dry); o.start(t0); o.stop(t0 + dur + 3.4);
+      });
+    });
+  }
+  function pluck(m, t0, vol = .12, type = 'sine', toDelay = true){
+    const o = ac.createOscillator(); o.type = type; o.frequency.value = midi(m);
+    const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = midi(m + 12);
+    const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .01); g.gain.exponentialRampToValueAtTime(.0008, t0 + 2.2);
+    const g2 = ac.createGain(); g2.gain.value = .25;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dry); if (toDelay) g.connect(delay);
+    o.start(t0); o2.start(t0); o.stop(t0 + 2.4); o2.stop(t0 + 2.4);
+  }
+  function schedule(){
+    if (!ac || ac.state !== 'running') return;
+    const now = ac.currentTime;
+    while (nextChord < now + .5){
+      const ch = CHORDS[chordI % CHORDS.length];
+      pad(ch, nextChord, 8);
+      // bells arrive as the pond warms
+      if (st.warm > .2 || st.endless){
+        const n = 2 + Math.floor(st.warm * 4);
+        for (let i = 0; i < n; i++) if (Math.random() < .6) pluck(pick(PENTA) + (Math.random() < .3 ? 12 : 0), nextChord + rand(.5, 7.5), .035 + st.warm * .02, 'sine');
+      }
+      if (st.warm > .55 || st.endless){
+        // gentle kalimba arpeggio
+        const base = ch[0] + 12;
+        [0, 7, 12, 16, 19, 16, 12, 7].forEach((iv, i) => { if (Math.random() < .75) pluck(base + iv, nextChord + i * .5 + 4, .03, 'triangle', false); });
+      }
+      nextChord += 8; chordI++;
+    }
+  }
+  return {
+    resume(){ init(); if (ac && ac.state === 'suspended') ac.resume(); },
+    toggle(){ muted = !muted; if (ac) master.gain.setTargetAtTime(muted ? 0 : .9, ac.currentTime, .3); return muted; },
+    pause(p){ if (!ac) return; if (p) ac.suspend(); else ac.resume(); },
+    tick(){ if (!ac) return; pluck(pick([74, 76, 78, 81]), ac.currentTime, .04, 'sine', false); },
+    bloop(){ if (!ac) return; const t = ac.currentTime; const o = ac.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(520, t + .12);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.08, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+      o.connect(g); g.connect(dry); o.start(t); o.stop(t + .35); },
+    drop(h){ if (!ac) return; const t = ac.currentTime; const o = ac.createOscillator(); o.type = 'sine';
+      const f0 = 500 + h * 700; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 2.2, t + .08);
+      const g = ac.createGain(); g.gain.setValueAtTime(.09, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+      o.connect(g); g.connect(dry); g.connect(delay); o.start(t); o.stop(t + .3); },
+    toss(){ if (!ac) return; const t = ac.currentTime; const o = ac.createOscillator(); o.type = 'triangle';
+      o.frequency.setValueAtTime(600, t); o.frequency.exponentialRampToValueAtTime(1400, t + .35);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.03, t + .05); g.gain.exponentialRampToValueAtTime(.001, t + .45);
+      o.connect(g); g.connect(dry); o.start(t); o.stop(t + .5); },
+    happy(f, flow, small){
+      if (!ac) return; const t = ac.currentTime;
+      // a soft little "brrp" croak
+      const o = ac.createOscillator(); o.type = 'sawtooth';
+      const base = { moss: 160, lilac: 200, peach: 180, sky: 230, sun: 260 }[f.sp.id] || 180;
+      o.frequency.setValueAtTime(base * 1.3, t); o.frequency.exponentialRampToValueAtTime(base, t + .16);
+      const am = ac.createOscillator(); am.frequency.value = 38; const amg = ac.createGain(); amg.gain.value = .5; am.connect(amg);
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = 6;
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+      amg.connect(g.gain);
+      o.connect(lp); lp.connect(g); g.connect(dry); o.start(t); am.start(t); o.stop(t + .32); am.stop(t + .32);
+      if (small) return;
+      const i = Math.min(PENTA.length - 3, 2 + Math.min(flow, 8));
+      pluck(PENTA[i], t + .12, .09); pluck(PENTA[i + 2], t + .3, .06);
+    },
+    nope(){ if (!ac) return; const t = ac.currentTime; pluck(62, t, .05, 'sine', false); pluck(61, t + .14, .04, 'sine', false); },
+    chime(h){ if (!ac) return; pluck(PENTA[Math.floor(4 + h * 6)] + 12, ac.currentTime, .05, 'sine'); },
+    swell(){ if (!ac) return; const t = ac.currentTime; [74, 78, 81, 86].forEach((m, i) => pluck(m, t + i * .18, .06, 'sine')); },
+  };
+})();
+$('muteBtn').addEventListener('click', () => { const m = audio.toggle(); $('muteBtn').innerHTML = m ? '&#215;' : '&#9835;'; $('muteBtn').setAttribute('aria-label', m ? 'Unmute sound' : 'Mute sound'); });
+
+/* ---------- update ---------- */
+function update(dt){
+  st.t += dt;
+  const k = st.keeper;
+  k.wave = Math.max(0, k.wave - dt * .9); k.toss = Math.max(0, k.toss - dt * 2.2);
+  if (st.mode === 'play'){
+    st.day += dt / DAY;
+    if (st.endless && st.day >= 1) st.day = 0;
+    if (!st.endless && st.day >= 1){ st.day = 1; endDay(); }
+    // spawning
+    st.spawnIn -= dt;
+    if (st.spawnIn <= 0 && hungryCount() < targetHungry()){ spawnFrog(); st.spawnIn = rand(2.2, 4.5); }
+    k.quoteIn -= dt; if (k.quoteIn <= 0){ sayQuote(); k.quoteIn = rand(32, 48); }
+  }
+  // frogs
+  for (const f of st.frogs){
+    f.k += dt; f.shake = Math.max(0, f.shake - dt * 2.5);
+    f.look = lerp(f.look, Math.sin(st.t * .5 + f.seed), dt);
+    if (f.state === 'rising' && f.k > .9){ f.state = 'hungry'; f.k = 0; }
+    else if (f.state === 'hungry'){ f.wait += dt; if (f.wait > f.patience && st.mode === 'play'){ f.state = 'sleepy'; f.k = 0; st.flow = 0; } }
+    else if (f.state === 'eating' && f.k > .7){ f.state = 'bliss'; f.k = 0; }
+    else if (f.state === 'bliss' && f.k > 4.5){ f.state = 'sinking'; f.k = 0; ripple(f.slot.x, f.slot.y + 6 * S, 1); }
+    else if (f.state === 'sleepy' && f.k > 2.2){ f.state = 'sinking'; f.k = 0; ripple(f.slot.x, f.slot.y + 6 * S, 1); }
+    else if (f.state === 'sinking' && f.k > .8){ f.dead = true; f.slot.frog = null; }
+  }
+  st.frogs = st.frogs.filter(f => !f.dead);
+  // particles
+  for (const p of st.parts){
+    p.age += dt;
+    if (p.type === 'bubble'){ p.y += p.vy * dt; }
+    else if (p.type === 'heart'){ p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .98; p.vy *= .985; }
+    else if (p.type === 'note'){ p.y -= 22 * dt; p.x += Math.sin(p.age * 3) * 12 * dt; }
+    else if (p.type === 'bounce'){ p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; }
+    else if (p.type === 'throw' && p.age >= p.life && !p.done){ p.done = true; land(p); }
+  }
+  st.parts = st.parts.filter(p => p.age < p.life);
+  // fireflies drift more in the evening and as it warms
+  const want = Math.round(4 + st.warm * 8 + Math.max(0, st.day - .6) * 22);
+  while (st.flies.length < want) st.flies.push({ x: rand(0, W), y: rand(pond.y - pond.ry * 1.6, pond.y + pond.ry * 1.3), ph: rand(0, TAU), sp: rand(.3, .8), spark: 0, a: 0 });
+  if (st.flies.length > want + 2) st.flies.pop();
+  for (const fl of st.flies){
+    fl.ph += dt * fl.sp; fl.x += Math.cos(fl.ph * 1.3) * 14 * dt; fl.y += Math.sin(fl.ph) * 10 * dt;
+    fl.a = Math.min(1, fl.a + dt * .4); fl.spark = Math.max(0, fl.spark - dt * 1.4);
+    if (fl.x < -20) fl.x = W + 20; if (fl.x > W + 20) fl.x = -20;
+  }
+  for (const s of st.flakes){
+    s.y += s.vy * dt * (REDUCED ? .4 : 1); s.ph += dt * s.sp; s.x += Math.sin(s.ph) * 12 * dt;
+    if (s.y > H + 10) Object.assign(s, newFlake(false));
+  }
+  if (quote){ quote.age += dt; if (quote.age > quote.life) quote = null; }
+  if (toastT > 0){ toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
+  st.warmShown = lerp(st.warmShown, st.warm, Math.min(1, dt * 1.5));
+}
+
+/* ---------- render ---------- */
+let hueT = 0;
+function render(){
+  const t = st.t, w = st.warmShown, day = st.mode === 'title' ? .12 + Math.sin(t * .05) * .05 : st.day;
+  const night = clamp((day - .7) / .3, 0, 1);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // sky
+  const [top, mid, low] = skyAt(day);
+  const sg = ctx.createLinearGradient(0, 0, 0, pond.y);
+  sg.addColorStop(0, rgb(top)); sg.addColorStop(.55, rgb(mid)); sg.addColorStop(1, rgb(low));
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+  // stars at night
+  if (night > 0){
+    for (const s of stars){ ctx.globalAlpha = night * (.5 + Math.sin(t * 1.5 + s.ph) * .5); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  // sun / moon: a soft orb drifting across
+  const orbX = lerp(W * .15, W * .85, day), orbY = pond.y - pond.ry * 1.25 - Math.sin(day * Math.PI) * (pond.y - pond.ry * 1.25) * .75;
+  ctx.globalCompositeOperation = 'lighter';
+  drawGlow(ctx, night > .5 ? '#d6d0ff' : '#ffe2b0', orbX, orbY, 110 * S, .55);
+  drawGlow(ctx, night > .5 ? '#ffffff' : '#fff6d8', orbX, orbY, 34 * S, .9);
+  // aurora ribbons, stronger as the pond warms and at dusk
+  const auroraA = (.07 + w * .2) * (.5 + night * .8 + clamp((day - .45) * 2, 0, 1) * .3);
+  const cols = [['#9fe9ff','#c9a6ff'], ['#ffb3d9','#ffd27a'], ['#a8f0c0','#9fd8ff']];
+  for (let r = 0; r < 3; r++){
+    const baseY = pond.y * (.18 + r * .12), amp = 26 * S + r * 8 * S, th = (40 + r * 14) * S;
+    const gr = ctx.createLinearGradient(0, baseY - th, W, baseY + th);
+    gr.addColorStop(0, rgb(hex(cols[r][0]), 0)); gr.addColorStop(.3, rgb(hex(cols[r][0]), auroraA)); gr.addColorStop(.7, rgb(hex(cols[r][1]), auroraA)); gr.addColorStop(1, rgb(hex(cols[r][1]), 0));
+    ctx.fillStyle = gr; ctx.beginPath();
+    for (let x = 0; x <= W + 20; x += 20){ const y = baseY + Math.sin(x * .006 / S + t * (.15 + r * .05) + r * 2) * amp + Math.sin(x * .013 / S - t * .2) * amp * .4; x ? ctx.lineTo(x, y - th * .5) : ctx.moveTo(x, y - th * .5); }
+    for (let x = W + 20; x >= 0; x -= 20){ const y = baseY + Math.sin(x * .006 / S + t * (.15 + r * .05) + r * 2 + .6) * amp + Math.sin(x * .013 / S - t * .2) * amp * .4; ctx.lineTo(x, y + th * .5); }
+    ctx.fill();
+  }
+  // drifting bokeh orbs
+  for (let i = 0; i < 9; i++){
+    const bx = (i * 137 + t * (6 + i)) % (W + 200) - 100, by = pond.y * (.15 + (i * .29 % .7)) + Math.sin(t * .3 + i) * 20;
+    drawGlow(ctx, ['#ffb3d9','#c9a6ff','#9fe9ff','#ffe2a0'][i % 4], bx, by, (30 + (i % 3) * 18) * S, .16);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  // hills
+  for (const h of hills){
+    const base = mix(mix(hex('#b6a6e0'), hex('#86c9a6'), ease(w * 1.2)), top, .35 - h.i * .1);
+    const shade = mix(base, night > 0 ? hex('#2a2458') : base, night * .6);
+    ctx.fillStyle = rgb(mix(shade, [255,255,255], .12 - h.i * .03));
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W + 10; x += 10) ctx.lineTo(x, h.y + Math.sin(x * h.f + h.ph) * h.amp + Math.sin(x * h.f * 2.3 + h.ph) * h.amp * .3);
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    // snow caps that melt
+    if (w < .5){
+      ctx.fillStyle = `rgba(255,255,255,${(1 - w * 2) * .4})`;
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (let x = 0; x <= W + 10; x += 10) ctx.lineTo(x, h.y + Math.sin(x * h.f + h.ph) * h.amp + Math.sin(x * h.f * 2.3 + h.ph) * h.amp * .3);
+      for (let x = W + 10; x >= 0; x -= 10) ctx.lineTo(x, h.y + Math.sin(x * h.f + h.ph) * h.amp + Math.sin(x * h.f * 2.3 + h.ph) * h.amp * .3 + 10 * S);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  // ground / shore: snow fading to soft moss
+  const ground = mix(hex('#eef0ff'), hex('#a8dca0'), ease(w * 1.3));
+  const groundN = mix(ground, hex('#4a4a80'), night * .55);
+  const gg = ctx.createLinearGradient(0, pond.y - pond.ry * 1.2, 0, H);
+  gg.addColorStop(0, rgb(mix(groundN, low, .25))); gg.addColorStop(1, rgb(mix(groundN, hex('#7a6ab8'), .25 + night * .2)));
+  ctx.fillStyle = gg; ctx.fillRect(0, pond.y - pond.ry * 1.18, W, H);
+  ctx.fillStyle = rgb(groundN);
+  ctx.beginPath(); ctx.ellipse(pond.x, pond.y + pond.ry * .05, pond.rx * 1.18, pond.ry * 1.22, 0, 0, TAU); ctx.fill();
+  // back reeds
+  for (const r of reeds) if (r.y < pond.y) drawReed(r, t, w, night);
+  // the pond
+  ctx.save(); ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx, pond.ry, 0, 0, TAU); ctx.clip();
+  const pg = ctx.createLinearGradient(0, pond.y - pond.ry, 0, pond.y + pond.ry);
+  pg.addColorStop(0, rgb(mix(low, hex('#8fd8e8'), .5)));
+  pg.addColorStop(.5, rgb(mix(mid, hex('#6ab8d8'), .55)));
+  pg.addColorStop(1, rgb(mix(top, hex('#3f7fb0'), .5)));
+  ctx.fillStyle = pg; ctx.fillRect(pond.x - pond.rx, pond.y - pond.ry, pond.rx * 2, pond.ry * 2);
+  // orb reflection
+  ctx.globalCompositeOperation = 'lighter';
+  drawGlow(ctx, night > .5 ? '#c9c0ff' : '#ffd9b0', orbX, pond.y + (pond.y - orbY) * .18, 70 * S, .35);
+  // shimmer
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5 * S; ctx.lineCap = 'round';
+  for (let i = 0; i < 22; i++){
+    const yy = pond.y - pond.ry * .9 + (i / 22) * pond.ry * 1.8, xx = pond.x + Math.sin(i * 7.3 + t * .4) * pond.rx * .7;
+    const len = (12 + (i % 4) * 8) * S * (.6 + Math.sin(t * 1.2 + i) * .4);
+    ctx.globalAlpha = .4 + Math.sin(t * 1.7 + i * 2) * .3;
+    ctx.beginPath(); ctx.moveTo(xx - len, yy); ctx.lineTo(xx + len, yy); ctx.stroke();
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  // ice sheet that melts away
+  const ice = 1 - ease(w * 3.2);
+  if (ice > 0.01){
+    ctx.fillStyle = `rgba(240,248,255,${ice * .55})`;
+    ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx, pond.ry, 0, 0, TAU);
+    ctx.ellipse(pond.x, pond.y, pond.rx * (.55 + (1 - ice) * .45), pond.ry * (.5 + (1 - ice) * .5), 0, 0, TAU);
+    ctx.fill('evenodd');
+    ctx.strokeStyle = `rgba(255,255,255,${ice * .5})`; ctx.lineWidth = 1;
+    for (let i = 0; i < 6; i++){ const a = i * 1.1; ctx.beginPath(); ctx.moveTo(pond.x + Math.cos(a) * pond.rx * .7, pond.y + Math.sin(a) * pond.ry * .7); ctx.lineTo(pond.x + Math.cos(a + .2) * pond.rx * .95, pond.y + Math.sin(a + .15) * pond.ry * .95); ctx.stroke(); }
+  }
+  ctx.restore();
+  // pond rim glow
+  ctx.strokeStyle = `rgba(255,255,255,${.35 + w * .2})`; ctx.lineWidth = 2.5 * S;
+  ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx, pond.ry, 0, 0, TAU); ctx.stroke();
+  // lily pads and lotus
+  for (const s of slots){
+    const pr = 30 * S;
+    ctx.save(); ctx.translate(s.x, s.y + 8 * S + Math.sin(t * .8 + s.pad) * 1.5 * S);
+    ctx.fillStyle = rgb(mix(hex('#7ccf8a'), hex('#5fae7a'), .5 + Math.sin(s.pad) * .5));
+    ctx.beginPath(); ctx.ellipse(0, 0, pr * 1.25, pr * .48, 0, s.pad * .1 + .25, s.pad * .1 + TAU - .25); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(0, 0, pr * .8, pr * .3, 0, 0, TAU); ctx.stroke();
+    if (w > .7 && !s.frog){
+      const b = ease((w - .7) * 4);
+      ctx.translate(pr * .5, -2 * S); ctx.scale(b, b);
+      for (let i = 0; i < 7; i++){ ctx.save(); ctx.rotate(-1.4 + i * .47); ctx.fillStyle = i % 2 ? '#ffd0ea' : '#fff0f8'; ctx.beginPath(); ctx.ellipse(0, -8 * S, 4 * S, 9 * S, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+      ctx.fillStyle = '#ffd96a'; ctx.beginPath(); ctx.arc(0, -3 * S, 3.5 * S, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+  // rings
+  for (const p of st.parts) if (p.type === 'ring'){
+    const k = p.age / p.life; ctx.strokeStyle = `rgba(255,255,255,${(1 - k) * .7})`; ctx.lineWidth = 1.6 * S;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * (.3 + k), p.r * (.3 + k) * .4, 0, 0, TAU); ctx.stroke();
+  }
+  // frogs (sorted back to front with the slots)
+  for (const s of slots){
+    const f = s.frog; if (!f) continue;
+    let y = s.y, a = 1;
+    const fsz = frogSize();
+    if (f.state === 'rising'){ const k = ease(f.k / .9); y += (1 - k) * fsz * .9; a = k; }
+    if (f.state === 'sinking'){ const k = ease(f.k / .8); y += k * fsz * .9; a = 1 - k; }
+    let x = s.x + (f.shake > 0 ? Math.sin(f.shake * 30) * 4 * S * f.shake : 0);
+    ctx.save(); ctx.globalAlpha = a;
+    if (f.state === 'bliss' || f.state === 'eating'){ ctx.globalCompositeOperation = 'lighter'; drawGlow(ctx, f.sp.body, x, y - fsz * .1, fsz * 2.2, .35); ctx.globalCompositeOperation = 'source-over'; }
+    drawFrog(ctx, f, x, y - fsz * .2, fsz, t);
+    ctx.restore();
+    if (f.state === 'hungry' || f.state === 'catching') drawBubble(f, x, y - fsz * 1.55, t);
+    if (f.state === 'sleepy') drawZ(x + fsz * .6, y - fsz * 1.1, f.k);
+  }
+  // front reeds and flowers
+  for (const r of reeds) if (r.y >= pond.y) drawReed(r, t, w, night);
+  for (const fl of flowers){
+    const b = ease((w - fl.at) * 6); if (b <= 0) continue;
+    ctx.save(); ctx.translate(fl.x, fl.y);
+    ctx.strokeStyle = '#6ab87a'; ctx.lineWidth = 1.5 * S; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(t + fl.ph) * 2 * S, -fl.s * 2.2 * b); ctx.stroke();
+    ctx.translate(Math.sin(t + fl.ph) * 2 * S, -fl.s * 2.2 * b); ctx.scale(b, b); ctx.rotate(t * .2 + fl.ph);
+    ctx.fillStyle = fl.c; for (let i = 0; i < 5; i++){ ctx.rotate(TAU / 5); ctx.beginPath(); ctx.ellipse(0, -fl.s * .6, fl.s * .38, fl.s * .6, 0, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = '#fff6c8'; ctx.beginPath(); ctx.arc(0, 0, fl.s * .3, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  for (const m of shrooms){
+    ctx.save(); ctx.translate(m.x, m.y);
+    ctx.globalCompositeOperation = 'lighter'; drawGlow(ctx, m.c, 0, -m.s * .6, m.s * 3, (.25 + night * .45) * (.75 + Math.sin(t * 1.4 + m.ph) * .25)); ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#fff6ee'; ctx.fillRect(-m.s * .15, -m.s * .6, m.s * .3, m.s * .6);
+    ctx.fillStyle = m.c; ctx.beginPath(); ctx.ellipse(0, -m.s * .6, m.s * .6, m.s * .42, 0, Math.PI, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(-m.s * .22, -m.s * .78, m.s * .08, 0, TAU); ctx.arc(m.s * .18, -m.s * .72, m.s * .06, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  // keeper
+  const k = st.keeper;
+  drawKeeper(ctx, k.x, k.y, k.s, t, k);
+  for (const m of fg) drawFg(m, t, w, night);
+  if (quote) drawQuote(k.x, k.y - k.s * 1.95, quote);
+  // particles on top
+  ctx.globalCompositeOperation = 'source-over';
+  for (const p of st.parts){
+    const kk = p.age / p.life;
+    if (p.type === 'bubble'){ ctx.strokeStyle = `rgba(255,255,255,${1 - kk})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.stroke(); }
+    else if (p.type === 'heart'){ ctx.globalAlpha = 1 - kk; drawHeart(p.x, p.y, p.s * (1 + kk * .3), p.c); ctx.globalAlpha = 1; }
+    else if (p.type === 'note'){ ctx.globalAlpha = 1 - kk; ctx.fillStyle = '#fff'; ctx.font = `${20 * S}px ${getComputedStyle(document.body).fontFamily}`; ctx.fillText(p.ch, p.x, p.y); ctx.globalAlpha = 1; }
+    else if (p.type === 'throw'){
+      const e = ease(kk), x = lerp(p.x0, p.x1, e), y = lerp(p.y0, p.y1, e) - Math.sin(kk * Math.PI) * 90 * S;
+      ctx.globalCompositeOperation = 'lighter'; drawGlow(ctx, '#fff0c8', x, y, 26 * S, .6); ctx.globalCompositeOperation = 'source-over';
+      if (Math.random() < .6) st.parts.push({ type:'heart', x, y, vx: rand(-10, 10), vy: rand(-10, 10), age: 0, life: .5, s: 2.5 * S, c: '#fff6c8' });
+      drawItem(ctx, p.id, x, y, 16 * S, t);
+    }
+    else if (p.type === 'bounce'){ ctx.globalAlpha = 1 - kk; drawItem(ctx, p.id, p.x, p.y, 13 * S, t); ctx.globalAlpha = 1; }
+  }
+  // fireflies
+  ctx.globalCompositeOperation = 'lighter';
+  for (const fl of st.flies){
+    const tw = .55 + Math.sin(t * 2.5 + fl.ph * 4) * .45;
+    drawGlow(ctx, '#ffe58a', fl.x, fl.y, (10 + fl.spark * 30) * S, fl.a * (.25 + night * .5 + fl.spark) * tw);
+    drawGlow(ctx, '#ffffff', fl.x, fl.y, 2.5 * S, fl.a * tw);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  // snow becomes floating petals and pollen as it warms
+  for (const s of st.flakes){
+    const petal = w > .35 && (s.r * 10 | 0) % 2 === 0;
+    if (petal){
+      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.ph); ctx.globalAlpha = clamp((w - .35) * 3, 0, .85);
+      ctx.fillStyle = (s.r * 7 | 0) % 2 ? '#ffc8e4' : '#e6d4ff'; ctx.beginPath(); ctx.ellipse(0, 0, s.r * 1.6, s.r * .8, 0, 0, TAU); ctx.fill(); ctx.restore();
+    } else {
+      ctx.globalAlpha = .75 - (w > .6 ? (w - .6) : 0); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * .8, 0, TAU); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+  // dreamy breathing vignette
+  const br = .5 + Math.sin(t * .35) * .5;
+  const vg = ctx.createRadialGradient(W / 2, H * .5, Math.min(W, H) * (.35 + br * .05), W / 2, H * .5, Math.max(W, H) * .8);
+  vg.addColorStop(0, 'rgba(40,20,80,0)'); vg.addColorStop(1, `rgba(40,20,80,${.35 + night * .2})`);
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  // slow hue drift on the whole canvas (GPU filter, very cheap)
+  hueT += 1;
+  if (hueT % 6 === 0 && !REDUCED){
+    cvs.style.filter = `hue-rotate(${(Math.sin(t * .07) * 14).toFixed(1)}deg) saturate(${(1 + w * .25).toFixed(2)})`;
+  }
+}
+function drawReed(r, t, w, night){
+  const sway = Math.sin(t * .9 + r.ph) * .12 + r.lean;
+  const col = rgb(mix(mix(hex('#c8b890'), hex('#6ab87a'), ease(w * 1.4)), hex('#3a3a70'), night * .5));
+  ctx.strokeStyle = col; ctx.lineWidth = 2.2 * S; ctx.lineCap = 'round';
+  const tx = r.x + Math.sin(sway) * r.h, ty = r.y - Math.cos(sway) * r.h;
+  ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.quadraticCurveTo(r.x + sway * r.h * .2, r.y - r.h * .6, tx, ty); ctx.stroke();
+  if (r.cat){ ctx.fillStyle = rgb(mix(hex('#8a5a3a'), hex('#3a3060'), night * .5)); ctx.save(); ctx.translate(lerp(r.x, tx, .82), lerp(r.y, ty, .82)); ctx.rotate(sway); ctx.beginPath(); ctx.ellipse(0, 0, 3 * S, 9 * S, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  if (w < .4){ ctx.fillStyle = `rgba(255,255,255,${(1 - w / .4) * .9})`; ctx.beginPath(); ctx.arc(tx, ty, 2.6 * S, 0, TAU); ctx.fill(); }
+}
+function drawFg(m, t, w, night){
+  ctx.save(); ctx.translate(m.x, m.y);
+  if (m.fern){
+    const col = rgb(mix(mix(hex('#b8a8d8'), hex('#7cc890'), ease(w * 1.3)), hex('#3a3a70'), night * .45));
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2 * S; ctx.lineCap = 'round';
+    for (let j = -2; j <= 2; j++){
+      const a = j * .35 + Math.sin(t * .7 + m.ph + j) * .06, L = m.s * (4 - Math.abs(j) * .6);
+      ctx.save(); ctx.rotate(a);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(L * .2, -L * .5, 0, -L); ctx.stroke();
+      for (let q = 1; q < 7; q++){ const yy = -L * q / 7, ll = m.s * .5 * (1 - q / 8); ctx.beginPath(); ctx.ellipse(-ll * .6, yy, ll * .7, ll * .25, .5, 0, TAU); ctx.ellipse(ll * .6, yy, ll * .7, ll * .25, -.5, 0, TAU); ctx.fill(); }
+      ctx.restore();
+    }
+  } else {
+    ctx.globalCompositeOperation = 'lighter'; drawGlow(ctx, m.c, 0, -m.s, m.s * 3.4, (.22 + night * .5) * (.75 + Math.sin(t * 1.1 + m.ph) * .25)); ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#fff4ee'; ctx.beginPath(); ctx.moveTo(-m.s * .22, 0); ctx.quadraticCurveTo(-m.s * .15, -m.s * .7, -m.s * .12, -m.s); ctx.lineTo(m.s * .12, -m.s); ctx.quadraticCurveTo(m.s * .2, -m.s * .6, m.s * .22, 0); ctx.fill();
+    const cg = ctx.createRadialGradient(-m.s * .2, -m.s * 1.3, m.s * .1, 0, -m.s, m.s * .9);
+    cg.addColorStop(0, '#ffffff'); cg.addColorStop(.35, m.c); cg.addColorStop(1, rgb(mix(hex(m.c), [80, 50, 140], .35)));
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(0, -m.s, m.s * .85, m.s * .6, 0, Math.PI, TAU); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.arc(-m.s * .35, -m.s * 1.25, m.s * .1, 0, TAU); ctx.arc(m.s * .25, -m.s * 1.35, m.s * .08, 0, TAU); ctx.arc(m.s * .05, -m.s * 1.12, m.s * .06, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawHeart(x, y, s, c){
+  ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y + s * .35);
+  ctx.bezierCurveTo(x - s, y - s * .3, x - s * .45, y - s, x, y - s * .45);
+  ctx.bezierCurveTo(x + s * .45, y - s, x + s, y - s * .3, x, y + s * .35); ctx.fill();
+}
+function drawBubble(f, x, y, t){
+  const r = 22 * S, bob = Math.sin(t * 2 + f.seed) * 2.5 * S;
+  y += bob;
+  const pat = f.state === 'hungry' ? 1 - f.wait / f.patience : 1;
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,.88)';
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(x - r * .35, y + r * 1.15, r * .18, 0, TAU); ctx.arc(x - r * .15, y + r * 1.55, r * .1, 0, TAU); ctx.fill();
+  // patience ring, soft and slow
+  ctx.strokeStyle = pat > .35 ? 'rgba(180,140,255,.7)' : 'rgba(255,150,190,.8)'; ctx.lineWidth = 2.5 * S; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(x, y, r + 3 * S, -Math.PI / 2, -Math.PI / 2 + TAU * pat); ctx.stroke();
+  drawItem(ctx, f.want, x, y + 1 * S, 14 * S, t);
+  ctx.restore();
+}
+function drawZ(x, y, k){
+  ctx.fillStyle = `rgba(255,255,255,${1 - k / 2.2})`; ctx.font = `600 ${14 * S}px Fredoka, sans-serif`;
+  ctx.fillText('z', x, y - k * 10 * S); ctx.font = `600 ${11 * S}px Fredoka, sans-serif`; ctx.fillText('z', x + 10 * S, y - 14 * S - k * 12 * S);
+}
+function drawQuote(x, y, q){
+  const a = Math.min(1, q.age * 3, (q.life - q.age) * 2);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.font = `500 ${Math.max(13, 14 * S)}px Fredoka, sans-serif`;
+  const tw = ctx.measureText(q.text).width, pad = 12;
+  let bx = clamp(x - tw / 2 - pad, 8, W - tw - pad * 2 - 8);
+  ctx.fillStyle = 'rgba(255,255,255,.9)';
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, y - 18, tw + pad * 2, 32, 16) : ctx.rect(bx, y - 18, tw + pad * 2, 32); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x - 6, y + 14); ctx.lineTo(x + 2, y + 24); ctx.lineTo(x + 8, y + 14); ctx.fill();
+  ctx.fillStyle = '#4a3470'; ctx.fillText(q.text, bx + pad, y + 3);
+  ctx.restore();
+}
+
+/* ---------- flow ---------- */
+function startDay(){
+  st.mode = 'play'; st.day = 0; st.warm = 0; st.warmShown = 0; st.fed = 0; st.flow = 0; st.bestFlow = 0; msDone = 0;
+  st.frogs = []; st.parts = []; st.spawnIn = 1.4; st.endless = false; st.met = new Set();
+  slots.forEach(s => s.frog = null);
+  $('intro').classList.add('hide'); $('outro').classList.add('hide');
+  $('hud').classList.remove('off'); $('tray').classList.remove('off');
+  select(st.sel);
+  setTimeout(() => sayQuote(), 2500);
+}
+function endDay(){
+  if (st.mode !== 'play') return;
+  st.mode = 'end';
+  $('hud').classList.add('off'); $('tray').classList.add('off');
+  $('sFed').textContent = st.fed; $('sWarm').textContent = Math.round(st.warm * 100) + '%'; $('sFlow').textContent = st.bestFlow;
+  const lines = st.warm >= 1 ? ['The pond is glowing', 'Every frog went to sleep warm and happy.']
+    : st.warm > .6 ? ['What a lovely day', 'The pond is warm and full of flowers.']
+    : st.warm > .3 ? ['A gentle day', 'The ice melted. Tomorrow it blooms.']
+    : ['A sleepy day', 'The frogs dreamed of soup. Tomorrow is a new day.'];
+  $('endTitle').textContent = lines[0]; $('endLine').textContent = lines[1];
+  const row = $('metRow'); row.innerHTML = '';
+  SPECIES.forEach(sp => {
+    const c = document.createElement('canvas'); c.width = c.height = 88; c.title = sp.name;
+    const g = c.getContext('2d');
+    if (!st.met.has(sp.id)) g.globalAlpha = .22;
+    drawFrog(g, { sp, state: 'bliss', seed: 0, look: 0, k: 0 }, 44, 50, 28, 0);
+    row.appendChild(c);
+  });
+  setTimeout(() => $('outro').classList.remove('hide'), 900);
+  audio.swell();
+}
+$('startBtn').addEventListener('click', () => { audio.resume(); startDay(); });
+$('againBtn').addEventListener('click', () => { audio.resume(); startDay(); });
+$('vibeBtn').addEventListener('click', () => {
+  st.mode = 'play'; st.endless = true; st.day = 0;
+  $('outro').classList.add('hide'); $('hud').classList.remove('off'); $('tray').classList.remove('off');
+  toast('no clock now, just vibes');
+});
+
+/* ---------- loop ---------- */
+let last = performance.now(), hidden = false;
+document.addEventListener('visibilitychange', () => { hidden = document.hidden; audio.pause(hidden); last = performance.now(); });
+function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!hidden){
+    update(dt);
+    $('warmBar').style.width = (st.warmShown * 100).toFixed(1) + '%';
+    $('warmLbl').textContent = Math.round(st.warm * 100) + '%';
+    if ((st.t * 30 | 0) % 2 === 0) drawTray(st.t);
+    render();
+  }
+  requestAnimationFrame(loop);
+}
+addEventListener('resize', layout);
+layout(); select('fly');
+// the title screen shows the pond already half-awake and dreamy
+st.warmShown = .45;
+for (let i = 0; i < 3; i++) setTimeout(() => { if (st.mode === 'title'){ const fs = freeSlots(); if (fs.length){ const s = pick(fs); const f = { slot: s, sp: pick(SPECIES), want: 'fly', state: 'bliss', k: -999, patience: 99, wait: 0, seed: rand(0, 99), look: 0, shake: 0 }; s.frog = f; st.frogs.push(f); } } }, 300 + i * 500);
+requestAnimationFrame(loop);
+// testing hook
+window.__pond = { st, startDay, endDay, slots, feed, select };
+})();
+</script>
+<script src="feedback.js" data-game="Pondlight" defer></script>
+</body>
+</html>
