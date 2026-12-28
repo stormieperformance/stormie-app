@@ -39,12 +39,12 @@ a{color:#e8cfa0}
   if (!document.createElement('canvas').getContext('webgl2'))
     return stop('Your browser cannot run this game. Try the latest Chrome, Edge, Firefox or Safari.');
   const dir = 'dusk-district/Build/', s = document.createElement('script');
-  s.src = dir + 'b1cf7654ce89b327732aebe83ca4897e.loader.js';
+  s.src = dir + 'f7f0d6377ee62a79356c376ce4a2a04e.loader.js';
   s.onerror = () => stop('The game could not load. Check your connection and reload the page.');
   s.onload = () => createUnityInstance($('game'), {
-    dataUrl: dir + '0b0c0b3cae97867388fcad43683d578e.data.unityweb',
-    frameworkUrl: dir + '9c56400c1ea87c28e3ac030334771dde.framework.js.unityweb',
-    codeUrl: dir + '6bef1e0efb01911e3bef59cfe83191d1.wasm.unityweb',
+    dataUrl: dir + '9d4c825d6d82657e424f27f1363a922c.data.unityweb',
+    frameworkUrl: dir + '722b93d94772835cd9287f83925da898.framework.js.unityweb',
+    codeUrl: dir + '0b34d789f6796b3a51fdb4ef9760411c.wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets', companyName: 'Stormie Games', productName: 'Dusk District', productVersion: '0.1.0',
     devicePixelRatio: Math.min(devicePixelRatio, 1.25)
   }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; $('game').focus(); })
