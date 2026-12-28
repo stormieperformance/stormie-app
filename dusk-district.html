@@ -19,6 +19,15 @@ h1{margin:0;font-size:clamp(28px,6vw,54px);letter-spacing:.06em;line-height:1.1}
 #bar{width:min(320px,70vw);height:4px;background:#23262d}
 #fill{width:0;height:100%;background:#e9e6df;transition:width .2s}
 a{color:#e8cfa0}
+#hint{display:none;margin:0;align-items:center;gap:10px;color:#e8cfa0}
+.phone #hint{display:flex}
+#turn{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#05070b}
+#turn[hidden]{display:none}
+#turn h2{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.2}
+#turn p{margin:0;color:#b3afa6}
+#turn svg{width:84px;height:84px;animation:turn 2.4s ease-in-out infinite}
+@keyframes turn{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#turn svg{animation:none}}
 #back{position:fixed;left:16px;top:14px;font-size:14px;text-decoration:none}
 </style>
 </head>
@@ -27,14 +36,35 @@ a{color:#e8cfa0}
 <div id="load">
   <a id="back" href="/">&larr; Stormie Games</a>
   <h1>DUSK DISTRICT</h1>
-  <p id="msg" role="status">Loading, about 30 MB the first time.</p>
+  <p id="msg" role="status">Loading, about 40 MB the first time.</p>
+  <p id="hint"><svg width="16" height="26" viewBox="0 0 16 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="14" height="24" rx="3"/><path d="M6 21.5h4"/></svg>Hold your phone upright to play.</p>
   <div id="bar"><div id="fill"></div></div>
+</div>
+<div id="turn" role="alert" hidden>
+  <svg viewBox="0 0 84 84" fill="none" stroke="#e8cfa0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><rect x="23" y="8" width="38" height="68" rx="7"/><path d="M37 67h10"/></svg>
+  <h2>Turn your phone upright</h2>
+  <p>Dusk District is played vertically. The game waits for you.</p>
 </div>
 <script>
 (() => {
   const $ = id => document.getElementById(id), load = $('load'), msg = $('msg');
   const stop = html => { msg.innerHTML = html; $('bar').style.display = 'none'; };
   const phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  // Phones play upright. Held sideways, the game stands still and silent behind a note until it is turned back.
+  if (phone && Math.min(screen.width, screen.height) < 600) {
+    document.documentElement.classList.add('phone');
+    const side = matchMedia('(orientation: landscape)'), raf = window.requestAnimationFrame.bind(window), sounds = [];
+    let waiting = [], muted = [];
+    const held = () => side.matches && window.dusk;
+    window.requestAnimationFrame = f => held() ? (waiting.push(f), 0) : raf(f);
+    for (const k of ['AudioContext', 'webkitAudioContext']) if (window[k]) window[k] = class extends window[k] { constructor(...a) { super(...a); sounds.push(this); } };
+    const check = () => {
+      $('turn').hidden = !side.matches;
+      if (held()) { if (!muted.length) { muted = sounds.filter(c => c.state === 'running'); muted.forEach(c => c.suspend()); } }
+      else { muted.forEach(c => c.resume()); muted = []; const w = waiting; waiting = []; w.forEach(f => raf(f)); }
+    };
+    side.addEventListener('change', check); check(); window.duskTurn = check;
+  }
   if (!document.createElement('canvas').getContext('webgl2'))
     return stop('Your browser cannot run this game. Try the latest Chrome, Edge, Firefox or Safari.');
   const dir = 'dusk-district/Build/', s = document.createElement('script');
@@ -46,7 +76,7 @@ a{color:#e8cfa0}
     codeUrl: dir + '1b03b53f-wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets', companyName: 'Stormie Games', productName: 'Dusk District', productVersion: '0.1.0',
     devicePixelRatio: Math.min(devicePixelRatio, phone ? 1.5 : 1.25)
-  }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; $('game').focus(); })
+  }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; if (window.duskTurn) duskTurn(); $('game').focus(); })
     .catch(e => { console.error(e); stop('The game could not start. Reload the page, or try another browser.'); });
   document.body.appendChild(s);
 })();
