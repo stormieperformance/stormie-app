@@ -58,10 +58,10 @@ a{color:#e8cfa0}
     let waiting = [], muted = [];
     const held = () => wrong.matches && window.dusk;
     window.requestAnimationFrame = f => held() ? (waiting.push(f), 0) : raf(f);
-    for (const k of ['AudioContext', 'webkitAudioContext']) if (window[k]) window[k] = class extends window[k] { constructor(...a) { super(...a); sounds.push(this); this.addEventListener('statechange', () => { if (this.state === 'running' && held() && !muted.includes(this)) { muted.push(this); this.suspend(); } }); } };
+    for (const k of ['AudioContext', 'webkitAudioContext']) if (window[k]) window[k] = class extends window[k] { constructor(...a) { super(...a); sounds.push(this); this.addEventListener('statechange', () => { if (this.state === 'running' && held()) { if (!muted.includes(this)) muted.push(this); this.suspend(); } }); } };
     const check = () => {
       $('turn').hidden = !wrong.matches;
-      if (held()) { for (const c of sounds) if (c.state === 'running' && !muted.includes(c)) { muted.push(c); c.suspend(); } }
+      if (held()) { for (const c of sounds) if (c.state === 'running') { if (!muted.includes(c)) muted.push(c); c.suspend(); } }
       else { muted.forEach(c => c.resume()); muted = []; const w = waiting; waiting = []; w.forEach(f => raf(f)); }
     };
     wrong.addEventListener('change', check); check(); window.duskTurn = check;
