@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dusk District | Stormie Games</title>
-<meta name="description" content="Dusk District. A first-person survival game in your browser. Cross the district after dark, bring the power back and get to the safe house. It hunts by sound.">
+<meta name="description" content="Dusk District. A first-person survival game in your browser. Cross the district after dark, bring the power back and get to the safe house. Fight off what is out there.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05070b">
 <link rel="canonical" href="https://stormie.app/dusk-district.html">
@@ -39,12 +39,12 @@ a{color:#e8cfa0}
   if (!document.createElement('canvas').getContext('webgl2'))
     return stop('Your browser cannot run this game. Try the latest Chrome, Edge, Firefox or Safari.');
   const dir = 'dusk-district/Build/', s = document.createElement('script');
-  s.src = dir + 'f7f0d6377ee62a79356c376ce4a2a04e.loader.js';
+  s.src = dir + '693d060d6a4309c9c2514cd1ae8a608a.loader.js';
   s.onerror = () => stop('The game could not load. Check your connection and reload the page.');
   s.onload = () => createUnityInstance($('game'), {
-    dataUrl: dir + '9d4c825d6d82657e424f27f1363a922c.data.unityweb',
-    frameworkUrl: dir + '722b93d94772835cd9287f83925da898.framework.js.unityweb',
-    codeUrl: dir + '0b34d789f6796b3a51fdb4ef9760411c.wasm.unityweb',
+    dataUrl: dir + '23d505f488fad07539f533b3d77cba02.data.unityweb',
+    frameworkUrl: dir + '22a46e79eecd80f766208cf8b737e463.framework.js.unityweb',
+    codeUrl: dir + '2a88b6186da9d17ca5716ea14f7a6133.wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets', companyName: 'Stormie Games', productName: 'Dusk District', productVersion: '0.1.0',
     devicePixelRatio: Math.min(devicePixelRatio, 1.25)
   }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; $('game').focus(); })
