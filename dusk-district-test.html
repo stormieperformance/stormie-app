@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Dusk District | Stormie Games</title>
+<meta name="description" content="Dusk District. A first-person survival game in your browser. Cross the district after dark, bring the power back and get to the safe house. Fight off what is out there.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070b">
+<link rel="canonical" href="https://stormie.app/dusk-district.html">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#05070b;color:#e9e6df;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#game{position:fixed;top:0;left:env(safe-area-inset-left,0px);width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:100%;display:block;outline:0;background:#05070b}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#05070b}
+#load[hidden]{display:none}
+h1{margin:0;font-size:clamp(28px,6vw,54px);letter-spacing:.06em;line-height:1.1}
+#msg{margin:0;max-width:34em;color:#b3afa6}
+#bar{width:min(320px,70vw);height:4px;background:#23262d}
+#fill{width:0;height:100%;background:#e9e6df;transition:width .2s}
+a{color:#e8cfa0}
+#hint{display:none;margin:0;align-items:center;gap:10px;color:#e8cfa0}
+.phone #hint{display:flex}
+#turn{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#05070b}
+#turn[hidden]{display:none}
+#turn h2{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.2}
+#turn p{margin:0;color:#b3afa6}
+#turn svg{width:84px;height:84px;animation:turn 2.4s ease-in-out infinite}
+@keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#turn svg{animation:none;transform:rotate(-90deg)}}
+#back{position:fixed;left:16px;top:14px;font-size:14px;text-decoration:none}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1" aria-label="Dusk District game"></canvas>
+<div id="load">
+  <a id="back" href="/">&larr; Stormie Games</a>
+  <h1>DUSK DISTRICT</h1>
+  <p id="msg" role="status">Loading, about 40 MB the first time.</p>
+  <p id="hint"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx="3"/><path d="M21.5 6v4"/></svg>Hold your phone sideways to play.</p>
+  <div id="bar"><div id="fill"></div></div>
+</div>
+<div id="turn" role="alert" hidden>
+  <svg viewBox="0 0 84 84" fill="none" stroke="#e8cfa0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><rect x="23" y="8" width="38" height="68" rx="7"/><path d="M37 67h10"/></svg>
+  <h2>Turn your phone sideways</h2>
+  <p>Dusk District is played in widescreen. The game waits for you.</p>
+  <p>Nothing happens? Turn off rotation lock on your phone.</p>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), load = $('load'), msg = $('msg');
+  const stop = html => { msg.innerHTML = html; $('bar').style.display = 'none'; };
+  const phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  // Phones play sideways. Held upright, the game stands still and silent behind a note until it is turned back.
+  if (phone && Math.min(screen.width, screen.height) < 600) {
+    document.documentElement.classList.add('phone');
+    const wrong = matchMedia('(orientation: portrait)'), raf = window.requestAnimationFrame.bind(window), sounds = [];
+    let waiting = [], muted = [];
+    const held = () => wrong.matches && window.dusk;
+    window.requestAnimationFrame = f => held() ? (waiting.push(f), 0) : raf(f);
+    for (const k of ['AudioContext', 'webkitAudioContext']) if (window[k]) window[k] = class extends window[k] { constructor(...a) { super(...a); sounds.push(this); this.addEventListener('statechange', () => { if (this.state === 'running' && held()) { if (!muted.includes(this)) muted.push(this); this.suspend(); } }); } };
+    const check = () => {
+      $('turn').hidden = !wrong.matches;
+      if (held()) { for (const c of sounds) if (c.state === 'running') { if (!muted.includes(c)) muted.push(c); c.suspend(); } }
+      else { muted.forEach(c => c.resume()); muted = []; const w = waiting; waiting = []; w.forEach(f => raf(f)); }
+    };
+    wrong.addEventListener('change', check); check(); window.duskTurn = check;
+  }
+  if (!document.createElement('canvas').getContext('webgl2'))
+    return stop('Your browser cannot run this game. Try the latest Chrome, Edge, Firefox or Safari.');
+  const dir = 'dusk-district/Build/', s = document.createElement('script');
+  s.src = dir + '1f136c56-loader.js';
+  s.onerror = () => stop('The game could not load. Check your connection and reload the page.');
+  s.onload = () => createUnityInstance($('game'), {
+    dataUrl: dir + '1f136c56-data.unityweb',
+    frameworkUrl: dir + '1f136c56-framework.unityweb',
+    codeUrl: dir + '1f136c56-wasm.unityweb',
+    streamingAssetsUrl: 'StreamingAssets', companyName: 'Stormie Games', productName: 'Dusk District', productVersion: '0.1.0',
+    devicePixelRatio: Math.min(devicePixelRatio, phone ? 1.5 : 1.25)
+  }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; if (window.duskTurn) duskTurn(); $('game').focus(); })
+    .catch(e => { console.error(e); stop('The game could not start. Reload the page, or try another browser.'); });
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
