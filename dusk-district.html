@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dusk District | Stormie Games</title>
+<meta name="description" content="Dusk District. A first-person survival game in your browser. Cross the district after dark, bring the power back and get to the safe house. It hunts by sound.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070b">
+<link rel="canonical" href="https://stormie.app/dusk-district.html">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#05070b;color:#e9e6df;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;background:#05070b}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#05070b}
+#load[hidden]{display:none}
+h1{margin:0;font-size:clamp(28px,6vw,54px);letter-spacing:.06em;line-height:1.1}
+#msg{margin:0;max-width:34em;color:#b3afa6}
+#bar{width:min(320px,70vw);height:4px;background:#23262d}
+#fill{width:0;height:100%;background:#e9e6df;transition:width .2s}
+a{color:#e8cfa0}
+#back{position:fixed;left:16px;top:14px;font-size:14px;text-decoration:none}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1" aria-label="Dusk District game"></canvas>
+<div id="load">
+  <a id="back" href="/">&larr; Stormie Games</a>
+  <h1>DUSK DISTRICT</h1>
+  <p id="msg" role="status">Loading, about 43 MB the first time.</p>
+  <div id="bar"><div id="fill"></div></div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), load = $('load'), msg = $('msg');
+  const stop = html => { msg.innerHTML = html; $('bar').style.display = 'none'; };
+  if (!matchMedia('(any-hover: hover) and (any-pointer: fine)').matches)
+    return stop('This one needs a computer with a keyboard and mouse. <a href="/white-silence.html">White Silence</a> works on your phone.');
+  if (!document.createElement('canvas').getContext('webgl2'))
+    return stop('Your browser cannot run this game. Try the latest Chrome, Edge, Firefox or Safari.');
+  const dir = 'dusk-district/Build/', s = document.createElement('script');
+  s.src = dir + 'b1cf7654ce89b327732aebe83ca4897e.loader.js';
+  s.onerror = () => stop('The game could not load. Check your connection and reload the page.');
+  s.onload = () => createUnityInstance($('game'), {
+    dataUrl: dir + '0b0c0b3cae97867388fcad43683d578e.data.unityweb',
+    frameworkUrl: dir + '9c56400c1ea87c28e3ac030334771dde.framework.js.unityweb',
+    codeUrl: dir + '6bef1e0efb01911e3bef59cfe83191d1.wasm.unityweb',
+    streamingAssetsUrl: 'StreamingAssets', companyName: 'Stormie Games', productName: 'Dusk District', productVersion: '0.1.0',
+    devicePixelRatio: Math.min(devicePixelRatio, 1.25)
+  }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; $('game').focus(); })
+    .catch(e => { console.error(e); stop('The game could not start. Reload the page, or try another browser.'); });
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
