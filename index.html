@@ -1,1334 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stormie Games | Free short games in your browser</title>
-  <meta name="description" content="Stormie Games is an indie game studio founded by Storm Kolmodin, game developer and web developer in Stockholm. Free short games you can play in your browser. No downloads and no account required." />
-  <meta name="author" content="Storm Kolmodin" />
-  <meta name="theme-color" content="#0c0c0b" />
-  <meta property="og:title" content="Stormie Games | Free short games in your browser" />
-  <meta property="og:description" content="Free short games you can play in your browser. No downloads and no account required." />
-  <meta property="og:url" content="https://stormie.app" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://stormie.app/stormie-app-og-v3.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Stormie Games: free short games in your browser" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Stormie Games | Free short games in your browser" />
-  <meta name="twitter:description" content="Free short games you can play in your browser. No downloads and no account required." />
-  <meta name="twitter:image" content="https://stormie.app/stormie-app-og-v3.jpg" />
-  <link rel="canonical" href="https://stormie.app/" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stormie Games | Free games in your browser</title>
+  <meta name="description" content="Free games you play right in your browser. Survive the night in Dusk District, climb for your life in White Silence. No downloads, no account.">
+  <meta name="author" content="Storm Kolmodin">
+  <meta name="theme-color" content="#06080c">
+  <meta property="og:title" content="Stormie Games | Free games in your browser">
+  <meta property="og:description" content="Free games you play right in your browser. Survive the night in Dusk District, climb for your life in White Silence. No downloads, no account.">
+  <meta property="og:url" content="https://stormie.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stormie.app/stormie-app-og-v4.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dusk District and White Silence, split by the Stormie Games lightning bolt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stormie.app/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://stormie.app/#website", "url": "https://stormie.app/", "name": "Stormie Games", "publisher": {"@id": "https://stormie.app/#org"}, "author": {"@id": "https://stormie.app/#storm"}}, {"@type": "Organization", "@id": "https://stormie.app/#org", "name": "Stormie Games", "url": "https://stormie.app/", "logo": "https://stormie.app/logo-white.png", "founder": {"@id": "https://stormie.app/#storm"}}, {"@type": "Person", "@id": "https://stormie.app/#storm", "name": "Storm Kolmodin", "url": "https://stormie.app/", "jobTitle": "Founder and game developer", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "worksFor": [{"@id": "https://stormie.app/#org"}, {"@type": "ProfessionalService", "@id": "https://stormiestudios.com/#studio", "name": "Stormie Studios", "url": "https://stormiestudios.com/"}], "givenName": "Storm", "familyName": "Kolmodin", "description": "Storm Kolmodin is the founder and game developer behind Stormie Games, and the founder, owner and web developer of Stormie Studios, a web studio in Stockholm.", "hasOccupation": [{"@type": "Occupation", "name": "Game developer"}, {"@type": "Occupation", "name": "Web developer"}], "knowsAbout": ["Game development", "Web development", "Web design"]}]}
+  {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://stormie.app/#website", "url": "https://stormie.app/", "name": "Stormie Games", "publisher": {"@id": "https://stormie.app/#org"}, "author": {"@id": "https://stormie.app/#storm"}}, {"@type": "Organization", "@id": "https://stormie.app/#org", "name": "Stormie Games", "url": "https://stormie.app/", "logo": "https://stormie.app/logo-white.png", "founder": {"@id": "https://stormie.app/#storm"}}, {"@type": "Person", "@id": "https://stormie.app/#storm", "name": "Storm Kolmodin", "url": "https://stormie.app/", "jobTitle": "Founder and game developer", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "worksFor": [{"@id": "https://stormie.app/#org"}, {"@type": "ProfessionalService", "@id": "https://stormiestudios.com/#studio", "name": "Stormie Studios", "url": "https://stormiestudios.com/"}], "givenName": "Storm", "familyName": "Kolmodin", "description": "Storm Kolmodin is the founder and game developer behind Stormie Games, and the founder, owner and web developer of Stormie Studios, a web studio in Stockholm.", "hasOccupation": [{"@type": "Occupation", "name": "Game developer"}, {"@type": "Occupation", "name": "Web developer"}], "knowsAbout": ["Game development", "Web development", "Web design"]}, {"@type": "VideoGame", "gamePlatform": ["Web browser", "iOS", "Android", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://stormie.app/#org"}, "name": "Dusk District", "url": "https://stormie.app/dusk-district.html", "image": "https://stormie.app/media/dusk-door.webp", "genre": ["Horror", "Survival"], "description": "A free first-person horror game in your browser. Cross the district after dark, bring the power back and get to the safe house."}, {"@type": "VideoGame", "gamePlatform": ["Web browser", "iOS", "Android", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://stormie.app/#org"}, "name": "White Silence", "url": "https://stormie.app/white-silence.html", "image": "https://stormie.app/white-silence/poster.jpg", "genre": ["Climbing", "Horror"], "description": "A free first-person ice climbing game in your browser. Patagonia, no rope, and something is climbing the ice after you."}]}
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <noscript><style>body{opacity:1!important;transform:none!important}.gateway-label,.gateway-title,.games-grid,.soon,.about-title,.about-body p{opacity:1!important;transform:none!important;filter:none!important}.about-rule{width:96px!important}#surpriseBtn{display:none}</style></noscript>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0c0c0b;
-      --bg2: #111110;
-      --text: #e8e4dc;
-      --muted: rgba(232,228,220,0.64);
-      --muted2: rgba(232,228,220,0.22);
-      --line: rgba(232,228,220,0.08);
-      --gold: #c9a96e;
-      --gold-line: rgba(201,169,110,0.4);
-      --crt-green: #6fd88a;
-      --sans: 'DM Sans', sans-serif;
-      --serif: 'Cormorant Garamond', serif;
-      --pixel: 'Press Start 2P', monospace;
-    }
-    html {
-      overflow-x: clip;
-      scroll-behavior: smooth;
-    }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      min-height: 100vh;
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    body.page-loaded { opacity: 1; transform: none; }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.055;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
-    }
-    .page {
-      position: relative;
-      z-index: 1;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 48px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@property --c{syntax:"<number>";inherits:true;initial-value:50}
+:root{--night:#06080c;--bone:#e9edf0;--dim:#a4adb6;--ice:#e8f1f6;--ink:#0b1d2b;--slate:#3d5668;--ember:#ff8a1f;--jacket:#c93522;--pad:clamp(1.25rem,4.5vw,4.5rem)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--bone);font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%} ul{list-style:none} a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.white :focus-visible{outline-color:var(--ink)}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:20;background:#fff;color:#000;padding:.7rem 1rem} .skip:focus{top:1rem}
 
-    /* ══ HEADER / FOOTER SHELLS ══ */
-    .hud-frame {
-      position: relative;
-      margin-left: -48px;
-      margin-right: -48px;
-    }
+/* each game speaks in its own voice from one typeface: crowded and heavy, or wide and thin */
+.t-dusk{font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.012em;line-height:.84}
+.t-white{font-stretch:125%;font-weight:200;letter-spacing:-.035em;line-height:.98}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.3rem 1.6rem;font-weight:700;font-size:1.0625rem;text-decoration:none;white-space:nowrap;clip-path:polygon(.7rem 0,100% 0,calc(100% - .7rem) 100%,0 100%);transition:padding .2s}
+.btn:hover{padding-inline:2rem} .btn:focus-visible{clip-path:none}
+.btn-dusk{background:var(--ember);color:#140800} .btn-white{background:var(--jacket);color:#fff}
+.more{display:inline-block;padding:.8rem .2rem;font-weight:600;text-underline-offset:.3em;text-decoration-thickness:1px}
+.more:hover{text-decoration-thickness:3px}
 
-    .header-shell {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border: 0;
-      border-bottom: 1px solid rgba(201,169,110,0.16);
-      background: rgba(9,10,11,0.72);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 20px rgba(0,0,0,0.2);
-    }
+/* header */
+.top{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:clamp(1rem,2.4vw,1.8rem) var(--pad)}
+.top img{width:clamp(136px,13vw,186px);height:auto}
+.top nav{display:flex;gap:clamp(1rem,2.4vw,2.2rem);font-weight:600;font-size:1rem}
+.top nav a{text-decoration:none;padding:.6rem 0;text-shadow:0 1px 10px rgba(0,0,0,.55)} .top nav a:hover{text-decoration:underline;text-underline-offset:.35em}
 
-    .footer-shell {
-      border: 0;
-      border-top: 1px solid rgba(201,169,110,0.12);
-      background:
-        linear-gradient(180deg, rgba(12,12,11,0.28), rgba(8,9,10,0.96));
-    }
+/* hero: the bolt from the logo splits the screen */
+.split{position:relative;height:100svh;min-height:36rem;max-height:75rem;overflow:hidden;isolation:isolate;--c:50;transition:--c .7s cubic-bezier(.2,.8,.2,1)}
+.split[data-open=dusk]{--c:60} .split[data-open=white]{--c:42}
+.side{position:absolute;inset:0}
+.side .media{position:absolute;top:0;height:100%;width:80vw;overflow:hidden}
+.side .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.side video{opacity:0;transition:opacity .6s} .side video.on{opacity:1}
+.s-white{background:#17405a} .s-white .media{left:calc((var(--c) + 100) * .5vw - 40vw)}
+.s-dusk{background:var(--night);z-index:1;clip-path:polygon(0 0,calc(var(--c)*1% + 8%) 0,calc(var(--c)*1% - 1.6%) 54%,calc(var(--c)*1% + .6%) 53%,calc(var(--c)*1% - 8%) 100%,0 100%)}
+.s-dusk .media{left:calc(var(--c) * .5vw - 40vw)}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,6,10,.86) 0,rgba(3,6,10,.45) 28%,transparent 52%),linear-gradient(to bottom,rgba(3,6,10,.62),transparent 24%)}
+.s-white::after{background:linear-gradient(to top,rgba(4,24,38,.92) 0,rgba(4,24,38,.66) 30%,rgba(4,24,38,.4) 44%,transparent 64%),linear-gradient(to bottom,rgba(4,24,38,.66),transparent 26%)}
+.bolt{position:absolute;inset:0;z-index:2;background:#fff;pointer-events:none;clip-path:polygon(calc(var(--c)*1% + 8%) 0,calc(var(--c)*1% - 2.1%) 54.6%,calc(var(--c)*1% + .1%) 53.4%,calc(var(--c)*1% - 8%) 100%,calc(var(--c)*1% + 2.1%) 45.4%,calc(var(--c)*1% - .1%) 46.6%)}
+.say{position:absolute;z-index:3;bottom:clamp(1.6rem,6vh,4rem);max-width:min(36vw,34rem)}
+.say-dusk{left:var(--pad)} .say-white{right:var(--pad);text-align:right}
+.say h2{font-size:clamp(3.4rem,8.6vw,9rem)} .say .t-white{font-size:clamp(2.6rem,5.5vw,5.9rem)}
+.say p{margin:.9rem 0 1.2rem;font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.4;text-wrap:balance;max-width:min(26vw,25rem)}
+.say-white p{margin-left:auto}
+.say .acts{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center} .say-white .acts{justify-content:flex-end}
+.lead{position:absolute;z-index:5;left:var(--pad);top:clamp(5rem,12vh,7.5rem);max-width:19rem;font-size:clamp(1.125rem,1.5vw,1.4rem);font-weight:600;line-height:1.25;text-wrap:balance;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.hold{position:absolute;z-index:6;right:var(--pad);top:clamp(4.6rem,12vh,7rem);background:rgba(4,12,20,.55);color:#fff;border:0;font:600 .9375rem/1 Archivo,sans-serif;padding:.85rem 1rem;cursor:pointer} .hold:hover{background:rgba(4,12,20,.85)}
+@media (prefers-reduced-motion:no-preference){
+  .bolt{animation:strike .55s cubic-bezier(.5,0,.1,1) .15s both}
+  @keyframes strike{from{mask-position:0 100%}to{mask-position:0 0}}
+  .bolt{mask:linear-gradient(#000 0 66%,transparent 72%) 0 0/100% 300%}
+}
 
-    .hud-frame-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 18px 48px;
-    }
+/* Dusk District: one long look at the door you have to reach */
+.dusk{position:relative;background:#010302}
+.door{position:relative;min-height:min(100svh,62rem);display:grid;align-items:end;overflow:hidden}
+.door picture,.door picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.door picture{left:18%;width:82%}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#010302 18%,rgba(1,3,2,.82) 34%,transparent 60%),linear-gradient(to top,#010302 0,transparent 26%)}
+.door>div{position:relative;z-index:1;padding:clamp(5rem,14vh,9rem) var(--pad) clamp(2rem,6vh,4rem);max-width:49rem}
+.door h2{font-size:clamp(5rem,14vw,13.5rem);margin-left:-.03em}
+.door p{max-width:33rem;margin-top:1.5rem;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
+.door .note{color:var(--dim);font-size:1rem;margin:1rem 0 1.5rem}
+.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.5rem,1vw,1rem);padding:0 var(--pad) clamp(4rem,10vh,7rem)}
+figure{margin:0} .clip{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+figcaption{padding-top:.7rem;font-size:1rem;line-height:1.4;color:var(--dim);text-wrap:balance}
 
-    .topbar {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+/* White Silence: daylight, space, and a wall that goes up */
+.white{background:var(--ice);color:var(--ink);position:relative}
+.peak{position:relative;height:min(78svh,50rem);overflow:hidden}
+.peak img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.peak::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(to top,var(--ice) 4%,rgba(232,241,246,0))}
+.wall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,5rem);padding:0 var(--pad) clamp(4rem,12vh,8rem);margin-top:clamp(-11rem,-15vw,-5rem);position:relative}
+.wall h2{font-size:clamp(3.5rem,8.2vw,8.4rem)}
+.wall .txt p{max-width:31rem;margin-top:1.6rem;font-size:clamp(1.125rem,1.5vw,1.3125rem)} .wall .txt .note{color:var(--slate);font-size:1rem;margin:1rem 0 1.5rem}
+.wall .acts{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;align-items:center} .door .acts{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1vw,1rem);align-items:start}
+.pitch .clip{aspect-ratio:9/16;background:#17405a} .pitch figcaption{color:var(--slate)}
+.pitch li:nth-child(1){margin-top:9rem} .pitch li:nth-child(2){margin-top:4.5rem}
 
-    .topbar-left,
-    .topbar-right {
-      font-size: 9px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(232,228,220,0.34);
-    }
+/* the rest */
+.arcade{background:#0a1620;padding:clamp(4rem,11vh,7.5rem) var(--pad)}
+.arcade h2,.talk h2{font-size:clamp(2.2rem,4.4vw,4rem);font-weight:700;font-stretch:112%;letter-spacing:-.03em;line-height:1.02}
+.arcade>p{color:var(--dim);margin:.8rem 0 2.4rem;max-width:36rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.8rem,4vh,2.8rem) clamp(.8rem,1.6vw,1.6rem)}
+.tile{display:grid;grid-template-columns:1fr auto;gap:.15rem .8rem;text-decoration:none}
+.tile img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;margin-bottom:.7rem;background:#12242f}
+a.tile:hover .tile-name{text-decoration:underline;text-underline-offset:.25em}
+.tile-name{font-weight:700;font-size:1.125rem;line-height:1.25} .tile-kind{color:var(--dim);font-size:.9375rem;padding-top:.15rem} .tile-text{grid-column:1/-1;color:var(--dim);font-size:1rem;line-height:1.45}
+.tile.soon img{filter:grayscale(1) brightness(.6)}
+.talk{background:#0a1620;padding:0 var(--pad) clamp(4rem,11vh,7.5rem)} .talk p{color:var(--dim);max-width:34rem;margin:.9rem 0 1.6rem}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;padding:2rem var(--pad) max(2rem,env(safe-area-inset-bottom));font-size:1rem;color:var(--dim)}
+footer img{width:148px;height:auto} footer nav{display:flex;gap:1.6rem} footer a:hover{color:#fff}
+.egg{background:none;border:0;color:inherit;padding:.7rem;cursor:pointer;line-height:0}
+[hidden]{display:none!important}
 
-    .topbar-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
+/* feedback box, dressed for this page */
+.sfb-inline.sfb-inline{min-height:3.25rem;padding:.3rem 1.6rem;border:0;border-radius:0;background:var(--bone);color:var(--night);font:700 1.0625rem Archivo,sans-serif;letter-spacing:0;text-transform:none;clip-path:polygon(.7rem 0,100% 0,calc(100% - .7rem) 100%,0 100%)}
+.sfb.sfb{background:#0f1c27;border-radius:0;font-family:Archivo,sans-serif} .sfb.sfb .send,.sfb.sfb .stars button.on{background:var(--ember);border-color:var(--ember);border-radius:0;color:#140800}
 
-    .topbar-logo {
-      height: 34px;
-      width: auto;
-      display: block;
-      opacity: 0.92;
-    }
-
-    .topbar-menu {
-      position: relative;
-    }
-
-    .topbar-burger {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 5px;
-      width: 32px;
-      height: 32px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 0 8px;
-      transition: background 0.25s ease;
-    }
-
-    .topbar-burger span {
-      display: block;
-      height: 1.5px;
-      background: #f3ead8;
-      transition: width 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .topbar-burger span:nth-child(1) { width: 14px; }
-    .topbar-burger span:nth-child(2) { width: 18px; }
-    .topbar-burger span:nth-child(3) { width: 10px; }
-
-    .topbar-burger:hover,
-    .topbar-burger:focus-visible {
-      background: rgba(201,169,110,0.14);
-    }
-
-    .topbar-burger:hover span,
-    .topbar-burger:focus-visible span {
-      width: 18px;
-    }
-
-    .topbar-burger[aria-expanded="true"] span:nth-child(1) {
-      transform: translateY(6.5px) rotate(45deg);
-      width: 18px;
-    }
-    .topbar-burger[aria-expanded="true"] span:nth-child(2) {
-      opacity: 0;
-    }
-    .topbar-burger[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-6.5px) rotate(-45deg);
-      width: 18px;
-    }
-
-    .games-menu {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      min-width: 240px;
-      background: rgba(9,10,11,0.96);
-      backdrop-filter: blur(20px);
-      display: flex;
-      flex-direction: column;
-      padding: 8px;
-      opacity: 0;
-      transform: translateY(-8px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 40;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-
-    .games-menu.is-open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .games-menu a,
-    .games-menu-soon {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      transition: color 0.2s ease, background 0.2s ease;
-    }
-
-    .games-menu a:last-child,
-    .games-menu-soon:last-child { border-bottom: none; }
-
-    .games-menu a:hover,
-    .games-menu a:focus-visible {
-      color: var(--gold);
-      background: rgba(201,169,110,0.08);
-    }
-
-    span.games-menu-soon {
-      color: rgba(232,228,220,0.45);
-      cursor: default;
-    }
-
-    .games-menu-soon span {
-      font-size: 8px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--crt-green);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* HERO - bleeds to viewport edges */
-    .hero {
-      position: relative;
-      min-height: 78vh;
-      display: flex;
-      align-items: flex-start;
-      padding: 80px 48px 0;
-      margin-left: -48px;
-      margin-right: -48px;
-      overflow: hidden;
-    }
-    .hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 82%;
-      opacity: 0;
-      transition: opacity 2s ease 0.5s;
-    }
-    .hero-video.loaded { opacity: 1; }
-    .hero-video.tall { object-position: center 70%; }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        #0c0c0b 0%,
-        #0c0c0b 8%,
-        rgba(12,12,11,0.5) 26%,
-        rgba(12,12,11,0.42) 45%,
-        rgba(12,12,11,0.28) 64%,
-        rgba(12,12,11,0.3) 82%,
-        rgba(12,12,11,0.85) 94%,
-        #0c0c0b 100%
-      );
-      pointer-events: none;
-    }
-    .hero-overlay::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to right,
-        rgba(12,12,11,0.58) 0%,
-        rgba(12,12,11,0.12) 55%,
-        transparent 100%
-      );
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-    .hero-label {
-      display: inline-block;
-      font-family: var(--sans);
-      font-weight: 500;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 22px;
-      opacity: 0;
-      clip-path: inset(0 100% 0 0);
-      animation: revealLabel 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-    }
-    .hero-brand {
-      margin-bottom: 30px;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeTitle 0.8s ease 0.2s forwards;
-    }
-    .hero-logo-img {
-      display: block;
-      width: min(52vw, 300px);
-      height: auto;
-      opacity: 0.96;
-      filter: drop-shadow(0 4px 24px rgba(0,0,0,0.4));
-    }
-    .hero-headline {
-      font-family: var(--pixel);
-      font-size: clamp(17px, 3.7vw, 44px);
-      font-weight: 400;
-      line-height: 1.5;
-      letter-spacing: -0.01em;
-      max-width: 900px;
-      margin-bottom: 26px;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeTitle 0.9s ease 0.3s forwards;
-    }
-    .hero-bottom { display: block; }
-    .hero-new { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 18px; color: #fff8ec; font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 4px; }
-    .hero-new span { padding: 4px 8px; background: var(--gold); color: #1a1208; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
-    .gc-more { display: block; margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center; text-underline-offset: 4px; }
-    .gc-more:hover { color: var(--text); }
-    .hero-desc {
-      max-width: 520px;
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 30px;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeContent 0.8s ease 0.5s forwards;
-    }
-    .devnote {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 24px 48px 56px;
-      background: linear-gradient(to bottom, rgba(12,12,11,0.94) 0%, rgba(12,12,11,0.78) 50%, rgba(12,12,11,0) 100%);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      font-family: var(--sans);
-      font-size: 13px;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      pointer-events: none;
-    }
-    .devnote strong { color: var(--text); font-weight: 500; }
-    .devnote a {
-      color: var(--gold);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(201,169,110,0.4);
-      transition: border-color 0.2s ease;
-      pointer-events: auto;
-    }
-    .devnote a:hover { border-color: var(--gold); }
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 26px;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeContent 0.8s ease 0.65s forwards;
-    }
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-    .hero-buttons .enter-btn { min-height: 40px; padding: 10px 18px; font-size: 11px; letter-spacing: 0.12em; }
-    .trust-badges { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-    .trust-badges li {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 12px; border-radius: 999px;
-      border: 1px solid rgba(201,169,110,0.32); background: rgba(201,169,110,0.06);
-      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232,228,220,0.78);
-    }
-    .trust-badges li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.2; }
-      50%       { opacity: 0.7; }
-    }
-
-    /* BUTTON - pixel-perfect copy from original */
-    .enter-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      color: #fff8ec;
-      font-family: var(--sans);
-      font-weight: 600;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 16px 26px;
-      background: rgba(255,255,255,0.02);
-      border: 1.5px solid rgba(201,169,110,0.65);
-      overflow: hidden;
-      isolation: isolate;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02), 0 0 16px rgba(201,169,110,0.1);
-      transition: transform 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
-    }
-    .enter-btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(255,255,255,0.025);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .enter-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      padding: 1px;
-      background: linear-gradient(90deg, rgba(201,169,110,0.34) 0%, rgba(201,169,110,0.82) 12%, rgba(201,169,110,0.44) 25%, rgba(201,169,110,0.28) 40%, rgba(201,169,110,0.92) 50%, rgba(201,169,110,0.28) 65%, rgba(201,169,110,0.82) 82%, rgba(201,169,110,0.34) 100%);
-      background-size: 260% 100%;
-      background-position: 0% 50%;
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: premiumEdgeDrift 18s linear infinite, premiumEdgeBreath 8s ease-in-out infinite;
-      filter: drop-shadow(0 0 3px rgba(201,169,110,0.12)) drop-shadow(0 0 10px rgba(201,169,110,0.10));
-      opacity: 0.82;
-      z-index: 1;
-      pointer-events: none;
-    }
-    .enter-btn span { position: relative; z-index: 2; }
-    .enter-btn:focus-visible, .enter-btn.is-hover {
-      color: #fff8ec;
-      border-color: var(--gold);
-      box-shadow: 0 0 24px rgba(201,169,110,0.22), 0 0 48px rgba(201,169,110,0.12);
-      transform: translateY(-1px);
-    }
-    .enter-btn:focus-visible::before {
-      opacity: 0.96;
-      filter: drop-shadow(0 0 4px rgba(201,169,110,0.16)) drop-shadow(0 0 12px rgba(201,169,110,0.12));
-    }
-    @media (hover: hover) {
-      .enter-btn:hover { color: #fff8ec; border-color: var(--gold); box-shadow: 0 0 24px rgba(201,169,110,0.22), 0 0 48px rgba(201,169,110,0.12); transform: translateY(-1px); }
-      .enter-btn:hover::before { opacity: 0.96; }
-    }
-    button.enter-btn { font-family: var(--sans); -webkit-appearance: none; appearance: none; cursor: pointer; }
-    .enter-btn { min-height: 50px; }
-    .enter-btn--ghost {
-      background: transparent;
-      border-color: rgba(232,228,220,0.28);
-      box-shadow: none;
-      color: var(--text);
-    }
-    .enter-btn--ghost::before { display: none; }
-    .enter-btn--ghost:focus-visible {
-      border-color: var(--gold);
-      box-shadow: 0 0 24px rgba(201,169,110,0.16);
-    }
-
-    /* ABOUT */
-    .about-bg-wrap {
-      margin-left: -48px;
-      margin-right: -48px;
-      position: relative;
-      background:
-        linear-gradient(180deg, #0c0c0b 0%, rgba(12,12,11,0.7) 14%, rgba(12,12,11,0.7) 86%, #0c0c0b 100%),
-        url('./about-bg.webp') center 42% / cover no-repeat;
-    }
-    .about-wrap { max-width: 1080px; margin: 0 auto; padding: 0 48px 88px; }
-    .about-label {
-      display: inline-block;
-      font-family: var(--sans);
-      font-weight: 500;
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-      opacity: 0;
-      transform: translateY(28px);
-      filter: blur(6px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .about-rule {
-      display: block;
-      width: 0;
-      height: 1px;
-      background: linear-gradient(to right, var(--gold), transparent);
-      margin-bottom: 28px;
-      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-    }
-    .about-title {
-      font-family: var(--sans);
-      font-weight: 600;
-      font-size: clamp(24px, 3.2vw, 34px);
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      margin: 0 0 28px;
-      max-width: 640px;
-      opacity: 0;
-      transform: translateY(28px);
-      filter: blur(6px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
-    }
-    .about-body { max-width: 640px; }
-    .fb-slot { margin-top: 26px; color: var(--gold); scroll-margin-top: 120px; }
-    .fb-slot .sfb-inline { background: var(--gold); color: #1a1208; border-color: var(--gold); font-weight: 600; padding: 15px 28px; }
-    .fb-slot .sfb-inline:hover { filter: brightness(1.1); }
-    .fb-slot:empty { display: none; }
-    .about-body p {
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--muted);
-      margin: 0 0 16px;
-      opacity: 0;
-      transform: translateY(20px);
-      filter: blur(5px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
-    }
-    .about-body p:last-child { margin-bottom: 0; }
-    .about-body strong { color: var(--gold); font-weight: 500; }
-    .about-body a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(201,169,110,0.4); text-underline-offset: 3px; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
-    .about-body a:hover { color: #e3c48f; text-decoration-color: rgba(201,169,110,0.8); }
-    .about-body p:hover { color: var(--text); }
-    .about.in-view .about-label { opacity: 1; transform: translateY(0); filter: blur(0); }
-    .about.in-view .about-rule { width: 96px; }
-    .about.in-view .about-title { opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.2s; }
-    .about.in-view .about-body p { opacity: 1; transform: translateY(0); filter: blur(0); }
-    .about.in-view .about-body p:nth-child(1) { transition-delay: 0.32s; }
-    .about.in-view .about-body p:nth-child(2) { transition-delay: 0.44s; }
-    .about.in-view .about-body p:nth-child(3) { transition-delay: 0.56s; }
-    @media (max-width: 640px) {
-      .about-bg-wrap { margin-left: -24px; margin-right: -24px; }
-      .about-wrap { padding: 0 24px 64px; }
-    }
-
-    /* GAMES */
-    .gateway-wrap {
-      margin-left: -48px;
-      margin-right: -48px;
-      position: relative;
-      background:
-        linear-gradient(180deg, #0c0c0b 0%, rgba(12,12,11,0.52) 18%, rgba(12,12,11,0.52) 80%, #0c0c0b 100%),
-        url('./games-bg.webp') center 55% / cover no-repeat;
-    }
-    .gateway { max-width: 1080px; margin: 0 auto; padding: 56px 48px 72px; scroll-margin-top: 72px; }
-    .gateway-label {
-      display: inline-block;
-      font-family: var(--sans);
-      font-weight: 500;
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 18px;
-      opacity: 0;
-      transform: translateY(28px);
-      filter: blur(6px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .gateway-title {
-      font-family: var(--pixel);
-      font-size: clamp(14px, 2.2vw, 22px);
-      font-weight: 400;
-      line-height: 1.6;
-      margin-bottom: 38px;
-      opacity: 0;
-      transform: translateY(28px);
-      filter: blur(6px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
-    }
-    .gateway-note {
-      margin: -22px 0 34px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: rgba(232,228,220,0.5);
-      opacity: 0;
-      transition: opacity 0.9s ease 0.15s;
-    }
-    .gateway.in-view .gateway-note { opacity: 1; }
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 30px;
-      max-width: 1040px;
-      margin-left: auto;
-      margin-right: auto;
-      list-style: none;
-      opacity: 0;
-      transform: translateY(28px);
-      filter: blur(6px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
-    }
-    .game-card { display: flex; flex-direction: column; min-width: 0; }
-    .gw-block { margin-top: 84px; scroll-margin-top: 84px; }
-    .games-grid--feat { grid-template-columns: 1fr; row-gap: 64px; }
-    .games-grid--feat .game-card { flex-direction: row; align-items: center; gap: 38px; }
-    .games-grid--feat .gc-screen { flex: 1.35 1 0; }
-    .games-grid--feat .gc-body { flex: 1 1 0; padding-top: 0; }
-    .games-grid--feat .gc-name { font-size: clamp(18px, 2.4vw, 26px); }
-    .games-grid--feat .gc-desc { font-size: 16px; }
-    .games-grid--feat .gc-play { margin-top: 0; }
-    .games-grid--feat .game-card.gc-feat--flip { flex-direction: row-reverse; }
-    .game-card .tease-screen { display: grid; place-items: center; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 4px), radial-gradient(90% 70% at 50% 110%, rgba(150,24,16,0.55), transparent 70%), #070606; }
-    .game-card .tease-screen--b { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 4px), radial-gradient(90% 70% at 50% 110%, rgba(60,90,70,0.6), transparent 70%), #060707; }
-    .tease-word { font-family: var(--pixel); font-size: clamp(16px, 3vw, 26px); line-height: 1.7; text-align: center; color: rgba(232,228,220,0.34); position: relative; z-index: 2; text-shadow: 0 0 22px rgba(190,40,25,0.5); animation: teaseFlicker 5s steps(1) infinite; }
-    @keyframes teaseFlicker { 0%, 100% { opacity: 1; } 47% { opacity: 0.35; } 49% { opacity: 1; } 82% { opacity: 0.6; } 84% { opacity: 1; } }
-    .gc-flag.tease-flag { background: #1a1512; color: var(--gold); box-shadow: 0 0 0 2px var(--gold-line); animation: none; }
-    .tease .gc-name { color: rgba(232,228,220,0.82); }
-    @media (prefers-reduced-motion: reduce) { .tease-word { animation: none; } }
-    .gc-screen { position: relative; }
-    .gc-flag { position: absolute; top: 10px; left: 10px; z-index: 3; font-family: var(--pixel); font-size: 9px; letter-spacing: .04em; color: #1a0a06; background: #ff8a1e; padding: 7px 9px; box-shadow: 0 0 0 2px #1a0a06, 0 0 18px rgba(255,138,30,.55); text-transform: uppercase; animation: gcFlag 2.4s ease-in-out infinite; }
-    @keyframes gcFlag { 50% { box-shadow: 0 0 0 2px #1a0a06, 0 0 28px rgba(255,138,30,.9); } }
-    @media (prefers-reduced-motion: reduce) { .gc-flag { animation: none; } }
-    .gc-screen {
-      position: relative;
-      display: block;
-      aspect-ratio: 16 / 10;
-      border: 12px solid #171310;
-      border-radius: 6px;
-      background: radial-gradient(130% 80% at 50% 0%, rgba(168,118,62,0.10), transparent 60%), var(--bg2);
-      overflow: hidden;
-      transform-style: preserve-3d;
-      transition: border-color 0.3s, box-shadow 0.4s, transform 0.25s ease-out;
-      box-shadow:
-        inset 0 2px 0 rgba(255,255,255,0.07),
-        inset 0 -3px 6px rgba(0,0,0,0.65),
-        0 18px 36px rgba(0,0,0,0.5);
-      -webkit-tap-highlight-color: transparent;
-    }
-    .gc-screen::before {
-      content: attr(data-name);
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 16px;
-      font-family: var(--pixel); font-size: 13px; line-height: 1.6; color: var(--muted);
-    }
-    .gc-screen img {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .gc-screen::after {
-      content: '';
-      position: absolute; inset: 0; z-index: 2;
-      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px);
-      mix-blend-mode: multiply;
-      pointer-events: none;
-    }
-    .tilt-shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
-    .gc-screen:focus-visible,
-    .game-card:active .gc-screen {
-      border-color: #221b12;
-      box-shadow:
-        inset 0 2px 0 rgba(255,255,255,0.09),
-        inset 0 -3px 6px rgba(0,0,0,0.65),
-        0 0 0 2px var(--gold-line),
-        0 28px 56px rgba(0,0,0,0.65);
-    }
-    @media (hover: hover) { .game-card:hover .gc-screen {
-      border-color: #221b12;
-      box-shadow:
-        inset 0 2px 0 rgba(255,255,255,0.09),
-        inset 0 -3px 6px rgba(0,0,0,0.65),
-        0 0 0 2px var(--gold-line),
-        0 28px 56px rgba(0,0,0,0.65);
-    } }
-    .enter-btn:active { border-color: var(--gold); background: rgba(201,169,110,0.14); transform: scale(0.985); }
-    a, button, .topbar-burger { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-    .gc-body { display: flex; flex-direction: column; flex: 1; padding-top: 22px; }
-    .gc-genre {
-      font-family: var(--sans); font-weight: 500; font-size: 10px; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 12px; line-height: 1.6;
-    }
-    .gc-name { font-family: var(--pixel); font-size: clamp(14px, 1.7vw, 17px); font-weight: 400; line-height: 1.6; margin-bottom: 12px; }
-    .gc-desc { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
-    .gc-meta { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: 22px; }
-    .gc-meta li {
-      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1;
-      color: var(--muted); border: 1px solid var(--line); padding: 7px 10px;
-    }
-    .gc-meta li.gc-time { color: var(--gold); border-color: var(--gold-line); }
-    .gc-play { margin-top: auto; width: 100%; }
-
-    .soon {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px;
-      margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--line);
-      opacity: 0; transition: opacity 0.9s ease 0.3s;
-    }
-    .soon-label { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(232,228,220,0.42); }
-    .soon-list { display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; }
-    .soon-list li { display: inline-flex; align-items: center; gap: 9px; font-family: var(--pixel); font-size: 10px; line-height: 1.6; color: rgba(232,228,220,0.5); }
-    .soon-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgba(111,216,138,0.55); flex-shrink: 0; }
-
-    .gateway.in-view .gateway-label,
-    .gateway.in-view .gateway-title,
-    .gateway.in-view .games-grid { opacity: 1; transform: translateY(0); filter: blur(0); }
-    .gateway.in-view .soon { opacity: 1; }
-
-    /* FOOTER */
-    footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 42px 48px 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .footer-logo {
-      height: 30px;
-      width: auto;
-      opacity: 0.95;
-      margin-bottom: 16px;
-    }
-
-    .footer-tagline {
-      font-size: 13px;
-      letter-spacing: 0.03em;
-      color: rgba(255,255,255,0.85);
-      margin-bottom: 22px;
-    }
-
-    .footer-mark {
-      width: 14px;
-      height: 14px;
-      color: rgba(201,169,110,0.6);
-    }
-
-    .footer-mark-trigger {
-      background: none;
-      border: none;
-      padding: 0;
-      display: inline-flex;
-      cursor: pointer;
-      color: rgba(201,169,110,0.6);
-      transition: color 0.2s ease;
-    }
-    .footer-mark-trigger:hover { color: var(--gold); }
-
-    .footer-heart {
-      display: inline-flex;
-      opacity: 0.7;
-      transition: opacity 0.2s;
-      text-decoration: none;
-    }
-    .footer-heart:hover { opacity: 1; }
-
-    .footer-network {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 9px;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .footer-network a {
-      color: rgba(255,255,255,0.42);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .footer-network a:hover { color: var(--gold); }
-    .footer-network .dot { color: rgba(201,169,110,0.3); }
-
-    .footer-divider {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      width: 100%;
-      max-width: 320px;
-      margin: 4px auto 18px;
-    }
-
-    .footer-divider-line {
-      flex: 1;
-      height: 1px;
-      background: rgba(232,228,220,0.1);
-    }
-
-    .footer-copy {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
-    }
-
-    .footer-social {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-top: 4px;
-    }
-
-    .footer-social a {
-      color: rgba(201,169,110,0.8);
-      display: inline-flex;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-
-    .footer-social a:hover {
-      color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .footer-social svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    /* KEYFRAMES */
-    @keyframes revealLabel {
-      from { opacity: 0; clip-path: inset(0 100% 0 0); }
-      to   { opacity: 1; clip-path: inset(0 0 0 0); }
-    }
-    @keyframes fadeTitle {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeContent {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes premiumEdgeDrift {
-      0%   { background-position: 0% 50%; }
-      100% { background-position: 260% 50%; }
-    }
-    @keyframes premiumEdgeBreath {
-      0%, 100% { opacity: 0.62; }
-      50%      { opacity: 0.86; }
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .games-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: 44px; }
-      .games-grid--feat .game-card, .games-grid--feat .game-card.gc-feat--flip { flex-direction: column; align-items: stretch; gap: 0; }
-      .games-grid--feat .gc-screen { flex: none; }
-      .games-grid--feat .gc-body { padding-top: 22px; }
-      .gw-block { margin-top: 64px; }
-      .gateway-label, .gateway-title, .gateway-note { display: block; max-width: 520px; margin-left: auto; margin-right: auto; }
-      .soon { max-width: 520px; margin-left: auto; margin-right: auto; }
-    }
-    @media (max-width: 480px) {
-    }
-    @media (max-width: 768px) {
-      .page { padding: 0 24px; }
-      .hero { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); padding: 9svh 24px 72px; margin-left: -24px; margin-right: -24px; align-items: flex-start; }
-      .hero-headline { font-size: clamp(24px, 7.2vw, 34px); line-height: 1.35; margin-bottom: 26px; }
-      .hero-brand { display: none; } /* the sticky header already carries the logo on small screens */
-      .hero-desc { font-size: 15px; margin-bottom: 36px; }
-      .hero-actions { gap: 28px; }
-      .hero-buttons { width: 100%; }
-      .hero-buttons .enter-btn { flex: 1 1 0; min-height: 42px; padding: 10px 12px; }
-      .hud-frame { margin-left: -24px; margin-right: -24px; }
-      .hud-frame-inner { padding: 15px 24px; }
-      .gateway { padding: 36px 24px 58px; scroll-margin-top: 60px; }
-      .gateway-wrap { margin-left: -24px; margin-right: -24px; }
-      .gc-screen { border-width: 10px; }
-      footer { padding: 36px 24px 30px; }
-      .footer-network { max-width: 320px; line-height: 1.8; }
-      .topbar-left, .topbar-right { font-size: 8px; }
-      .topbar-logo { height: 24px; }
-      .topbar-burger { width: 44px; height: 44px; margin-right: -8px; }
-      .games-menu { min-width: 210px; }
-      .hero-label { letter-spacing: 0.16em; font-size: 10px; line-height: 1.7; }
-      .devnote { font-size: 12px; padding: 18px 20px 44px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .hero-label, .hero-brand, .hero-headline, .hero-desc, .hero-actions, .gateway-label, .gateway-title, .games-grid, .soon, .scroll-hint, .about-label, .about-title, .about-body, .about-body p {
-        animation: none !important; transform: none !important; opacity: 1 !important; filter: none !important; transition: none !important;
-      }
-      .about-rule { transition: none !important; width: 96px !important; }
-      .gc-screen { transition: none !important; transform: none !important; }
-      .enter-btn::before { animation: none !important; }
-      body { opacity: 1; transform: none; transition: none; }
-      .hero-video { opacity: 1 !important; transition: none !important; }
-      .hero-label { clip-path: none !important; }
-    }
+@media (max-width:1000px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .reel{grid-template-columns:repeat(2,1fr);row-gap:1.6rem}
+}
+/* phones and upright screens: the bolt runs across instead of down */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .top nav a:not(.keep){display:none}
+  .split{--c:51} .split[data-open]{--c:51}
+  .side .media{left:0!important;width:100%;height:58%}
+  .s-dusk .media{top:0;height:56%} .s-dusk .media>*{object-position:50% 0} .s-white .media{top:auto;bottom:0;height:56%}
+  .s-dusk{clip-path:polygon(0 0,100% 0,100% calc(var(--c)*1% - 5%),54% calc(var(--c)*1% + 1.1%),53% calc(var(--c)*1% - .3%),0 calc(var(--c)*1% + 5%))}
+  .bolt{clip-path:polygon(100% calc(var(--c)*1% - 5%),45.4% calc(var(--c)*1% - 1.2%),46.6% calc(var(--c)*1% + .1%),0 calc(var(--c)*1% + 5%),54.6% calc(var(--c)*1% + 1.2%),53.4% calc(var(--c)*1% - .1%))}
+  .s-dusk::after{background:linear-gradient(to bottom,rgba(3,6,10,.7),transparent 14%,transparent 24%,rgba(3,6,10,.88) 47%)}
+  .s-white::after{background:linear-gradient(to top,rgba(4,24,38,.94) 6%,rgba(4,24,38,.68) 26%,transparent 46%)}
+  .say{max-width:none;left:var(--pad)!important;right:var(--pad)!important}
+  .say-dusk{bottom:calc(49% - .2rem)} .say-dusk p{display:none} .say-dusk .acts{margin-top:.9rem} .say.say-white p{max-width:19rem;margin-left:auto} .say-white{bottom:max(1.4rem,env(safe-area-inset-bottom))}
+  .say h2{font-size:clamp(3.4rem,17vw,8rem)} .say .t-white{font-size:clamp(2.5rem,11.4vw,5.6rem)} .say p{margin:.5rem 0 .9rem}
+  .lead{display:none} .hold{top:auto;bottom:max(1.4rem,env(safe-area-inset-bottom));right:auto;left:var(--pad);z-index:7;padding:1rem;font-size:.875rem}
+  .door picture{left:0;width:100%;height:68%} .door{min-height:0} .door>div{padding-top:min(88vw,58svh)}
+  .door::after{background:linear-gradient(to top,#010302 38%,rgba(1,3,2,.55) 58%,transparent 72%)}
+  .door h2{font-size:clamp(5rem,25vw,12rem)}
+  .wall{grid-template-columns:1fr;margin-top:-5rem} .peak{height:62svh} .peak img{object-position:52% 30%}
+  .wall h2{font-size:clamp(3.2rem,15vw,8rem)}
+  .pitch li:nth-child(1){margin-top:3rem} .pitch li:nth-child(2){margin-top:1.5rem} .pitch figcaption{font-size:.9375rem}
+}
+@media (max-width:480px){ .reel{grid-template-columns:1fr} .tile-kind{grid-column:1/-1} .tile-text{display:none} .tiles{gap:1.6rem .9rem} }
+/* phones held sideways */
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  .split{min-height:0} .lead,.say p{display:none} .say{bottom:1.2rem} .say h2{font-size:min(8vw,21vh)} .say .t-white{font-size:min(5.4vw,14vh)} .say .acts{margin-top:.8rem}
+  .top nav a{display:inline} .btn{min-height:2.75rem} .hold{top:3.6rem;padding:.7rem .8rem}
+  .door{min-height:0} .door>div{padding-top:4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <div class="page">
-
-    <div class="hud-frame header-shell">
-      <div class="hud-frame-inner">
-        <div class="topbar">
-          <div class="topbar-left">
-            <img class="topbar-logo" src="logo-white.png" alt="Stormie Games" width="912" height="215">
-          </div>
-          <div class="topbar-menu">
-            <button class="topbar-burger" id="menuToggle" aria-label="Open games menu" aria-expanded="false" aria-controls="gamesMenu">
-              <span></span><span></span><span></span>
-            </button>
-            <nav class="games-menu" id="gamesMenu">
-              <a href="white-silence.html">White Silence</a>
-              <a href="#next">Coming next</a>
-              <a href="#feedback" data-feedback-open hidden>Give feedback</a>
-              <a href="#arcade">2D Arcade Retro</a>
-            </nav>
-          </div>
-        </div>
+<a class="skip" href="#gateway">Skip to the games</a>
+<header class="top">
+  <a href="/"><img src="logo-white.png" alt="Stormie Games" width="912" height="215"></a>
+  <nav aria-label="Main">
+    <a href="#dusk-district">Dusk District</a>
+    <a href="#white-silence">White Silence</a>
+    <a class="keep" href="#arcade">Arcade</a>
+    <a class="keep" href="#feedback" data-feedback-open hidden>Feedback</a>
+  </nav>
+</header>
+<main>
+  <section class="split" id="split" aria-label="New games">
+    <h1 class="lead">Free games you play right in your browser</h1>
+    <div class="side s-white" data-side="white">
+      <div class="media"><img src="media/white-hero.webp" alt="" width="960" height="720" fetchpriority="high"><video muted loop playsinline preload="none" data-src="media/white-hero.mp4" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="say say-white">
+        <h2 class="t-white">White Silence</h2>
+        <p>Patagonia. No rope. Something is climbing the ice after you.</p>
+        <div class="acts"><a class="btn btn-white" href="white-silence.html" aria-label="Play White Silence">Play free</a></div>
       </div>
     </div>
-
-    <section class="hero">
-      <video
-        id="hero-video"
-        class="hero-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="none"
-        data-src="hero-white-silence.mp4"
-        data-src-portrait="hero-white-silence-portrait.mp4"
-        data-poster-portrait="hero-white-silence-poster-portrait.jpg"
-        poster="hero-white-silence-poster.jpg"
-      ></video>
-
-      <div class="hero-overlay"></div>
-
-      <div class="hero-inner">
-
-        <div class="hero-brand">
-          <img class="hero-logo-img" src="logo-white.png" alt="Stormie Games" width="912" height="215">
-        </div>
-
-        <h1 class="hero-headline">SHORT GAMES. PLAYED IN YOUR BROWSER.</h1>
-
-        <div class="hero-bottom">
-          <p class="hero-desc">Free games you can play instantly in your browser. No downloads. No accounts. Just pick a game and play.</p>
-          <div class="hero-actions">
-            <div class="hero-buttons">
-              <a class="enter-btn" href="white-silence.html"><span>Play now</span></a>
-              <a class="enter-btn enter-btn--ghost" href="#gateway"><span>All games</span></a>
-            </div>
-            <ul class="trust-badges" aria-label="Why play here">
-              <li>5 minutes</li>
-              <li>Play instantly</li>
-              <li>No download</li>
-              <li>Free</li>
-            </ul>
-          </div>
-        </div>
+    <div class="side s-dusk" data-side="dusk">
+      <div class="media"><img src="media/dusk-hero.webp" alt="" width="1200" height="900" fetchpriority="high"><video muted loop playsinline preload="none" data-src="media/dusk-hero.mp4" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="say say-dusk">
+        <h2 class="t-dusk">Dusk District</h2>
+        <p>The power is out. You are locked outside. She knows.</p>
+        <div class="acts"><a class="btn btn-dusk" href="dusk-district.html" aria-label="Play Dusk District">Play free</a></div>
       </div>
-    </section>
+    </div>
+    <div class="bolt" aria-hidden="true"></div>
+    <button class="hold" id="hold" type="button" hidden>Pause video</button>
+  </section>
 
-    <div class="gateway-wrap">
-    <section class="gateway" id="gateway">
-      <span class="gateway-label">Featured</span>
-      <h2 class="gateway-title">PLAY NOW</h2>
-      <ul class="games-grid games-grid--feat">
-      <li class="game-card gc-feat" data-playable>
-        <a class="gc-screen" href="white-silence.html" data-name="White Silence" aria-hidden="true" tabindex="-1">
-          <img src="white-silence-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="tilt-shine"></span>
-          <span class="gc-flag">New</span>
-        </a>
-        <div class="gc-body">
-          <p class="gc-genre">Climbing · Horror</p>
-          <h3 class="gc-name">White Silence</h3>
-          <p class="gc-desc">Patagonia. No rope. Something is climbing the ice after you. Kick it off the wall and reach the ridge.</p>
-          <ul class="gc-meta">
-            <li class="gc-time">3 to 5 min</li>
-            <li>Mobile + desktop</li>
-          </ul>
-          <a class="enter-btn gc-play" href="white-silence.html" aria-label="Play White Silence now"><span>Play now</span></a>
-          <a class="gc-more" href="white-silence/">About the game</a>
-        </div>
-      </li>
+  <div id="gateway">
+  <section class="dusk" id="dusk-district" aria-labelledby="dd">
+    <div class="door">
+      <picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="media/dusk-door-tall.webp"><img src="media/dusk-door.webp" alt="A pale woman in a torn dress stands in front of the safe house door, lit by a green lamp" width="1920" height="1080" loading="lazy" decoding="async"></picture>
+      <div>
+        <h2 class="t-dusk" id="dd">Dusk District</h2>
+        <p>Start the generator, then get back to the green light alive. It is one short walk, and she is somewhere along it. All you have is a pipe and a flashlight.</p>
+        <p class="note">First-person horror with blood and jump scares. Plays on phones held sideways and on computers. Wear headphones.</p>
+        <div class="acts"><a class="btn btn-dusk" href="dusk-district.html">Play Dusk District</a></div>
+      </div>
+    </div>
+    <ul class="reel" aria-label="Gameplay from Dusk District">
+        <li class=""><figure><video class="clip" muted loop playsinline preload="none" poster="media/dusk-roof.jpg" data-src="media/dusk-roof.mp4" width="960" height="540" aria-hidden="true" tabindex="-1"></video><figcaption>Someone whispers that you should look up.</figcaption></figure></li>
+        <li class=""><figure><video class="clip" muted loop playsinline preload="none" poster="media/dusk-stairs.jpg" data-src="media/dusk-stairs.mp4" width="960" height="540" aria-hidden="true" tabindex="-1"></video><figcaption>Hide in the stairwell. Do not move.</figcaption></figure></li>
+        <li class=""><figure><video class="clip" muted loop playsinline preload="none" poster="media/dusk-man.jpg" data-src="media/dusk-man.mp4" width="960" height="540" aria-hidden="true" tabindex="-1"></video><figcaption>The man by the fire was not asleep.</figcaption></figure></li>
+        <li class=""><figure><video class="clip" muted loop playsinline preload="none" poster="media/dusk-gas.jpg" data-src="media/dusk-gas.mp4" width="960" height="540" aria-hidden="true" tabindex="-1"></video><figcaption>You find gasoline. Wait until she is close.</figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section class="white" id="white-silence" aria-labelledby="ws">
+    <div class="peak"><img src="media/white-mountain.webp" alt="Sharp granite towers above a snow ridge in Patagonia" width="1280" height="720" loading="lazy" decoding="async"></div>
+    <div class="wall">
+      <div class="txt">
+        <h2 class="t-white" id="ws">White<br>Silence</h2>
+        <p>Climb an ice wall with two axes and your crampons. The light goes, and then you hear them below you. Kick them off the wall and reach the ridge.</p>
+        <p class="note">First-person climbing with horror and blood. Plays on phones and computers in 3 to 5 minutes.</p>
+        <div class="acts"><a class="btn btn-white" href="white-silence.html">Play White Silence</a><a class="more" href="white-silence/">About the game</a></div>
+      </div>
+      <ul class="pitch" aria-label="Gameplay from White Silence">
+        <li class=""><figure><video class="clip" muted loop playsinline preload="none" poster="media/white-climb.jpg" data-src="media/white-climb.mp4" width="540" height="960" aria-hidden="true" tabindex="-1"></video><figcaption>Pick a hold and swing.</figcaption></figure></li>
+        <li class=""><figure><video class="clip" muted loop playsinline preload="none" poster="media/white-above.jpg" data-src="media/white-above.mp4" width="540" height="960" aria-hidden="true" tabindex="-1"></video><figcaption>Some of them come from above.</figcaption></figure></li>
+        <li class=""><figure><video class="clip" muted loop playsinline preload="none" poster="media/white-kick.jpg" data-src="media/white-kick.mp4" width="540" height="960" aria-hidden="true" tabindex="-1"></video><figcaption>Look down. Kick.</figcaption></figure></li>
       </ul>
-
-      <div class="gw-block" id="next">
-      <span class="gateway-label">Coming next</span>
-      <h2 class="gateway-title">IN DEVELOPMENT</h2>
-      <ul class="games-grid games-grid--feat">
-      <li class="game-card tease">
-        <div class="gc-screen tease-screen" aria-hidden="true"><span class="tease-word">DUSK<br>DISTRICT</span><span class="gc-flag tease-flag">In development</span></div>
-        <div class="gc-body">
-          <p class="gc-genre">First person · Survival</p>
-          <h3 class="gc-name">Dusk District</h3>
-          <p class="gc-desc">One district after dark. Cross it, bring the power back and get to the safe house. Stay quiet. It hunts by sound.</p>
-          <ul class="gc-meta"><li>Desktop first</li></ul>
-        </div>
-      </li>
-      <li class="game-card tease gc-feat--flip">
-        <div class="gc-screen tease-screen tease-screen--b" aria-hidden="true"><span class="tease-word">CRYPT<br>BREAKER</span><span class="gc-flag tease-flag">In development</span></div>
-        <div class="gc-body">
-          <p class="gc-genre">First person · Skeleton shooter</p>
-          <h3 class="gc-name">Crypt Breaker</h3>
-          <p class="gc-desc">Nine chambers of skeletons and a Bone King at the bottom. Pick a new power after every fight.</p>
-          <ul class="gc-meta"><li>Mobile + desktop</li></ul>
-        </div>
-      </li>
-      </ul>
-      </div>
-
-      <div class="gw-block" id="arcade">
-      <span class="gateway-label">The arcade</span>
-      <h2 class="gateway-title">2D ARCADE RETRO</h2>
-      <p class="gateway-note">The earlier Stormie games. Short, 2D and free to play.</p>
-      <ul class="games-grid" id="gamesGrid">
-      <li class="game-card" data-playable>
-        <a class="gc-screen" href="pondlight.html" data-name="Pondlight" aria-hidden="true" tabindex="-1">
-          <img src="pondlight-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="tilt-shine"></span>
-        </a>
-        <div class="gc-body">
-          <p class="gc-genre">Relaxation · Binaural beats</p>
-          <h3 class="gc-name">Pondlight</h3>
-          <p class="gc-desc">Real binaural beats for relaxation. Tune the pond with sleepy frogs, breathe with them, then close your eyes and drift.</p>
-          <ul class="gc-meta">
-            <li class="gc-time">5 min session</li>
-            <li>Best with headphones</li>
-          </ul>
-          <a class="enter-btn gc-play" href="pondlight.html" aria-label="Play Pondlight now"><span>Play now</span></a>
-        </div>
-      </li>
-      <li class="game-card" data-playable>
-        <a class="gc-screen" href="moonlit-hollow.html" data-name="The Witch of Moonlit Hollow" aria-hidden="true" tabindex="-1">
-          <img src="moonlit-hollow-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="tilt-shine"></span>
-        </a>
-        <div class="gc-body">
-          <p class="gc-genre">Adventure · Story</p>
-          <h3 class="gc-name">The Witch of Moonlit Hollow</h3>
-          <p class="gc-desc">Ten chapters of Halloween. A haunted graveyard, a vampire's tower, a village of pumpkin scarecrows that move when you look away, and a queen who stole the moon.</p>
-          <ul class="gc-meta">
-            <li class="gc-time">5 min a chapter</li>
-            <li>Mobile + desktop</li>
-          </ul>
-          <a class="enter-btn gc-play" href="moonlit-hollow.html" aria-label="Play The Witch of Moonlit Hollow now"><span>Play now</span></a>
-        </div>
-      </li>
-      <li class="game-card" data-playable>
-        <a class="gc-screen" href="stormbound.html" data-name="Stormbound" aria-hidden="true" tabindex="-1">
-          <img src="stormbound-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="tilt-shine"></span>
-        </a>
-        <div class="gc-body">
-          <p class="gc-genre">Action · Roguelite</p>
-          <h3 class="gc-name">Stormbound</h3>
-          <p class="gc-desc">Two worlds, two titans. Hook the lightning, mark your prey and Overload it.</p>
-          <ul class="gc-meta">
-            <li class="gc-time">3 to 5 min</li>
-            <li>Mobile + desktop</li>
-          </ul>
-          <a class="enter-btn gc-play" href="stormbound.html" aria-label="Play Stormbound now"><span>Play now</span></a>
-        </div>
-      </li>
-      <li class="game-card" data-playable>
-        <a class="gc-screen" href="forest-gathering.html" data-name="Forest Gathering" aria-hidden="true" tabindex="-1">
-          <img src="forest-gathering-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="tilt-shine"></span>
-        </a>
-        <div class="gc-body">
-          <p class="gc-genre">Adventure · Fairy tale</p>
-          <h3 class="gc-name">Forest Gathering</h3>
-          <p class="gc-desc">A stray ember burns a young mage's cottage. Nine enchanted chapters to find a new home.</p>
-          <ul class="gc-meta">
-            <li class="gc-time">5 min a chapter</li>
-            <li>Mobile + desktop</li>
-          </ul>
-          <a class="enter-btn gc-play" href="forest-gathering.html" aria-label="Play Forest Gathering now"><span>Play now</span></a>
-        </div>
-      </li>
-      <li class="game-card" data-playable>
-        <a class="gc-screen" href="last-arrow.html" data-name="Last Arrow" aria-hidden="true" tabindex="-1">
-          <img src="last-arrow-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="tilt-shine"></span>
-        </a>
-        <div class="gc-body">
-          <p class="gc-genre">Puzzle · Archery</p>
-          <h3 class="gc-name">Last Arrow</h3>
-          <p class="gc-desc">Drag, aim, release. Bank shots off steel, cut ropes and set off chain reactions.</p>
-          <ul class="gc-meta">
-            <li class="gc-time">30 sec a level</li>
-            <li>Mobile + desktop</li>
-          </ul>
-          <a class="enter-btn gc-play" href="last-arrow.html" aria-label="Play Last Arrow now"><span>Play now</span></a>
-        </div>
-      </li>
-      <li class="game-card" data-playable>
-        <a class="gc-screen" href="https://game.stormie.app" data-name="Storm//Duel" aria-hidden="true" tabindex="-1">
-          <img src="https://game.stormie.app/og-image.jpg?v=2" alt="" width="960" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="tilt-shine"></span>
-        </a>
-        <div class="gc-body">
-          <p class="gc-genre">Duel · Roguelite</p>
-          <h3 class="gc-name">Storm//Duel</h3>
-          <p class="gc-desc">Read the wind-up. Dodge. Counter. Pick an upgrade and go deeper.</p>
-          <ul class="gc-meta">
-            <li class="gc-time">3 to 5 min</li>
-            <li>Mobile + desktop</li>
-          </ul>
-          <a class="enter-btn gc-play" href="https://game.stormie.app" aria-label="Play Storm//Duel now"><span>Play now</span></a>
-        </div>
-      </li>
-      <li class="game-card" data-playable>
-        <a class="gc-screen" href="tiny-kiwi.html" data-name="Tiny Kiwi" aria-hidden="true" tabindex="-1">
-          <img src="tiny-kiwi-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
-          <span class="tilt-shine"></span>
-        </a>
-        <div class="gc-body">
-          <p class="gc-genre">Platformer · Pixel adventure</p>
-          <h3 class="gc-name">Tiny Kiwi</h3>
-          <p class="gc-desc">A flightless kiwi, seven strange worlds and one glowing berry.</p>
-          <ul class="gc-meta">
-            <li class="gc-time">2 min a level</li>
-            <li>Mobile + desktop</li>
-          </ul>
-          <a class="enter-btn gc-play" href="tiny-kiwi.html" aria-label="Play Tiny Kiwi now"><span>Play now</span></a>
-        </div>
-      </li>
-      </ul>
-      </div>
-
-    </section>
     </div>
+  </section>
 
-    <div class="about-bg-wrap">
-    <section class="about" id="about">
-      <div class="about-wrap">
-        <span class="about-rule"></span>
-        <h2 class="about-title">ABOUT STORMIE GAMES</h2>
-        <div class="about-body">
-          <p>Stormie Games makes short, original browser games designed to be played whenever you have a few minutes to spare. No installation, no account and no commitment. Open a game, play and get back to your day.</p>
-          <div class="fb-slot" id="feedback" data-feedback-slot></div>
-        </div>
-      </div>
-    </section>
-    </div>
-
-    <div class="hud-frame footer-shell">
-    <footer>
-      <img class="footer-logo" src="logo-white.png" alt="Stormie Games" width="912" height="215" loading="lazy">
-      <p class="footer-tagline">Free short games in your browser.</p>
-
-      <div class="footer-network">
-        <a href="#feedback" data-feedback-open hidden>Give feedback</a>
-        <a href="https://stormiestudios.com">Stormie Studios</a>
-      </div>
-
-      <div class="footer-divider">
-        <span class="footer-divider-line"></span>
-        <button type="button" class="footer-mark-trigger" aria-label="A little something extra" onclick="document.querySelector('.footer-heart').style.display='inline-flex';this.style.display='none';">
-          <svg class="footer-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>
-          </svg>
-        </button>
-        <a href="alpine.html" class="footer-heart" aria-label="A little something extra" style="display:none">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#c9a96e" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        </a>
-        <span class="footer-divider-line"></span>
-      </div>
-
-      <p class="footer-copy">&copy; 2026 Stormie Games. All rights reserved.</p>
-    </footer>
-    </div>
-
+  <section class="arcade" id="arcade" aria-labelledby="ar">
+    <h2 id="ar">The arcade</h2>
+    <p>Our smaller 2D games. Pick one, play for five minutes, get back to your day.</p>
+    <ul class="tiles">
+        <li><a class="tile" href="pondlight.html"><img src="pondlight-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Pondlight</span><span class="tile-kind">Relaxation</span><span class="tile-text">Tune the pond with sleepy frogs and real binaural beats. Best with headphones.</span></a></li>
+        <li><a class="tile" href="moonlit-hollow.html"><img src="moonlit-hollow-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">The Witch of Moonlit Hollow</span><span class="tile-kind">Adventure</span><span class="tile-text">Ten chapters of Halloween, and a queen who stole the moon.</span></a></li>
+        <li><a class="tile" href="stormbound.html"><img src="stormbound-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Stormbound</span><span class="tile-kind">Action</span><span class="tile-text">Hook the lightning, mark your prey and overload it.</span></a></li>
+        <li><a class="tile" href="forest-gathering.html"><img src="forest-gathering-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Forest Gathering</span><span class="tile-kind">Fairy tale</span><span class="tile-text">Nine enchanted chapters to find a young mage a new home.</span></a></li>
+        <li><a class="tile" href="last-arrow.html"><img src="last-arrow-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Last Arrow</span><span class="tile-kind">Puzzle</span><span class="tile-text">Bank shots off steel, cut ropes and set off chain reactions.</span></a></li>
+        <li><a class="tile" href="https://game.stormie.app"><img src="https://game.stormie.app/og-image.jpg?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Storm//Duel</span><span class="tile-kind">Duel</span><span class="tile-text">Read the wind-up. Dodge. Counter. Go deeper.</span></a></li>
+        <li><a class="tile" href="tiny-kiwi.html"><img src="tiny-kiwi-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Tiny Kiwi</span><span class="tile-kind">Platformer</span><span class="tile-text">A flightless kiwi, seven strange worlds and one glowing berry.</span></a></li>
+        <li><div class="tile soon"><img src="crypt-breaker-preview.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span class="tile-name">Crypt Breaker</span><span class="tile-kind">In the works</span><span class="tile-text">Skeletons, nine chambers and a Bone King at the bottom.</span></div></li>
+    </ul>
+  </section>
   </div>
 
-  <script>
-    (function () {
-      const btn = document.getElementById('menuToggle');
-      const menu = document.getElementById('gamesMenu');
-      if (!btn || !menu) return;
-
-      function closeMenu() {
-        menu.classList.remove('is-open');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-      function openMenu() {
-        menu.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
-
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (menu.classList.contains('is-open')) closeMenu(); else openMenu();
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!menu.contains(e.target) && e.target !== btn) closeMenu();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMenu();
-      });
-
-      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-    })();
-
-    window.addEventListener('load', () => {
-      document.body.classList.add('page-loaded');
-
-      // Load the hero video after the page is ready (skipped on Save-Data and for reduced motion)
-      const video = document.getElementById('hero-video');
-      if (video) {
-        const saveData = navigator.connection && navigator.connection.saveData;
-        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (saveData || calm) {
-          video.remove();
-        } else {
-          video.addEventListener('canplaythrough', () => video.classList.add('loaded'), { once: true });
-          const tall = window.innerHeight > window.innerWidth * 1.1 && video.dataset.srcPortrait;
-          if (tall) { video.poster = video.dataset.posterPortrait; video.classList.add('tall'); }
-          video.src = tall ? video.dataset.srcPortrait : video.dataset.src;
-          const started = video.play();
-          if (started && started.catch) started.catch(() => {});
-        }
-      }
-
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const revealSections = document.querySelectorAll('.gateway, .about');
-
-      if (reducedMotion) {
-        revealSections.forEach(s => s.classList.add('in-view'));
-        return;
-      }
-
-      setTimeout(() => {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
-        revealSections.forEach(s => observer.observe(s));
-      }, 350);
-    });
-
-    // ══ SURPRISE ME: launches one random playable game (never "coming soon") ══
-    (function () {
-      const btn = document.getElementById('surpriseBtn');
-      if (!btn) return;
-      const playable = () => Array.from(document.querySelectorAll('.game-card[data-playable] .gc-play'))
-        .map(a => a.getAttribute('href')).filter(Boolean);
-      btn.addEventListener('click', () => {
-        const all = playable();
-        if (!all.length) return;
-        let last = null;
-        try { last = sessionStorage.getItem('sg-last'); } catch (e) {}
-        const pool = all.length > 1 ? all.filter(h => h !== last) : all;
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        try { sessionStorage.setItem('sg-last', pick); } catch (e) {}
-        window.location.assign(pick);
-      });
-    })();
-
-    // ══ CARD TILT (fine pointers only, off for reduced motion) ══
-    (function () {
-      if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      document.querySelectorAll('.gc-screen').forEach(screen => {
-        const shine = screen.querySelector('.tilt-shine');
-        screen.addEventListener('mousemove', e => {
-          const r = screen.getBoundingClientRect();
-          const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-          const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-          screen.style.transform = `perspective(900px) rotateY(${(dx * 5).toFixed(2)}deg) rotateX(${(-dy * 4).toFixed(2)}deg)`;
-          if (shine) {
-            shine.style.background = `radial-gradient(circle at ${((dx + 1) / 2 * 100).toFixed(0)}% ${((dy + 1) / 2 * 100).toFixed(0)}%, rgba(236,217,174,0.14) 0%, transparent 65%)`;
-            shine.style.opacity = '1';
-          }
-        });
-        screen.addEventListener('mouseleave', () => {
-          screen.style.transform = '';
-          if (shine) shine.style.opacity = '0';
-        });
-      });
-    })();
-  </script>
+  <section class="talk" id="feedback" aria-labelledby="fb">
+    <h2 id="fb">Played one? Tell us how it went</h2>
+    <p>What scared you, what bored you, where you got stuck. Every message is read and it shapes the next update.</p>
+    <div data-feedback-slot></div>
+  </section>
+</main>
+<footer>
+  <img src="logo-white.png" alt="Stormie Games" width="912" height="215" loading="lazy">
+  <nav aria-label="Footer"><a href="#feedback" data-feedback-open hidden>Give feedback</a><a href="https://stormiestudios.com">Stormie Studios</a></nav>
+  <span>&copy; 2026 Stormie Games <button type="button" class="egg" id="egg" aria-label="A little something extra"><svg width="16" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></button></span>
+</footer>
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  const split = document.getElementById('split'), hold = document.getElementById('hold');
+  // Point at a side, or tab into it, and it opens
+  for (const s of split.querySelectorAll('[data-side]')) {
+    if (matchMedia('(hover:hover)').matches) s.addEventListener('pointerenter', () => split.dataset.open = s.dataset.side);
+    s.addEventListener('focusin', () => split.dataset.open = s.dataset.side);
+  }
+  split.addEventListener('pointerleave', () => delete split.dataset.open);
+  document.getElementById('egg').addEventListener('click', () => location.href = 'alpine.html');
+  if (calm) return;
+  let stopped = false; const seen = new Set();
+  const run = v => { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); };
+  const all = [...document.querySelectorAll('video[data-src]')];
+  const watch = () => {
+    const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); if (e.isIntersecting && !stopped) run(e.target); else e.target.pause(); }), { rootMargin: '120px' });
+    all.forEach(v => { v.addEventListener('playing', () => v.classList.add('on'), { once: true }); io.observe(v); });
+    hold.hidden = false;
+  };
+  // Posters first, footage once the page itself is done
+  document.readyState === 'complete' ? watch() : addEventListener('load', watch);
+  hold.addEventListener('click', () => { stopped = !stopped; hold.textContent = stopped ? 'Play video' : 'Pause video'; all.forEach(v => stopped ? v.pause() : seen.has(v) && run(v)); });
+})();
+</script>
 <script src="feedback.js" data-game="The whole site" data-mode="inline" defer></script>
 </body>
 </html>
