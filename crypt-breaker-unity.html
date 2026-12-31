@@ -100,12 +100,12 @@ a{color:#e8cfa0}
   if (!document.createElement('canvas').getContext('webgl2'))
     return stop('Your browser cannot run this game. Try the latest Chrome, Edge, Firefox or Safari.');
   const dir = 'crypt-breaker-unity/Build/', s = document.createElement('script');
-  s.src = dir + 'cfd3dfcd-loader.js';
+  s.src = dir + 'fcd38d9b-loader.js';
   s.onerror = () => stop('The game could not load. Check your connection and reload the page.');
   s.onload = () => createUnityInstance($('game'), {
-    dataUrl: dir + 'cfd3dfcd-data.unityweb',
-    frameworkUrl: dir + 'cfd3dfcd-framework.unityweb',
-    codeUrl: dir + 'cfd3dfcd-wasm.unityweb',
+    dataUrl: dir + 'fcd38d9b-data.unityweb',
+    frameworkUrl: dir + 'fcd38d9b-framework.unityweb',
+    codeUrl: dir + 'fcd38d9b-wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets', companyName: 'Stormie Games', productName: 'Crypt Breaker', productVersion: '0.1.0',
     devicePixelRatio: Math.min(devicePixelRatio, phone ? 1.5 : 1.25)
   }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; if (window.duskTurn) duskTurn(); $('game').focus(); })
