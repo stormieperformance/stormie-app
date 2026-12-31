@@ -35,7 +35,7 @@ a{color:#e8cfa0}
 <div id="load">
   <a id="back" href="/">&larr; Stormie Games</a>
   <h1>CRYPT BREAKER</h1>
-  <p id="msg" role="status">Loading, about 35 MB the first time.</p>
+  <p id="msg" role="status">Loading, about 60 MB the first time.</p>
   <p id="hint"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx="3"/><path d="M21.5 6v4"/></svg>Hold your phone sideways to play.</p>
   <div id="bar"><div id="fill"></div></div>
 </div>
@@ -76,12 +76,12 @@ a{color:#e8cfa0}
   if (!document.createElement('canvas').getContext('webgl2'))
     return stop('Your browser cannot run this game. Try the latest Chrome, Edge, Firefox or Safari.');
   const dir = 'crypt-breaker-unity/Build/', s = document.createElement('script');
-  s.src = dir + '96fa7d53-loader.js';
+  s.src = dir + 'f92bb813-loader.js';
   s.onerror = () => stop('The game could not load. Check your connection and reload the page.');
   s.onload = () => createUnityInstance($('game'), {
-    dataUrl: dir + '96fa7d53-data.unityweb',
-    frameworkUrl: dir + '96fa7d53-framework.unityweb',
-    codeUrl: dir + '96fa7d53-wasm.unityweb',
+    dataUrl: dir + 'f92bb813-data.unityweb',
+    frameworkUrl: dir + 'f92bb813-framework.unityweb',
+    codeUrl: dir + 'f92bb813-wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets', companyName: 'Stormie Games', productName: 'Crypt Breaker', productVersion: '0.1.0',
     devicePixelRatio: Math.min(devicePixelRatio, phone ? 1.5 : 1.25)
   }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; if (window.duskTurn) duskTurn(); $('game').focus(); })
