@@ -1,0 +1,27 @@
+{
+ "name": "Dusk District",
+ "short_name": "Dusk District",
+ "id": "/dusk-district.html",
+ "start_url": "/dusk-district.html",
+ "scope": "/dusk-district",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#05070b",
+ "theme_color": "#05070b",
+ "icons": [
+  {
+   "src": "/dusk-district/icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "/dusk-district/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

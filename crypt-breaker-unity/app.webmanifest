@@ -1,0 +1,27 @@
+{
+ "name": "Crypt Breaker",
+ "short_name": "Crypt Breaker",
+ "id": "/crypt-breaker-unity.html",
+ "start_url": "/crypt-breaker-unity.html",
+ "scope": "/crypt-breaker-unity",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#05070b",
+ "theme_color": "#05070b",
+ "icons": [
+  {
+   "src": "/crypt-breaker-unity/icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "/crypt-breaker-unity/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
