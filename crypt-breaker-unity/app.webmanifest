@@ -2,8 +2,8 @@
  "name": "Crypt Breaker",
  "short_name": "Crypt Breaker",
  "id": "/crypt-breaker-unity.html",
- "start_url": "/crypt-breaker-unity.html",
- "scope": "/crypt-breaker-unity",
+ "start_url": "/crypt-breaker.html",
+ "scope": "/crypt-breaker",
  "display": "fullscreen",
  "display_override": [
   "fullscreen",

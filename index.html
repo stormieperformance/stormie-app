@@ -104,6 +104,15 @@ figcaption{padding-top:.7rem;font-size:1rem;line-height:1.4;color:var(--dim);tex
 .pitch .clip{aspect-ratio:9/16;background:#17405a} .pitch figcaption{color:var(--slate)}
 .pitch li:nth-child(1){margin-top:9rem} .pitch li:nth-child(2){margin-top:4.5rem}
 
+/* what comes next: she steps closer every time you scroll away */
+.next{position:relative;height:min(100svh,62rem);min-height:34rem;background:#000;overflow:hidden;display:grid;align-items:end}
+.next video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.next::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000 0,rgba(0,0,0,.72) 22%,transparent 50%),linear-gradient(to bottom,#000 0,transparent 16%)}
+.next>div{position:relative;z-index:1;padding:0 var(--pad) clamp(2.4rem,7vh,4.5rem);display:grid;grid-template-columns:1fr auto;gap:1rem clamp(2rem,5vw,5rem);align-items:end}
+.next h2{font-size:clamp(3rem,6.6vw,6.8rem);font-weight:300;font-stretch:74%;letter-spacing:-.025em;line-height:.94}
+.next p{max-width:24rem;font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.4;text-wrap:balance}
+.next p span{display:block;color:var(--dim);margin-top:.5rem;font-size:1rem}
+
 /* the rest */
 .arcade{background:#0a1620;padding:clamp(4rem,11vh,7.5rem) var(--pad)}
 .arcade h2,.talk h2{font-size:clamp(2.2rem,4.4vw,4rem);font-weight:700;font-stretch:112%;letter-spacing:-.03em;line-height:1.02}
@@ -113,7 +122,6 @@ figcaption{padding-top:.7rem;font-size:1rem;line-height:1.4;color:var(--dim);tex
 .tile img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;margin-bottom:.7rem;background:#12242f}
 a.tile:hover .tile-name{text-decoration:underline;text-underline-offset:.25em}
 .tile-name{font-weight:700;font-size:1.125rem;line-height:1.25} .tile-kind{color:var(--dim);font-size:.9375rem;padding-top:.15rem} .tile-text{grid-column:1/-1;color:var(--dim);font-size:1rem;line-height:1.45}
-.tile.soon img{filter:grayscale(1) brightness(.6)}
 .talk{background:#0a1620;padding:0 var(--pad) clamp(4rem,11vh,7.5rem)} .talk p{color:var(--dim);max-width:34rem;margin:.9rem 0 1.6rem}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;padding:2rem var(--pad) max(2rem,env(safe-area-inset-bottom));font-size:1rem;color:var(--dim)}
 footer img{width:148px;height:auto} footer nav{display:flex;gap:1.6rem} footer a:hover{color:#fff}
@@ -145,6 +153,7 @@ footer img{width:148px;height:auto} footer nav{display:flex;gap:1.6rem} footer a
   .door picture{left:0;width:100%;height:68%} .door{min-height:0} .door>div{padding-top:min(88vw,58svh)}
   .door::after{background:linear-gradient(to top,#010302 38%,rgba(1,3,2,.55) 58%,transparent 72%)}
   .door h2{font-size:clamp(5rem,25vw,12rem)}
+  .next>div{grid-template-columns:1fr} .next video{object-position:50% 30%}
   .wall{grid-template-columns:1fr;margin-top:-5rem} .peak{height:62svh} .peak img{object-position:52% 30%}
   .wall h2{font-size:clamp(3.2rem,15vw,8rem)}
   .pitch li:nth-child(1){margin-top:3rem} .pitch li:nth-child(2){margin-top:1.5rem} .pitch figcaption{font-size:.9375rem}
@@ -155,6 +164,7 @@ footer img{width:148px;height:auto} footer nav{display:flex;gap:1.6rem} footer a
   .split{min-height:0} .lead,.say p{display:none} .say{bottom:1.2rem} .say h2{font-size:min(8vw,21vh)} .say .t-white{font-size:min(5.4vw,14vh)} .say .acts{margin-top:.8rem}
   .top nav a{display:inline} .btn{min-height:2.75rem} .hold{top:3.6rem;padding:.7rem .8rem}
   .door{min-height:0} .door>div{padding-top:4rem}
+  .next{min-height:0} .next h2{font-size:min(7vw,17vh)} .next p span{font-size:.9375rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
   </style>
@@ -229,6 +239,14 @@ footer img{width:148px;height:auto} footer nav{display:flex;gap:1.6rem} footer a
     </div>
   </section>
 
+  <section class="next" id="next" aria-labelledby="nx">
+    <video muted loop playsinline preload="none" data-src="media/next-w0.mp4" aria-hidden="true" tabindex="-1"></video>
+    <div>
+      <h2 id="nx">Do not look away</h2>
+      <p>She only moves when you do.<span>Our next game has no name here. If you know it, you know where to find it.</span></p>
+    </div>
+  </section>
+
   <section class="arcade" id="arcade" aria-labelledby="ar">
     <h2 id="ar">The arcade</h2>
     <p>Our smaller 2D games. Pick one, play for five minutes, get back to your day.</p>
@@ -240,7 +258,6 @@ footer img{width:148px;height:auto} footer nav{display:flex;gap:1.6rem} footer a
         <li><a class="tile" href="last-arrow.html"><img src="last-arrow-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Last Arrow</span><span class="tile-kind">Puzzle</span><span class="tile-text">Bank shots off steel, cut ropes and set off chain reactions.</span></a></li>
         <li><a class="tile" href="https://game.stormie.app"><img src="https://game.stormie.app/og-image.jpg?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Storm//Duel</span><span class="tile-kind">Duel</span><span class="tile-text">Read the wind-up. Dodge. Counter. Go deeper.</span></a></li>
         <li><a class="tile" href="tiny-kiwi.html"><img src="tiny-kiwi-preview.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="tile-name">Tiny Kiwi</span><span class="tile-kind">Platformer</span><span class="tile-text">A flightless kiwi, seven strange worlds and one glowing berry.</span></a></li>
-        <li><div class="tile soon"><img src="crypt-breaker-preview.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span class="tile-name">Crypt Breaker</span><span class="tile-kind">In the works</span><span class="tile-text">Skeletons, nine chambers and a Bone King at the bottom.</span></div></li>
     </ul>
   </section>
   </div>
@@ -267,6 +284,14 @@ footer img{width:148px;height:auto} footer nav{display:flex;gap:1.6rem} footer a
   }
   split.addEventListener('pointerleave', () => delete split.dataset.open);
   document.getElementById('egg').addEventListener('click', () => location.href = 'alpine.html');
+  // The woman in the tunnel keeps her own rule: each time she is out of sight, she takes a step
+  const next = document.getElementById('next'), eye = next.querySelector('video'), shape = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)'); let step = 0, met = false;
+  const stand = () => { const f = 'media/next-' + (shape.matches ? 't' : 'w') + step; eye.dataset.src = f + '.mp4'; eye.poster = f + '.jpg'; if (eye.src) { const on = !eye.paused; eye.pause(); eye.src = eye.dataset.src; if (on) eye.play().catch(() => {}); } };
+  const away = () => { if (met) { met = false; step = (step + 1) % 5; stand(); } };
+  new IntersectionObserver(es => { const e = es[es.length - 1]; if (e.intersectionRatio > .45) met = true; else if (!e.isIntersecting) away(); }, { threshold: [0, .5] }).observe(next);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) away(); });
+  shape.addEventListener('change', stand);
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { stand(); o.disconnect(); } }, { rootMargin: '1200px' }).observe(next);
   if (calm) return;
   let stopped = false; const seen = new Set();
   const run = v => { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); };

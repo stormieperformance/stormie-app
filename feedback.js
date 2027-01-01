@@ -3,7 +3,7 @@
    Usage: <script src="feedback.js" data-game="Trash Shift" defer></script>  (data-mode="inline" on the homepage) */
 (() => {
   const ACCESS_KEY = '6144f505-a281-4ca7-bde7-ec6ee1feaf7a'; /* Web3Forms public form key (form: Stormie Games, site: stormie.app) */
-  const GAMES = ['Dusk District', 'White Silence', 'Crypt Breaker', 'Stormbound', 'The Witch of Moonlit Hollow', 'Forest Gathering', 'Last Arrow', 'Breadcrumbs', 'Trash Shift', 'Schoolyard Bully', 'Jelly Riot', 'Tiny Kiwi', 'Storm//Duel', 'The whole site'];
+  const GAMES = ['Dusk District', 'White Silence', 'Stormbound', 'The Witch of Moonlit Hollow', 'Forest Gathering', 'Last Arrow', 'Breadcrumbs', 'Trash Shift', 'Schoolyard Bully', 'Jelly Riot', 'Tiny Kiwi', 'Storm//Duel', 'The whole site'];
   const me = document.currentScript, GAME = (me && me.dataset.game) || '', INLINE = me && me.dataset.mode === 'inline';
   if (!ACCESS_KEY && !/[?&]fbtest/.test(location.search)) return;
 
