@@ -38,13 +38,8 @@ a{color:#e8cfa0}
 .home{display:none;margin:0;max-width:30em;font-size:14px;color:#b3afa6}
 .home b{color:#e9e6df;font-weight:600}
 .addable .home{display:block}
-#turn{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#05070b}
-#turn[hidden]{display:none}
-#turn h2{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.2}
-#turn p{margin:0;color:#b3afa6}
-#turn svg{width:84px;height:84px;animation:turn 2.4s ease-in-out infinite}
-@keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@media (prefers-reduced-motion:reduce){#turn svg{animation:none;transform:rotate(-90deg)}}
+/* phone upright: the game already lies on its side, so the phone does not have to tell us it was turned */
+.side #game,.side #load{inset:auto;top:env(safe-area-inset-top,0px);left:100%;right:auto;bottom:auto;transform-origin:0 0;transform:rotate(90deg);width:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:100vw}
 #back{position:fixed;left:16px;top:14px;font-size:14px;text-decoration:none}
 </style>
 </head>
@@ -57,13 +52,6 @@ a{color:#e8cfa0}
   <p id="hint"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx="3"/><path d="M21.5 6v4"/></svg>Hold your phone sideways to play.</p>
   <p class="home">To play without the address bar: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open the game from there.</p>
   <div id="bar"><div id="fill"></div></div>
-</div>
-<div id="turn" role="alert" hidden>
-  <svg viewBox="0 0 84 84" fill="none" stroke="#e8cfa0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><rect x="23" y="8" width="38" height="68" rx="7"/><path d="M37 67h10"/></svg>
-  <h2>Turn your phone sideways</h2>
-  <p>Dusk District is played in widescreen. The game waits for you.</p>
-  <p id="lock">Nothing happens? Turn off rotation lock on your phone.</p>
-  <p class="home">To play without the address bar: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open the game from there.</p>
 </div>
 <script>
 (() => {
@@ -80,7 +68,6 @@ a{color:#e8cfa0}
         try { Promise.resolve(full.call(root, { navigationUI: 'hide' })).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {}); } catch (e) {}
       };
       addEventListener('touchend', fill, { capture: true, passive: true });
-      if (Math.min(screen.width, screen.height) < 600) $('lock').textContent = 'Or tap here and it turns by itself.';
     } else if (/iPhone|iPod/.test(navigator.userAgent)) root.classList.add('addable');
   }
   // Volume and direction change in small steps, once a frame. Let them glide, or a slow frame is heard as crackle.
@@ -91,20 +78,18 @@ a{color:#e8cfa0}
     AudioParam.prototype.setValueAtTime = function (v, t) { const c = glide.get(this); return c && t <= c.currentTime + 0.01 && to(this, v) ? this : set.call(this, v, t); };
     Object.defineProperty(AudioParam.prototype, 'value', { configurable: true, enumerable: true, get: value.get, set(v) { if (!to(this, v)) value.set.call(this, v); } });
   }
-  // Phones play sideways. Held upright, the game stands still and silent behind a note until it is turned back.
+  // Phones play sideways. If the page is upright (rotation lock, or a link opened inside another app) the picture is laid on its side here, and every touch is turned with it.
   if (phone && Math.min(screen.width, screen.height) < 600) {
-    document.documentElement.classList.add('phone');
-    const wrong = matchMedia('(orientation: portrait)'), raf = window.requestAnimationFrame.bind(window), sounds = [];
-    let waiting = [], muted = [];
-    const held = () => wrong.matches && window.dusk;
-    window.requestAnimationFrame = f => held() ? (waiting.push(f), 0) : raf(f);
-    for (const k of ['AudioContext', 'webkitAudioContext']) if (window[k]) window[k] = class extends window[k] { constructor(...a) { super(...a); sounds.push(this); this.addEventListener('statechange', () => { if (this.state === 'running' && held()) { if (!muted.includes(this)) muted.push(this); this.suspend(); } }); } };
-    const check = () => {
-      $('turn').hidden = !wrong.matches;
-      if (held()) { for (const c of sounds) if (c.state === 'running') { if (!muted.includes(c)) muted.push(c); c.suspend(); } }
-      else { muted.forEach(c => c.resume()); muted = []; const w = waiting; waiting = []; w.forEach(f => raf(f)); }
-    };
-    wrong.addEventListener('change', check); check(); window.duskTurn = check;
+    root.classList.add('phone');
+    const upright = matchMedia('(orientation: portrait)'), game = $('game'), box = game.getBoundingClientRect.bind(game), side = () => upright.matches;
+    const lay = () => { root.classList.toggle('side', side()); scrollTo(0, 0); };
+    game.getBoundingClientRect = () => side() ? new DOMRect(0, 0, game.clientWidth, game.clientHeight) : box();
+    if (window.Touch) {
+      const of = k => Object.getOwnPropertyDescriptor(Touch.prototype, k).get, cx = of('clientX'), cy = of('clientY');
+      for (const k of ['clientX', 'pageX', 'screenX']) { const was = of(k); Object.defineProperty(Touch.prototype, k, { configurable: true, enumerable: true, get() { return side() ? cy.call(this) - box().top : was.call(this); } }); }
+      for (const k of ['clientY', 'pageY', 'screenY']) { const was = of(k); Object.defineProperty(Touch.prototype, k, { configurable: true, enumerable: true, get() { return side() ? box().right - cx.call(this) : was.call(this); } }); }
+    }
+    upright.addEventListener('change', lay); lay();
   }
   if (!document.createElement('canvas').getContext('webgl2'))
     return stop('Your browser cannot run this game. Try the latest Chrome, Edge, Firefox or Safari.');
@@ -117,7 +102,7 @@ a{color:#e8cfa0}
     codeUrl: dir + '6c5ac0b4-wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets', companyName: 'Stormie Games', productName: 'Dusk District', productVersion: '0.1.0',
     devicePixelRatio: Math.min(devicePixelRatio, phone ? 1.5 : 1.25)
-  }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; if (window.duskTurn) duskTurn(); $('game').focus(); })
+  }, p => { $('fill').style.width = 100 * p + '%'; }).then(u => { window.dusk = u; load.hidden = true; $('game').focus(); })
     .catch(e => { console.error(e); stop('The game could not start. Reload the page, or try another browser.'); });
   document.body.appendChild(s);
 })();
