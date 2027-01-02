@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nothing here | Stormie Games</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/icon.png">
+<style>
+body{margin:0;min-height:100svh;display:grid;place-content:center;gap:.6rem;padding:2rem;background:#05070b;color:#e9e6df;font:1.0625rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{margin:0;font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;font-weight:600}
+p{margin:0;max-width:28rem;color:#b3afa6}
+a{color:#e8cfa0}
+</style>
+<script>
+// Capitals, spaces, a missing hyphen or a slash at the end should not keep anyone out of a game
+(() => {
+  let t = location.pathname; try { t = decodeURIComponent(t); } catch (e) {}
+  const plain = t.toLowerCase().replace(/\.html?$/, '').replace(/[^a-z]/g, ''), games = ['white-silence', 'dusk-district', 'pondlight', 'forest-gathering', 'moonlit-hollow', 'tiny-kiwi', 'stormbound', 'last-arrow', 'alpine'];
+  let x = 5381; for (const c of plain) x = (x * 33 + c.charCodeAt(0)) >>> 0;
+  const hit = games.find(g => g.replace(/-/g, '') === plain) || (x === 543105235 && plain.slice(0, 5) + '-' + plain.slice(5));
+  if (hit) location.replace('/' + hit + location.hash);
+})();
+</script>
+</head>
+<body>
+<h1>Nothing down here</h1>
+<p>There is no page at this address. Check the spelling, or <a href="/">see all the games</a>.</p>
+</body>
+</html>
